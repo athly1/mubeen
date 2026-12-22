@@ -11,7 +11,6 @@
     ],
   },
   "files": [
-    { "kind": "folder", "path": "MyApp", "target-membership": [ "MyApp" ] },
     {
       "kind": "group",
       "name": "Products",
@@ -19,6 +18,7 @@
         { "path": "<PRODUCTS>/MyApp.app", "id": "000000000000000000000120", "type": "wrapper.application", "index": false },
       ],
     },
+    { "kind": "folder", "path": "Mubeen", "target-membership": [ "MyApp" ] },
   ],
   "targets": [
     {
