@@ -1,17 +1,13 @@
 import SwiftUI
-import Playgrounds
 
 struct ContentView: View {
+    @AppStorage("boardCharacter") private var character: BoardCharacter = .boy
+
     var body: some View {
-        Text("Hello, world!")
-            .padding()
+        BoardView(character: character)
     }
 }
 
 #Preview {
     ContentView()
-}
-
-#Playground {
-    _ = 1 + 2
 }
