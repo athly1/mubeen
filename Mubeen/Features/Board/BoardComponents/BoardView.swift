@@ -7,6 +7,7 @@ enum BoardCharacter: String {
 
 struct BoardView: View {
     var character: BoardCharacter
+    @Environment(AudioPlayer.self) private var audio
     @State private var sentence: [String] = []
     @State private var folder: Int?
 
@@ -72,7 +73,7 @@ struct BoardView: View {
                     .accessibilityLabel("اللوحة الرئيسية")
             }
             Button {
-                // fix this with the real audio
+                audio.play(sentence, voice: voice)
             } label: {
                 Label("تكلم", systemImage: "speaker.wave.2.fill")
                     .font(.headline).padding(.horizontal, 12).frame(height: 48)
@@ -98,6 +99,8 @@ struct BoardView: View {
             }.background(Color.black.opacity(0.035), in: RoundedRectangle(cornerRadius: 14))
         }
     }
+
+    private var voice: ChildVoice { character == .girl ? .girl : .boy }
 
     private func spokenWord(_ word: String) -> String {
         guard character == .girl else { return word }
@@ -125,6 +128,7 @@ struct BoardView: View {
     private func card(_ word: String, height: CGFloat) -> some View {
         Button {
             sentence.append(word)
+            audio.play([word], voice: voice)
         } label: {
             VStack(spacing: 3) {
                 if word == "أنا" {
@@ -147,4 +151,5 @@ struct BoardView: View {
 
 #Preview("بنت") {
     BoardView(character: .girl).frame(width: 1024, height: 720)
+        .environment(AudioPlayer())
 }
