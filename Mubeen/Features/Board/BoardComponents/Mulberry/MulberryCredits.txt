@@ -1,0 +1,13 @@
+
+The Mulberry Symbol set
+=======================
+
+Copyright 2018-2026 Steve Lee
+
+This work is licensed under the Creative Commons Attribution-Share Alike License. 
+
+To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/4.0/
+
+Source: https://github.com/mulberrysymbols/mulberry-symbols/tree/master/EN
+Original SVG files used without changes: chair.svg, football.svg, pencil.svg, house.svg, school.svg, car.svg, toilet.svg
+Arabic labels are supplied separately by Mubeen.

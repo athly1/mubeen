@@ -1,0 +1,13 @@
+
+The Mulberry Symbol set
+=======================
+
+Copyright 2018-2026 Steve Lee
+
+This work is licensed under the Creative Commons Attribution-Share Alike License. 
+
+To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/4.0/
+
+Source: https://github.com/mulberrysymbols/mulberry-symbols/tree/master/EN
+Unmodified SVG symbols: water.svg, milk.svg, orange_juice.svg, bread.svg, rice.svg, chicken_leg.svg, apple.svg, banana.svg, dates.svg, eggs.svg, cheese.svg, yogurt.svg, mobile_phone.svg, school_bag.svg, food.svg
+Arabic labels are supplied separately by Mubeen.
