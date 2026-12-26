@@ -1,1 +1,12 @@
-[]
+[
+  { "id": "word_happy", "arabicText": "مبسوط", "englishText": "Happy", "category": "feelings", "mainBoardPosition": 0, "categoryPosition": 0 },
+  { "id": "word_sad", "arabicText": "زعلان", "englishText": "Sad", "category": "feelings", "categoryPosition": 1 },
+  { "id": "word_tired", "arabicText": "تعبان", "englishText": "Tired", "category": "feelings", "categoryPosition": 2 },
+  { "id": "word_water", "arabicText": "موية", "englishText": "Water", "category": "food", "mainBoardPosition": 1, "categoryPosition": 0 },
+  { "id": "word_dates", "arabicText": "تمر", "englishText": "Dates", "category": "food", "categoryPosition": 1 },
+  { "id": "word_jareesh", "arabicText": "جريش", "category": "food", "categoryPosition": 2 },
+  { "id": "word_home", "arabicText": "بيت", "englishText": "Home", "category": "places", "mainBoardPosition": 2, "categoryPosition": 0 },
+  { "id": "word_bathroom", "arabicText": "حمام", "englishText": "Bathroom", "category": "places", "mainBoardPosition": 3, "categoryPosition": 1 },
+  { "id": "word_head", "arabicText": "راسي", "englishText": "Head", "category": "body", "categoryPosition": 0 },
+  { "id": "word_tummy", "arabicText": "بطني", "englishText": "Tummy", "category": "body", "categoryPosition": 1 }
+]
