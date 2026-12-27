@@ -7,6 +7,8 @@
 
 import Foundation
 import Observation
+import SwiftData
+import UIKit
 
 /// The single source of words for the whole app.
 ///
@@ -16,12 +18,12 @@ import Observation
 /// ForEach(repository.mainBoardWords) { word in ... }
 /// ```
 /// Never keep your own copy of `words`; read it from here so changes show everywhere.
-///
-/// shortcut: stub with built-in words only. Caregiver changes and added words (SwiftData) come next.
+/// Built-in words come from words.json; the caregiver's changes and added words are
+/// saved in SwiftData and applied on top. Only this class touches `ModelContext`.
 @MainActor
 @Observable
 final class BoardRepository {
-    /// Every tile, ready to show. Only this class changes it.
+    /// Every tile, ready to show. Only this class changes it, after each save.
     private(set) var words: [BoardWord] = []
 
     /// Tiles on the main board, in their fixed order.
@@ -31,15 +33,178 @@ final class BoardRepository {
             .sorted { ($0.mainBoardPosition ?? 0) < ($1.mainBoardPosition ?? 0) }
     }
 
-    /// Tiles in one category, in their fixed order.
+    /// Tiles in one category, in their fixed order. Added words come after built-in ones.
     func words(in category: WordCategory) -> [BoardWord] {
         words
             .filter { $0.category == category }
             .sorted { $0.categoryPosition < $1.categoryPosition }
     }
 
-    init() {
-        words = Self.loadBuiltInWords().map(Self.boardWord)
+    private let context: ModelContext
+    private let builtInWords: [Word]
+
+    init(context: ModelContext) {
+        self.context = context
+        builtInWords = Self.loadBuiltInWords()
+        rebuild()
+    }
+
+    // MARK: - Built-in words
+
+    /// Saves a new text for a built-in word. Typing the built-in text again restores it,
+    /// so its child voice clip plays again. A recording is kept; the screen asks about it.
+    func changeText(of wordID: String, to text: String) throws {
+        let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        let builtInText = builtInWords.first { $0.id == wordID }?.arabicText
+        try updateChange(for: wordID) { $0.text = (text.isEmpty || text == builtInText) ? nil : text }
+    }
+
+    /// Saves the caregiver's photo for a built-in word; nil goes back to the bundled picture.
+    func changePicture(of wordID: String, to imageData: Data?) throws {
+        let picture = imageData.map(Self.shrunk)
+        try updateChange(for: wordID) { $0.picture = picture }
+    }
+
+    /// Saves the caregiver's recording for a built-in word; nil goes back to the child voice.
+    func changeRecording(of wordID: String, to recording: Data?) throws {
+        try updateChange(for: wordID) { $0.recording = recording }
+    }
+
+    /// Removes every change to a built-in word.
+    func reset(_ wordID: String) throws {
+        try fetchChanges(for: wordID).forEach(context.delete)
+        try save()
+    }
+
+    // MARK: - Added words
+
+    /// Adds a word at the end of its category. The screen makes text, category and picture required.
+    func addWord(text: String, category: WordCategory, picture: Data, recording: Data?) throws {
+        let word = AddedWord(
+            text: text.trimmingCharacters(in: .whitespacesAndNewlines),
+            category: category,
+            picture: Self.shrunk(picture),
+            position: nextPosition(in: category)
+        )
+        word.recording = recording
+        context.insert(word)
+        try save()
+    }
+
+    /// Saves edits to an added word. Moving it to another category puts it at the end there.
+    func editAddedWord(_ id: String, text: String, category: WordCategory, picture: Data, recording: Data?) throws {
+        guard let word = try fetchAddedWord(id) else { return }
+        if word.category != category {
+            word.position = nextPosition(in: category)
+            word.category = category
+        }
+        word.text = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        if picture != word.picture { word.picture = Self.shrunk(picture) }
+        word.recording = recording
+        try save()
+    }
+
+    /// Deletes an added word. The screen confirms first. Other words don't move.
+    func deleteAddedWord(_ id: String) throws {
+        guard let word = try fetchAddedWord(id) else { return }
+        context.delete(word)
+        try save()
+    }
+
+    // MARK: - Saving
+
+    /// Finds the word's change or makes one (no `.unique`, so look first), applies the edit,
+    /// and deletes the change if nothing is left in it.
+    private func updateChange(for wordID: String, _ edit: (WordChange) -> Void) throws {
+        let change: WordChange
+        if let existing = try fetchChanges(for: wordID).first {
+            change = existing
+        } else {
+            change = WordChange(wordID: wordID)
+            context.insert(change)
+        }
+        edit(change)
+        if change.text == nil, change.picture == nil, change.recording == nil {
+            context.delete(change)
+        }
+        try save()
+    }
+
+    private func save() throws {
+        do {
+            try context.save()
+        } catch {
+            // Undo the unsaved edit so the board keeps showing what is really stored.
+            context.rollback()
+            throw error
+        }
+        rebuild()
+    }
+
+    private func fetchChanges(for wordID: String) throws -> [WordChange] {
+        try context.fetch(FetchDescriptor<WordChange>(predicate: #Predicate { $0.wordID == wordID }))
+    }
+
+    private func fetchAddedWord(_ id: String) throws -> AddedWord? {
+        try context.fetch(FetchDescriptor<AddedWord>(predicate: #Predicate { $0.id == id })).first
+    }
+
+    /// The highest position in the category, counting built-in and added words, plus 1.
+    /// Counting only added words would put the first one on top of a built-in word.
+    private func nextPosition(in category: WordCategory) -> Int {
+        (words(in: category).map(\.categoryPosition).max() ?? -1) + 1
+    }
+
+    // MARK: - Building tiles
+
+    /// Rebuilds every tile from words.json plus what is saved.
+    private func rebuild() {
+        let changes = (try? context.fetch(FetchDescriptor<WordChange>())) ?? []
+        let added = (try? context.fetch(FetchDescriptor<AddedWord>())) ?? []
+        // If an old copy left two changes for one word, use the first.
+        let changeByID = Dictionary(changes.map { ($0.wordID, $0) }, uniquingKeysWith: { first, _ in first })
+        words = builtInWords.map { Self.boardWord(from: $0, change: changeByID[$0.id]) } + added.map(Self.boardWord)
+    }
+
+    private static func boardWord(from word: Word, change: WordChange?) -> BoardWord {
+        let changedText = change?.text
+        return BoardWord(
+            id: word.id,
+            arabicText: changedText ?? word.arabicText,
+            // Typed text shows exactly as typed in both languages.
+            englishText: changedText ?? word.englishText ?? word.arabicText,
+            category: word.category,
+            mainBoardPosition: word.mainBoardPosition,
+            categoryPosition: word.categoryPosition,
+            picture: change?.picture,
+            recording: change?.recording,
+            isAdded: false,
+            hasChangedText: changedText != nil
+        )
+    }
+
+    private static func boardWord(from word: AddedWord) -> BoardWord {
+        BoardWord(
+            id: word.id,
+            arabicText: word.text,
+            englishText: word.text,
+            category: word.category,
+            mainBoardPosition: nil,
+            categoryPosition: word.position,
+            picture: word.picture,
+            recording: word.recording,
+            isAdded: true,
+            hasChangedText: false
+        )
+    }
+
+    /// Shrinks a photo so a few hundred words don't fill the iPad. Returns the original if it can't be read.
+    private static func shrunk(_ imageData: Data) -> Data {
+        let maxSide: CGFloat = 800
+        guard let image = UIImage(data: imageData) else { return imageData }
+        let scale = min(1, maxSide / max(image.size.width, image.size.height))
+        let size = CGSize(width: image.size.width * scale, height: image.size.height * scale)
+        return image.preparingThumbnail(of: size)?.jpegData(compressionQuality: 0.8) ?? imageData
     }
 
     /// Reads words.json from the app bundle.
@@ -56,21 +221,5 @@ final class BoardRepository {
             assertionFailure("words.json could not be read: \(error)")
             return []
         }
-    }
-
-    /// Turns a built-in word into a tile. No caregiver changes yet.
-    private static func boardWord(from word: Word) -> BoardWord {
-        BoardWord(
-            id: word.id,
-            arabicText: word.arabicText,
-            englishText: word.englishText ?? word.arabicText,
-            category: word.category,
-            mainBoardPosition: word.mainBoardPosition,
-            categoryPosition: word.categoryPosition,
-            picture: nil,
-            recording: nil,
-            isAdded: false,
-            hasChangedText: false
-        )
     }
 }
