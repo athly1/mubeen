@@ -7,6 +7,7 @@ import SwiftUI
     // Created once at launch and shared with every screen through the environment.
     @State private var boardRepository: BoardRepository
     @State private var audioPlayer = AudioPlayer()
+    @State private var voiceRecorder = VoiceRecorder()
 
     init() {
         do {
@@ -27,6 +28,7 @@ import SwiftUI
                 .preferredColorScheme(.light)
                 .environment(boardRepository)
                 .environment(audioPlayer)
+                .environment(voiceRecorder)
         }
         .modelContainer(modelContainer)
     }
