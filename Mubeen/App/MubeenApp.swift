@@ -7,7 +7,8 @@ import SwiftUI
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView()
+                .preferredColorScheme(.light)
                 .environment(boardRepository)
                 .environment(audioPlayer)
         }
