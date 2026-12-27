@@ -1,0 +1,48 @@
+import SwiftUI
+
+enum BoardPictures {
+    // See AdditionalCardCredits.txt for sources. Mom and Dad are original drawings.
+    static let images: [String: ImageResource] = [
+        "ماما": .boardMom,
+        "بابا": .boardDad,
+        "أنت": .boardYou,
+        "هذا": .boardThis,
+        "هنا": .boardHere,
+        "أبغى": .boardWant,
+        "أكثر": .boardMore,
+        "ما": .boardNegation,
+        "زيادة": .boardExtra,
+        "خلصت": .boardDone,
+        "ساعدني": .boardHelp,
+        "إيه": .boardYes,
+        "لا": .boardNo,
+        "بس": .boardStop,
+        "هذاك": .boardThat,
+        "يعورني": .boardPain,
+        "صديقي": .boardFriend,
+        "معلمتي": .boardTeacher,
+        "دكتور": .boardDoctor,
+        "ألعب": .boardPlay,
+        "أنام": .boardSleep,
+        "آكل": .boardEat,
+        "أشرب": .boardDrink,
+        "أروح": .boardGo,
+        "أقعد": .boardSit,
+        "أوقف": .boardStand,
+        "أسمع": .boardHear,
+        "أشوف": .boardSee,
+        "أقرا": .boardRead,
+        "أرسم": .boardDraw,
+        "أفتح": .boardOpen,
+        "الحديقة": .boardGarden,
+        "المطبخ": .boardKitchen,
+        "غرفتي": .boardRoom,
+        "المستشفى": .boardHospital,
+        "السوق": .boardMarket,
+        "لعبة": .boardToy,
+        "كتاب": .boardBook,
+        "ملابس": .boardClothes,
+        "جزمة": .boardShoe,
+        "تعبان": .boardTired
+    ]
+}

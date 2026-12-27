@@ -14,7 +14,7 @@ struct BoardView: View {
                         "أكثر","ما","زيادة","خلصت","أكل","ساعدني",
                         "إيه","لا","بس","هذاك","تعبان","يعورني"]
     private let groups: [(title: String, color: Color, words: [String])] = [
-        ("الأشخاص", .pink, ["ماما","بابا","أخوي","أختي","جدي","جدتي","صديقي","معلمتي","دكتور"]),
+        ("الأشخاص", .pink, ["ماما","بابا","أخوي","أختي","جدي","جدتي","البيبي","صديقي","معلمتي","دكتور"]),
         ("المشاعر", .purple, ["مبسوط","حزين","خايف","زعلان","تعبان","نعسان","جوعان","عطشان","متحمس"]),
         ("الأفعال", .indigo, ["ألعب","أنام","آكل","أشرب","أروح","أقعد","أوقف","أسمع","أشوف","أقرا","أرسم","أفتح"]),
         ("الأماكن", .purple.opacity(0.7), ["البيت","المدرسة","الحديقة","الحمام","المطبخ","غرفتي","المستشفى","السوق","السيارة"]),
@@ -34,7 +34,7 @@ struct BoardView: View {
                         ForEach(0..<18, id: \.self) { index in
                             let words = folder.map { groups[$0].words } ?? core
                             if index < words.count {
-                                card(spokenWord(words[index]), height: height)
+                                card(words[index], height: height)
                             } else if columns == 6 {
                                 Color.clear.frame(height: height)
                             }
@@ -122,14 +122,17 @@ struct BoardView: View {
         "جوال": .boardMobilePhone, "شنطة": .boardSchoolBag, "أكل": .boardFood
     ]
 
-    private func card(_ word: String, height: CGFloat) -> some View {
-        Button {
+    private func card(_ key: String, height: CGFloat) -> some View {
+        let word = spokenWord(key)
+        let picture = character.illustration(for: key) ?? FamilyPictures.images[key]
+            ?? Self.symbols[key] ?? BoardPictures.images[key]
+        return Button {
             sentence.append(word)
         } label: {
             VStack(spacing: 3) {
                 if word == "أنا" {
                     Image(character.rawValue).resizable().scaledToFit().frame(height: height * 0.64)
-                } else if let symbol = Self.symbols[word] {
+                } else if let symbol = picture {
                     Image(symbol).resizable().scaledToFit().frame(height: height * 0.64)
                 } else {
                     Color.clear.frame(height: height * 0.64)
