@@ -74,6 +74,7 @@ private struct VoiceCard: View {
 #Preview("Arabic", traits: .landscapeLeft) {
     VoiceSelectionView()
         .environment(AudioPlayer())
+        .environment(BoardRepository.preview())
         .environment(\.locale, Locale(identifier: "ar"))
         .environment(\.layoutDirection, .rightToLeft)
 }
@@ -81,5 +82,6 @@ private struct VoiceCard: View {
 #Preview("English", traits: .landscapeLeft) {
     VoiceSelectionView()
         .environment(AudioPlayer())
+        .environment(BoardRepository.preview())
         .environment(\.locale, Locale(identifier: "en"))
 }

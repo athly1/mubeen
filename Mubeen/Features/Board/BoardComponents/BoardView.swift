@@ -3,19 +3,18 @@ import SwiftUI
 struct BoardView: View {
     var voice: ChildVoice
     @Environment(AudioPlayer.self) private var audio
-    @State private var sentence: [String] = []
-    @State private var folder: Int?
+    // The words, from words.json plus the caregiver's changes. Never copied here.
+    @Environment(BoardRepository.self) private var repository
+    @State private var sentence: [BoardWord] = []
+    @State private var folder: WordCategory?
 
-    private let core = ["أنا","أنت","هذا","هنا","موية","أبغى",
-                        "أكثر","ما","زيادة","خلصت","أكل","ساعدني",
-                        "إيه","لا","بس","هذاك","تعبان","يعورني"]
-    private let groups: [(title: String, color: Color, words: [String])] = [
-        ("الأشخاص", .pink, ["ماما","بابا","أخوي","أختي","جدي","جدتي","البيبي","صديقي","معلمتي","دكتور"]),
-        ("المشاعر", .purple, ["مبسوط","حزين","خايف","زعلان","تعبان","نعسان","جوعان","عطشان","متحمس"]),
-        ("الأفعال", .indigo, ["ألعب","أنام","آكل","أشرب","أروح","أقعد","أوقف","أسمع","أشوف","أقرا","أرسم","أفتح"]),
-        ("الأماكن", .purple.opacity(0.7), ["البيت","المدرسة","الحديقة","الحمام","المطبخ","غرفتي","المستشفى","السوق","السيارة"]),
-        ("الأشياء", .blue, ["لعبة","كورة","كتاب","قلم","جوال","شنطة","كرسي","ملابس","جزمة"]),
-        ("الأكل", .orange, ["موية","حليب","عصير","خبز","رز","دجاج","تفاح","موز","تمر","بيض","جبن","زبادي"])
+    private static let folderStyles: [WordCategory: (title: String, color: Color)] = [
+        .people: ("الأشخاص", .pink),
+        .feelings: ("المشاعر", .purple),
+        .actions: ("الأفعال", .indigo),
+        .places: ("الأماكن", .purple.opacity(0.7)),
+        .things: ("الأشياء", .blue),
+        .food: ("الأكل", .orange)
     ]
 
     var body: some View {
@@ -27,28 +26,29 @@ struct BoardView: View {
                 toolbar
                 ScrollView {
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: gap), count: columns), spacing: gap) {
-                        ForEach(0..<18, id: \.self) { index in
-                            let words = folder.map { groups[$0].words } ?? core
+                        let words = folder.map(repository.words(in:)) ?? repository.mainBoardWords
+                        // At least 18 cells keep the folders in place; a folder with added words grows and scrolls.
+                        ForEach(0..<max(18, words.count), id: \.self) { index in
                             if index < words.count {
                                 card(words[index], height: height)
                             } else if columns == 6 {
                                 Color.clear.frame(height: height)
                             }
                         }
-                        ForEach(groups.indices, id: \.self) { i in
-                            let group = groups[i]
+                        ForEach(WordCategory.folders) { category in
+                            let style = Self.folderStyles[category] ?? (category.rawValue, .gray)
                             Button {
-                                folder = folder == i ? nil : i
+                                folder = folder == category ? nil : category
                             } label: {
                                 VStack {
-                                    Image(systemName: folder == i ? "folder.badge.minus" : "folder.fill")
-                                        .font(.title).foregroundStyle(group.color)
-                                    Text(group.title).font(.headline)
+                                    Image(systemName: folder == category ? "folder.badge.minus" : "folder.fill")
+                                        .font(.title).foregroundStyle(style.color)
+                                    Text(style.title).font(.headline)
                                 }
                                 .frame(maxWidth: .infinity).frame(height: height)
-                                .background(group.color.opacity(folder == i ? 0.20 : 0.045))
+                                .background(style.color.opacity(folder == category ? 0.20 : 0.045))
                                 .clipShape(RoundedRectangle(cornerRadius: 15))
-                                .overlay(RoundedRectangle(cornerRadius: 15).stroke(group.color.opacity(0.5), lineWidth: folder == i ? 3 : 1))
+                                .overlay(RoundedRectangle(cornerRadius: 15).stroke(style.color.opacity(0.5), lineWidth: folder == category ? 3 : 1))
                             }
                         }
                     }.padding(5)
@@ -84,7 +84,7 @@ struct BoardView: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack {
                         ForEach(sentence.indices, id: \.self) { i in
-                            Text(sentence[i]).font(.headline).padding(8)
+                            Text(spokenWord(sentence[i])).font(.headline).padding(8)
                                 .background(.white, in: RoundedRectangle(cornerRadius: 9)).id(i)
                         }
                     }.padding(.horizontal, 6).frame(height: 54)
@@ -95,39 +95,43 @@ struct BoardView: View {
         }
     }
 
-    private func spokenWord(_ word: String) -> String {
-        guard voice == .girl else { return word }
-        switch word {
-        case "مبسوط", "حزين", "خايف", "زعلان", "تعبان", "نعسان", "جوعان", "عطشان", "متحمس":
-            return word + "ة"
-        default:
-            return word
-        }
+    /// Feelings the girl says with ة. Text the caregiver typed shows exactly as typed.
+    private static let girlFormIDs: Set<String> = [
+        "word_happy", "word_sad", "word_scared", "word_upset", "word_tired",
+        "word_sleepy", "word_hungry", "word_thirsty", "word_excited"
+    ]
+
+    private func spokenWord(_ word: BoardWord) -> String {
+        guard voice == .girl, !word.hasChangedText, Self.girlFormIDs.contains(word.id) else { return word.arabicText }
+        return word.arabicText + "ة"
     }
 
     // Original Mulberry symbols. See MulberryCredits.txt for attribution.
     private static let symbols: [String: ImageResource] = [
-        "كورة": .boardFootball, "قلم": .boardPencil, "كرسي": .boardChair,
-        "البيت": .boardHouse, "المدرسة": .boardSchool,
-        "الحمام": .boardToilet, "السيارة": .boardCar,
+        "word_ball": .boardFootball, "word_pen": .boardPencil, "word_chair": .boardChair,
+        "word_home": .boardHouse, "word_school": .boardSchool,
+        "word_bathroom": .boardToilet, "word_car": .boardCar,
         // Additional Mulberry artwork is listed in MulberryFoodCredits.txt.
-        "موية": .boardWater, "حليب": .boardMilk, "عصير": .boardOrangeJuice,
-        "خبز": .boardBread, "رز": .boardRice, "دجاج": .boardChickenLeg,
-        "تفاح": .boardApple, "موز": .boardBanana, "تمر": .boardDates,
-        "بيض": .boardEggs, "جبن": .boardCheese, "زبادي": .boardYogurt,
-        "جوال": .boardMobilePhone, "شنطة": .boardSchoolBag, "أكل": .boardFood
+        "word_water": .boardWater, "word_milk": .boardMilk, "word_juice": .boardOrangeJuice,
+        "word_bread": .boardBread, "word_rice": .boardRice, "word_chicken": .boardChickenLeg,
+        "word_apple": .boardApple, "word_banana": .boardBanana, "word_dates": .boardDates,
+        "word_eggs": .boardEggs, "word_cheese": .boardCheese, "word_yogurt": .boardYogurt,
+        "word_phone": .boardMobilePhone, "word_bag": .boardSchoolBag, "word_food": .boardFood
     ]
 
-    private func card(_ key: String, height: CGFloat) -> some View {
-        let word = spokenWord(key)
-        let picture = voice.illustration(for: key) ?? FamilyPictures.images[key]
-            ?? Self.symbols[key] ?? BoardPictures.images[key]
+    private func card(_ tile: BoardWord, height: CGFloat) -> some View {
+        let word = spokenWord(tile)
+        let picture = voice.illustration(for: tile.id) ?? FamilyPictures.images[tile.id]
+            ?? Self.symbols[tile.id] ?? BoardPictures.images[tile.id]
         return Button {
-            sentence.append(word)
-            audio.play([word], voice: voice)
+            sentence.append(tile)
+            audio.play([tile], voice: voice)
         } label: {
             VStack(spacing: 3) {
-                if word == "أنا" {
+                if let data = tile.picture, let photo = UIImage(data: data) {
+                    // The caregiver's photo replaces the bundled picture.
+                    Image(uiImage: photo).resizable().scaledToFit().frame(height: height * 0.64)
+                } else if tile.id == "word_i" {
                     Image(voice == .girl ? "BoardGirl" : "BoardBoy").resizable().scaledToFit().frame(height: height * 0.64)
                 } else if let symbol = picture {
                     Image(symbol).resizable().scaledToFit().frame(height: height * 0.64)
@@ -148,4 +152,5 @@ struct BoardView: View {
 #Preview("بنت") {
     BoardView(voice: .girl).frame(width: 1024, height: 720)
         .environment(AudioPlayer())
+        .environment(BoardRepository.preview())
 }
