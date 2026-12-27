@@ -1,9 +1,24 @@
+import SwiftData
 import SwiftUI
 
 @main struct MubeenApp: App {
+    // The caregiver's changes and added words. Sync is off: they stay on this iPad.
+    private let modelContainer: ModelContainer
     // Created once at launch and shared with every screen through the environment.
     @State private var boardRepository = BoardRepository()
     @State private var audioPlayer = AudioPlayer()
+
+    init() {
+        do {
+            modelContainer = try ModelContainer(
+                for: WordChange.self, AddedWord.self,
+                configurations: ModelConfiguration(cloudKitDatabase: .none)
+            )
+        } catch {
+            // Without storage the caregiver's work can't be saved; stop rather than lose it silently.
+            fatalError("Could not create the SwiftData store: \(error)")
+        }
+    }
 
     var body: some Scene {
         WindowGroup {
@@ -12,5 +27,6 @@ import SwiftUI
                 .environment(boardRepository)
                 .environment(audioPlayer)
         }
+        .modelContainer(modelContainer)
     }
 }
