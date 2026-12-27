@@ -1,6 +1,6 @@
 import SwiftUI
 
-extension BoardCharacter {
+extension ChildVoice {
     // Use the base word so both forms of each adjective share a lookup.
     func illustration(for word: String) -> ImageResource? {
         guard let pair = Self.illustrations[word] else { return nil }

@@ -1,35 +1,31 @@
 import SwiftUI
 
 struct VoiceSelectionView: View {
-    @State private var viewModel = VoiceSelectionViewModel()
+    // فاضي = ما اختار للحين، فيطلع الكارد. Saved, so the card shows only once.
+    @AppStorage("childVoice") private var selectedVoice: ChildVoice?
 
     var body: some View {
         ZStack {
-            // مؤقت: بدّليه بصفحة اللوحة لما تجهز
-            Color.mist
-                .ignoresSafeArea()
-            Text("Board")
-                .font(.appTitle)
-                .foregroundStyle(.navyInk)
+            ContentView()
 
-            if viewModel.selectedVoice == nil {
+            if selectedVoice == nil {
                 Color.black.opacity(0.4)
                     .ignoresSafeArea()
                     .accessibilityHidden(true)
 
                 VoiceCard { voice in
-                    viewModel.choose(voice)
+                    selectedVoice = voice
                 }
                 .transition(.opacity)
             }
         }
-        .animation(.easeInOut, value: viewModel.selectedVoice)
+        .animation(.easeInOut, value: selectedVoice)
     }
 }
 
 // MARK: - كارد الاختيار
 private struct VoiceCard: View {
-    let onChoose: (VoiceChoice) -> Void
+    let onChoose: (ChildVoice) -> Void
 
     var body: some View {
         VStack(spacing: 20) {
@@ -38,7 +34,7 @@ private struct VoiceCard: View {
                 .accessibilityAddTraits(.isHeader)
 
             HStack(spacing: 20) {
-                ForEach(VoiceChoice.allCases) { voice in
+                ForEach(ChildVoice.allCases, id: \.self) { voice in
                     Button {
                         onChoose(voice)
                     } label: {
@@ -54,7 +50,7 @@ private struct VoiceCard: View {
         .accessibilityAddTraits(.isModal)
     }
 
-    private func option(_ voice: VoiceChoice) -> some View {
+    private func option(_ voice: ChildVoice) -> some View {
         VStack(spacing: 14) {
             // تغيّر: الصورة بدل المربع المنقّط
             Image(voice == .girl ? "VoiceGirl" : "VoiceBoy")
@@ -77,11 +73,13 @@ private struct VoiceCard: View {
 
 #Preview("Arabic", traits: .landscapeLeft) {
     VoiceSelectionView()
+        .environment(AudioPlayer())
         .environment(\.locale, Locale(identifier: "ar"))
         .environment(\.layoutDirection, .rightToLeft)
 }
 
 #Preview("English", traits: .landscapeLeft) {
     VoiceSelectionView()
+        .environment(AudioPlayer())
         .environment(\.locale, Locale(identifier: "en"))
 }

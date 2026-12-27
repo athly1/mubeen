@@ -1,11 +1,6 @@
 import SwiftUI
 
-enum VoiceChoice: String, CaseIterable, Identifiable {
-    case girl
-    case boy
-
-    var id: String { rawValue }
-
+extension ChildVoice {
     var title: LocalizedStringKey {
         switch self {
         case .girl: return "Girl"

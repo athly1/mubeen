@@ -1,12 +1,7 @@
 import SwiftUI
 
-enum BoardCharacter: String {
-    case boy = "BoardBoy"
-    case girl = "BoardGirl"
-}
-
 struct BoardView: View {
-    var character: BoardCharacter
+    var voice: ChildVoice
     @Environment(AudioPlayer.self) private var audio
     @State private var sentence: [String] = []
     @State private var folder: Int?
@@ -100,10 +95,8 @@ struct BoardView: View {
         }
     }
 
-    private var voice: ChildVoice { character == .girl ? .girl : .boy }
-
     private func spokenWord(_ word: String) -> String {
-        guard character == .girl else { return word }
+        guard voice == .girl else { return word }
         switch word {
         case "مبسوط", "حزين", "خايف", "زعلان", "تعبان", "نعسان", "جوعان", "عطشان", "متحمس":
             return word + "ة"
@@ -127,7 +120,7 @@ struct BoardView: View {
 
     private func card(_ key: String, height: CGFloat) -> some View {
         let word = spokenWord(key)
-        let picture = character.illustration(for: key) ?? FamilyPictures.images[key]
+        let picture = voice.illustration(for: key) ?? FamilyPictures.images[key]
             ?? Self.symbols[key] ?? BoardPictures.images[key]
         return Button {
             sentence.append(word)
@@ -135,7 +128,7 @@ struct BoardView: View {
         } label: {
             VStack(spacing: 3) {
                 if word == "أنا" {
-                    Image(character.rawValue).resizable().scaledToFit().frame(height: height * 0.64)
+                    Image(voice == .girl ? "BoardGirl" : "BoardBoy").resizable().scaledToFit().frame(height: height * 0.64)
                 } else if let symbol = picture {
                     Image(symbol).resizable().scaledToFit().frame(height: height * 0.64)
                 } else {
@@ -153,6 +146,6 @@ struct BoardView: View {
 }
 
 #Preview("بنت") {
-    BoardView(character: .girl).frame(width: 1024, height: 720)
+    BoardView(voice: .girl).frame(width: 1024, height: 720)
         .environment(AudioPlayer())
 }

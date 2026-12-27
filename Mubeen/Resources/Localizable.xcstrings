@@ -2,6 +2,7 @@
   "sourceLanguage" : "en",
   "strings" : {
     "Board" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -36,9 +37,6 @@
           }
         }
       }
-    },
-    "Hello, world!" : {
-
     },
     "more" : {
       "localizations" : {
@@ -201,6 +199,15 @@
           }
         }
       }
+    },
+    "اللوحة الرئيسية" : {
+
+    },
+    "تكلم" : {
+
+    },
+    "حذف آخر كلمة" : {
+
     }
   },
   "version" : "1.0"
