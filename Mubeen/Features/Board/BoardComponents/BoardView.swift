@@ -9,17 +9,18 @@ struct BoardView: View {
     var character: BoardCharacter
     @State private var sentence: [String] = []
     @State private var folder: Int?
+    @State private var showingParentMode = false
 
     private let core = ["أنا","أنت","هذا","هنا","موية","أبغى",
                         "أكثر","ما","زيادة","خلصت","أكل","ساعدني",
                         "إيه","لا","بس","هذاك","تعبان","يعورني"]
-    private let groups: [(title: String, color: Color, words: [String])] = [
-        ("الأشخاص", .pink, ["ماما","بابا","أخوي","أختي","جدي","جدتي","البيبي","صديقي","معلمتي","دكتور"]),
-        ("المشاعر", .purple, ["مبسوط","حزين","خايف","زعلان","تعبان","نعسان","جوعان","عطشان","متحمس"]),
-        ("الأفعال", .indigo, ["ألعب","أنام","آكل","أشرب","أروح","أقعد","أوقف","أسمع","أشوف","أقرا","أرسم","أفتح"]),
-        ("الأماكن", .purple.opacity(0.7), ["البيت","المدرسة","الحديقة","الحمام","المطبخ","غرفتي","المستشفى","السوق","السيارة"]),
-        ("الأشياء", .blue, ["لعبة","كورة","كتاب","قلم","جوال","شنطة","كرسي","ملابس","جزمة"]),
-        ("الأكل", .orange, ["موية","حليب","عصير","خبز","رز","دجاج","تفاح","موز","تمر","بيض","جبن","زبادي"])
+    private let groups: [(title: String, color: Color, cover: String, words: [String])] = [
+        ("الأشخاص", .pink, "ماما", ["ماما","بابا","أخوي","أختي","جدي","جدتي","البيبي","صديقي","معلمتي","دكتور"]),
+        ("المشاعر", .purple, "متحمس", ["مبسوط","حزين","خايف","زعلان","تعبان","نعسان","جوعان","عطشان","متحمس"]),
+        ("الأفعال", .indigo, "أروح", ["ألعب","أنام","آكل","أشرب","أروح","أقعد","أوقف","أسمع","أشوف","أقرا","أرسم","أفتح"]),
+        ("الأماكن", .purple.opacity(0.7), "البيت", ["البيت","المدرسة","الحديقة","الحمام","المطبخ","غرفتي","المستشفى","السوق","السيارة"]),
+        ("الأشياء", .blue, "كورة", ["لعبة","كورة","كتاب","قلم","جوال","شنطة","كرسي","ملابس","جزمة"]),
+        ("الأكل", .orange, "تفاح", ["موية","حليب","عصير","خبز","رز","دجاج","تفاح","موز","تمر","بيض","جبن","زبادي"])
     ]
 
     var body: some View {
@@ -44,16 +45,22 @@ struct BoardView: View {
                             Button {
                                 folder = folder == i ? nil : i
                             } label: {
-                                VStack {
-                                    Image(systemName: folder == i ? "folder.badge.minus" : "folder.fill")
-                                        .font(.title).foregroundStyle(group.color)
-                                    Text(group.title).font(.headline)
+                                VStack(spacing: 3) {
+                                    if let cover = picture(for: group.cover) {
+                                        Image(cover)
+                                            .resizable().scaledToFit()
+                                            .frame(height: height * 0.60)
+                                            .accessibilityHidden(true)
+                                    }
+                                    Text(group.title).font(.headline).lineLimit(1).minimumScaleFactor(0.7)
                                 }
                                 .frame(maxWidth: .infinity).frame(height: height)
                                 .background(group.color.opacity(folder == i ? 0.20 : 0.045))
                                 .clipShape(RoundedRectangle(cornerRadius: 15))
                                 .overlay(RoundedRectangle(cornerRadius: 15).stroke(group.color.opacity(0.5), lineWidth: folder == i ? 3 : 1))
                             }
+                            .accessibilityLabel(group.title)
+                            .accessibilityAddTraits(folder == i ? .isSelected : [])
                         }
                     }.padding(5)
                 }
@@ -62,11 +69,24 @@ struct BoardView: View {
         .background(Color(white: 0.98))
         .foregroundStyle(Color(white: 0.12))
         .buttonStyle(.plain)
+        .sheet(isPresented: $showingParentMode) {
+            ParentModeView()
+        }
         .environment(\.layoutDirection, .rightToLeft)
     }
 
     private var toolbar: some View {
         HStack(spacing: 8) {
+            Button {
+                showingParentMode = true
+            } label: {
+                Image(systemName: "figure.and.child.holdinghands")
+                    .font(.system(size: 21, weight: .medium))
+                    .foregroundStyle(.white)
+                    .frame(width: 48, height: 48)
+                    .background(Color(white: 0.12), in: RoundedRectangle(cornerRadius: 14))
+            }
+            .accessibilityLabel("وضع الوالدين")
             if folder != nil {
                 Button { folder = nil } label: { Image(systemName: "house.fill").frame(width: 44, height: 44) }
                     .accessibilityLabel("اللوحة الرئيسية")
@@ -122,10 +142,14 @@ struct BoardView: View {
         "جوال": .boardMobilePhone, "شنطة": .boardSchoolBag, "أكل": .boardFood
     ]
 
+    private func picture(for key: String) -> ImageResource? {
+        character.illustration(for: key) ?? FamilyPictures.images[key]
+            ?? Self.symbols[key] ?? BoardPictures.images[key]
+    }
+
     private func card(_ key: String, height: CGFloat) -> some View {
         let word = spokenWord(key)
-        let picture = character.illustration(for: key) ?? FamilyPictures.images[key]
-            ?? Self.symbols[key] ?? BoardPictures.images[key]
+        let picture = picture(for: key)
         return Button {
             sentence.append(word)
         } label: {
