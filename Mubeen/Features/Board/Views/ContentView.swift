@@ -1,10 +1,10 @@
 import SwiftUI
 
 struct ContentView: View {
-    @AppStorage("boardCharacter") private var character: BoardCharacter = .boy
+    @AppStorage("childVoice") private var voice: ChildVoice = .boy
 
     var body: some View {
-        BoardView(character: character)
+        BoardView(voice: voice)
     }
 }
 

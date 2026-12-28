@@ -33,7 +33,7 @@ final class AudioPlayer: NSObject {
         "تعبان": "word_tired", "يعورني": "word_hurts",
         // People
         "ماما": "word_mom", "بابا": "word_dad", "أخوي": "word_brother", "أختي": "word_sister",
-        "جدي": "word_grandpa", "جدتي": "word_grandma", "صديقي": "word_friend",
+        "جدي": "word_grandpa", "جدتي": "word_grandma", "البيبي": "word_baby", "صديقي": "word_friend",
         "معلمتي": "word_teacher", "دكتور": "word_doctor",
         // Feelings
         "مبسوط": "word_happy", "حزين": "word_sad", "خايف": "word_scared", "زعلان": "word_upset",

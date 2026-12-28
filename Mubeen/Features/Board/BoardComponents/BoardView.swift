@@ -1,12 +1,7 @@
 import SwiftUI
 
-enum BoardCharacter: String {
-    case boy = "BoardBoy"
-    case girl = "BoardGirl"
-}
-
 struct BoardView: View {
-    var character: BoardCharacter
+    var voice: ChildVoice
     @Environment(AudioPlayer.self) private var audio
     @State private var sentence: [String] = []
     @State private var folder: Int?
@@ -15,7 +10,7 @@ struct BoardView: View {
                         "أكثر","ما","زيادة","خلصت","أكل","ساعدني",
                         "إيه","لا","بس","هذاك","تعبان","يعورني"]
     private let groups: [(title: String, color: Color, words: [String])] = [
-        ("الأشخاص", .pink, ["ماما","بابا","أخوي","أختي","جدي","جدتي","صديقي","معلمتي","دكتور"]),
+        ("الأشخاص", .pink, ["ماما","بابا","أخوي","أختي","جدي","جدتي","البيبي","صديقي","معلمتي","دكتور"]),
         ("المشاعر", .purple, ["مبسوط","حزين","خايف","زعلان","تعبان","نعسان","جوعان","عطشان","متحمس"]),
         ("الأفعال", .indigo, ["ألعب","أنام","آكل","أشرب","أروح","أقعد","أوقف","أسمع","أشوف","أقرا","أرسم","أفتح"]),
         ("الأماكن", .purple.opacity(0.7), ["البيت","المدرسة","الحديقة","الحمام","المطبخ","غرفتي","المستشفى","السوق","السيارة"]),
@@ -35,7 +30,7 @@ struct BoardView: View {
                         ForEach(0..<18, id: \.self) { index in
                             let words = folder.map { groups[$0].words } ?? core
                             if index < words.count {
-                                card(spokenWord(words[index]), height: height)
+                                card(words[index], height: height)
                             } else if columns == 6 {
                                 Color.clear.frame(height: height)
                             }
@@ -100,10 +95,8 @@ struct BoardView: View {
         }
     }
 
-    private var voice: ChildVoice { character == .girl ? .girl : .boy }
-
     private func spokenWord(_ word: String) -> String {
-        guard character == .girl else { return word }
+        guard voice == .girl else { return word }
         switch word {
         case "مبسوط", "حزين", "خايف", "زعلان", "تعبان", "نعسان", "جوعان", "عطشان", "متحمس":
             return word + "ة"
@@ -125,15 +118,18 @@ struct BoardView: View {
         "جوال": .boardMobilePhone, "شنطة": .boardSchoolBag, "أكل": .boardFood
     ]
 
-    private func card(_ word: String, height: CGFloat) -> some View {
-        Button {
+    private func card(_ key: String, height: CGFloat) -> some View {
+        let word = spokenWord(key)
+        let picture = voice.illustration(for: key) ?? FamilyPictures.images[key]
+            ?? Self.symbols[key] ?? BoardPictures.images[key]
+        return Button {
             sentence.append(word)
             audio.play([word], voice: voice)
         } label: {
             VStack(spacing: 3) {
                 if word == "أنا" {
-                    Image(character.rawValue).resizable().scaledToFit().frame(height: height * 0.64)
-                } else if let symbol = Self.symbols[word] {
+                    Image(voice == .girl ? "BoardGirl" : "BoardBoy").resizable().scaledToFit().frame(height: height * 0.64)
+                } else if let symbol = picture {
                     Image(symbol).resizable().scaledToFit().frame(height: height * 0.64)
                 } else {
                     Color.clear.frame(height: height * 0.64)
@@ -150,6 +146,6 @@ struct BoardView: View {
 }
 
 #Preview("بنت") {
-    BoardView(character: .girl).frame(width: 1024, height: 720)
+    BoardView(voice: .girl).frame(width: 1024, height: 720)
         .environment(AudioPlayer())
 }
