@@ -267,7 +267,7 @@ final class BoardRepository {
     }
 }
 
-#if DEBUG
+// Not DEBUG-only: #Preview blocks are compiled in Release too. Its store is only made if a preview calls it.
 extension BoardRepository {
     /// For previews: the built-in words and an empty store that is never written to disk.
     static func preview() -> BoardRepository {
@@ -285,4 +285,3 @@ extension BoardRepository {
         }
     }()
 }
-#endif
