@@ -1,6 +1,9 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "" : {
+
+    },
     "%@ will be deleted from the board." : {
       "localizations" : {
         "ar" : {
@@ -318,6 +321,7 @@
       }
     },
     "Clear sentence" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -338,6 +342,7 @@
       }
     },
     "Communication board" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -378,6 +383,7 @@
       }
     },
     "Delete word" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -796,6 +802,7 @@
       }
     },
     "Reset word" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -848,6 +855,7 @@
       }
     },
     "Sentence" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -908,6 +916,7 @@
 
     },
     "Tap a word to edit it" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -1091,6 +1100,9 @@
     "أضف كلمة جديدة بصورة وصوت من عندك" : {
 
     },
+    "إرجاع الكلمة" : {
+
+    },
     "إغلاق" : {
 
     },
@@ -1145,6 +1157,9 @@
     "الهدف: " : {
 
     },
+    "تعديل الكلمة" : {
+
+    },
     "تعلّم النمذجة بخطوات بسيطة ومواقف يومية تتدرب عليها مع طفلك" : {
 
     },
@@ -1152,6 +1167,9 @@
 
     },
     "حذف آخر كلمة" : {
+
+    },
+    "حذف الكلمة" : {
 
     },
     "دليل التواصل" : {

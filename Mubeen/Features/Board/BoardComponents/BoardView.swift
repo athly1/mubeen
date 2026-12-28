@@ -202,6 +202,8 @@ struct BoardView: View {
                     Image(cover)
                         .resizable().scaledToFit()
                         .frame(height: height * 0.60)
+                        // The covers have a white background; multiply lets the folder color show through it.
+                        .blendMode(.multiply)
                         .accessibilityHidden(true)
                 }
                 Text(style.title).font(.headline).lineLimit(1).minimumScaleFactor(0.7)
