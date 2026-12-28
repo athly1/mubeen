@@ -6,16 +6,20 @@ struct BoardView: View {
     @Environment(AudioPlayer.self) private var audio
     // The words, from words.json plus the caregiver's changes. Never copied here.
     @Environment(BoardRepository.self) private var repository
+    // The practice scenario started from the communication guide. Optional, so previews work without it.
+    @Environment(ModelingCoordinator.self) private var modeling: ModelingCoordinator?
+    @Environment(\.locale) private var locale
     @State private var sentence: [BoardWord] = []
     @State private var folder: WordCategory?
     @State private var showingParentMode = false
 
-    // التسلسل: أبغى، ثم تكلم، ثم المجلد، ثم البيت
+    // التسلسل: أبغى، ثم تكلم، ثم المجلد، ثم البيت، ثم وضع الوالدين
     @State private var tips = TipGroup(.ordered) {
         TapWordTip()
         SpeakTip()
         FoldersTip()
         HomeTip()
+        ParentModeTip()
     }
     // فاضي = كارد اختيار الصوت لسه ظاهر
     @AppStorage("childVoice") private var chosenVoice: ChildVoice?
@@ -42,6 +46,13 @@ struct BoardView: View {
             let height = max(100, (geo.size.height - 86 - gap * 5) / CGFloat(24 / columns))
             VStack(spacing: gap) {
                 toolbar
+                if let scenario = modeling?.activeScenario {
+                    ModelingInstructionOverlay(
+                        scenario: scenario,
+                        categoryGuidance: folderGuidance,
+                        onFinish: { modeling?.finish() }
+                    )
+                }
                 ScrollView {
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: gap), count: columns), spacing: gap) {
                         let words = folder.map(repository.words(in:)) ?? repository.mainBoardWords
@@ -71,7 +82,7 @@ struct BoardView: View {
         .foregroundStyle(Color(white: 0.12))
         .buttonStyle(.plain)
         .sheet(isPresented: $showingParentMode) {
-            ParentModeView()
+            ParentModeEntryView()
         }
         .environment(\.layoutDirection, .rightToLeft)
     }
@@ -94,6 +105,8 @@ struct BoardView: View {
             bubble(tip, at: proxy[spot], in: proxy.size, above: true)
         } else if let tip = currentTip as? HomeTip, let spot = spots[.home] {
             bubble(tip, at: proxy[spot], in: proxy.size)
+        } else if let tip = currentTip as? ParentModeTip, let spot = spots[.parentMode] {
+            TipBubble(tip: tip, spot: .parentMode, target: proxy[spot], size: proxy.size)
         }
     }
 
@@ -112,12 +125,43 @@ struct BoardView: View {
             .offset(x: x, y: above ? 0 : target.maxY + 4)
     }
 
+    // MARK: - المواقف التدريبية (من دليل التواصل)
+
+    private var targetWordIDs: Set<String> {
+        Set(modeling?.activeScenario?.targetWordIDs ?? [])
+    }
+
+    /// Folders that hold a word of the running scenario.
+    private var guidedFolders: [WordCategory] {
+        let targets = targetWordIDs
+        guard !targets.isEmpty else { return [] }
+        return WordCategory.folders.filter { category in
+            repository.words(in: category).contains { targets.contains($0.id) }
+        }
+    }
+
+    private var isArabic: Bool { locale.identifier.lowercased().hasPrefix("ar") }
+
+    private var folderGuidance: String? {
+        let names = guidedFolders.map { isArabic ? (Self.folderStyles[$0]?.title ?? "") : $0.localizedTitle }
+        guard let first = names.first else { return nil }
+        if isArabic {
+            return names.count == 1
+                ? "افتح تصنيف \(first) للعثور على الكلمة."
+                : "افتح التصنيفات: \(names.joined(separator: "، "))."
+        }
+        return names.count == 1
+            ? "Open the \(first) category to find the word."
+            : "Open these categories: \(names.joined(separator: ", "))."
+    }
+
     // MARK: - الأزرار
 
     private func folderButton(_ category: WordCategory, height: CGFloat) -> some View {
         let style = Self.folderStyles[category] ?? (category.rawValue, .gray, "")
         // النصيحة على أول مجلد بس
         let isTipSpot = category == WordCategory.folders.first
+        let isGuided = guidedFolders.contains(category)
         return Button {
             folder = folder == category ? nil : category
             if folder != nil { finish(FoldersTip()) } // جديد
@@ -132,9 +176,12 @@ struct BoardView: View {
                 Text(style.title).font(.headline).lineLimit(1).minimumScaleFactor(0.7)
             }
             .frame(maxWidth: .infinity).frame(height: height)
-            .background(style.color.opacity(folder == category ? 0.20 : 0.045))
+            .background(style.color.opacity(folder == category ? 0.20 : isGuided ? 0.12 : 0.045))
             .clipShape(RoundedRectangle(cornerRadius: 15))
-            .overlay(RoundedRectangle(cornerRadius: 15).stroke(style.color.opacity(0.5), lineWidth: folder == category ? 3 : 1))
+            .overlay(
+                RoundedRectangle(cornerRadius: 15)
+                    .stroke(isGuided ? Color.orange : style.color.opacity(0.5), lineWidth: isGuided || folder == category ? 3 : 1)
+            )
         }
         .accessibilityLabel(style.title)
         .accessibilityAddTraits(folder == category ? .isSelected : [])
@@ -144,6 +191,7 @@ struct BoardView: View {
     private var toolbar: some View {
         HStack(spacing: 8) {
             Button {
+                finish(ParentModeTip())
                 showingParentMode = true
             } label: {
                 Image(systemName: "figure.and.child.holdinghands")
@@ -153,6 +201,7 @@ struct BoardView: View {
                     .background(Color(white: 0.12), in: RoundedRectangle(cornerRadius: 14))
             }
             .accessibilityLabel("وضع الوالدين")
+            .tipSpot(.parentMode)
             if folder != nil {
                 Button {
                     finish(HomeTip()) // جديد
@@ -248,6 +297,12 @@ struct BoardView: View {
             }
             .frame(maxWidth: .infinity).frame(height: height)
             .background(.white, in: RoundedRectangle(cornerRadius: 15))
+            .overlay {
+                // كلمة من الموقف التدريبي
+                if targetWordIDs.contains(tile.id) {
+                    RoundedRectangle(cornerRadius: 15).stroke(Color.orange, lineWidth: 4)
+                }
+            }
             .shadow(color: .black.opacity(0.07), radius: 4, y: 2)
         }
         .accessibilityLabel(word)
@@ -261,7 +316,8 @@ struct BoardView: View {
 
 /// الأزرار اللي تطلع عندها النصائح.
 nonisolated enum TipSpot: Hashable {
-    case word, speak, folder, home
+    case word, speak, folder, home, parentMode
+    case addWord, editWord, guide  // في وضع الوالدين
 }
 
 /// يوصل مكان كل زر للوحة، عشان تطلع النصيحة عنده.

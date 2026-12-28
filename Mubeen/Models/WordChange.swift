@@ -10,6 +10,9 @@ final class WordChange {
     var text: String?  // nil = unchanged; never stores the built-in Arabic text
     @Attribute(.externalStorage) var picture: Data?
     @Attribute(.externalStorage) var recording: Data?
+    var englishText: String?  // nil = unchanged
+    var category: WordCategory?  // the folder the caregiver moved the word to; nil = its built-in one
+    var categoryPosition: Int?  // position in that folder; nil when `category` is nil
 
     init(wordID: String) {
         self.wordID = wordID

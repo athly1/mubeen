@@ -9,6 +9,9 @@ import TipKit
     @State private var boardRepository: BoardRepository
     @State private var audioPlayer = AudioPlayer()
     @State private var voiceRecorder = VoiceRecorder()
+    // The practice scenarios in ParentMode's communication guide.
+    @State private var modelingCoordinator = ModelingCoordinator()
+    @State private var modelingScenarios = ModelingScenarioRepository()
 
     init() {
         try? Tips.configure([.displayFrequency(.immediate)])
@@ -31,6 +34,8 @@ import TipKit
                 .environment(boardRepository)
                 .environment(audioPlayer)
                 .environment(voiceRecorder)
+                .environment(modelingCoordinator)
+                .environment(modelingScenarios)
         }
         .modelContainer(modelContainer)
     }

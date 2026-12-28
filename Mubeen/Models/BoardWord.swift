@@ -20,4 +20,5 @@ struct BoardWord: Identifiable {
     let recording: Data?  // caregiver's recording; plays instead of the child voice
     let isAdded: Bool  // added words can be deleted; built-in words can only be reset
     let hasChangedText: Bool  // the bundled child voice clip only plays if this is false
+    let hasChanges: Bool  // a built-in word with any saved change (text, picture, recording or category), so it can be reset
 }

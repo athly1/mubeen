@@ -8,6 +8,7 @@ import SwiftData
 final class AddedWord {
     var id: String = UUID().uuidString
     var text: String = ""
+    var englishText: String?  // optional; nil = show `text`
     var category: WordCategory = WordCategory.feelings
     @Attribute(.externalStorage) var picture: Data?
     @Attribute(.externalStorage) var recording: Data?

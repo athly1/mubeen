@@ -1,0 +1,38 @@
+[
+  {
+    "id": "meal_time",
+    "titleAr": "وقت الأكل",
+    "titleEn": "Meal Time",
+    "descriptionAr": "نمذجة كلمات أثناء الوجبة.",
+    "descriptionEn": "Model words during a meal.",
+    "goalAr": "نمذجة الطلب والتعليق.",
+    "goalEn": "Model requesting and commenting.",
+    "instructionsAr": "اضغط «موية» أو «تمر» أثناء قول الكلمة، ثم انتظر.",
+    "instructionsEn": "Tap “Water” or “Dates” as you say the word, then wait.",
+    "targetWordIDs": ["word_water", "word_food", "word_dates"]
+  },
+  {
+    "id": "play_time",
+    "titleAr": "وقت اللعب",
+    "titleEn": "Play Time",
+    "descriptionAr": "نمذجة المشاعر أثناء اللعب.",
+    "descriptionEn": "Model feelings during play.",
+    "goalAr": "التعبير عن الاستمتاع أو الراحة.",
+    "goalEn": "Express enjoyment or a need for a break.",
+    "instructionsAr": "اضغط «مبسوط» أو «تعبان»، ثم انتظر استجابة طفلك.",
+    "instructionsEn": "Tap “Happy” or “Tired”, then wait for your child’s response.",
+    "targetWordIDs": ["word_play", "word_toy", "word_happy", "word_tired"]
+  },
+  {
+    "id": "reading_time",
+    "titleAr": "وقت القراءة",
+    "titleEn": "Reading Time",
+    "descriptionAr": "نمذجة التعليق أثناء القصة.",
+    "descriptionEn": "Model comments during a story.",
+    "goalAr": "وصف الشخصيات والأحداث.",
+    "goalEn": "Describe characters and events.",
+    "instructionsAr": "اضغط «أقرا» ثم «مبسوط» أو «زعلان» أثناء القصة.",
+    "instructionsEn": "Tap “Read”, then “Happy” or “Sad” during the story.",
+    "targetWordIDs": ["word_read", "word_book", "word_happy", "word_sad"]
+  }
+]

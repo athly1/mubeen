@@ -70,6 +70,32 @@ final class BoardRepository {
         try updateChange(for: wordID) { $0.recording = recording }
     }
 
+    /// Saves everything on the ParentMode edit screen for a built-in word, in one go.
+    /// Whatever matches the built-in word is stored as "unchanged".
+    /// Moving it to another folder puts it at the end there; its place on the main board doesn't move.
+    func updateBuiltInWord(
+        _ wordID: String, text: String, englishText: String, category: WordCategory, picture: Data?, recording: Data?
+    ) throws {
+        guard let builtIn = builtInWords.first(where: { $0.id == wordID }),
+              let current = words.first(where: { $0.id == wordID }) else { return }
+        let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        let english = Self.english(englishText, for: text)
+        let newPosition = nextPosition(in: category)
+        try updateChange(for: wordID) { change in
+            change.text = (text.isEmpty || text == builtIn.arabicText) ? nil : text
+            change.englishText = (english == builtIn.englishText || english == builtIn.arabicText) ? nil : english
+            if picture != change.picture { change.picture = picture.map(Self.shrunk) }
+            change.recording = recording
+            if category == builtIn.category {
+                change.category = nil
+                change.categoryPosition = nil
+            } else if category != current.category {
+                change.category = category
+                change.categoryPosition = newPosition
+            }
+        }
+    }
+
     /// Removes every change to a built-in word.
     func reset(_ wordID: String) throws {
         try fetchChanges(for: wordID).forEach(context.delete)
@@ -78,28 +104,36 @@ final class BoardRepository {
 
     // MARK: - Added words
 
-    /// Adds a word at the end of its category. The screen makes text, category and picture required.
-    func addWord(text: String, category: WordCategory, picture: Data, recording: Data?) throws {
+    /// Adds a word at the end of its category. The picture and the English text are optional.
+    func addWord(
+        text: String, englishText: String = "", category: WordCategory, picture: Data?, recording: Data?
+    ) throws {
+        let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
         let word = AddedWord(
-            text: text.trimmingCharacters(in: .whitespacesAndNewlines),
+            text: text,
             category: category,
-            picture: Self.shrunk(picture),
+            picture: picture.map(Self.shrunk),
             position: nextPosition(in: category)
         )
+        word.englishText = Self.english(englishText, for: text)
         word.recording = recording
         context.insert(word)
         try save()
     }
 
     /// Saves edits to an added word. Moving it to another category puts it at the end there.
-    func editAddedWord(_ id: String, text: String, category: WordCategory, picture: Data, recording: Data?) throws {
+    func editAddedWord(
+        _ id: String, text: String, englishText: String = "", category: WordCategory, picture: Data?, recording: Data?
+    ) throws {
+        let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard let word = try fetchAddedWord(id) else { return }
         if word.category != category {
             word.position = nextPosition(in: category)
             word.category = category
         }
-        word.text = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        if picture != word.picture { word.picture = Self.shrunk(picture) }
+        word.text = text
+        word.englishText = Self.english(englishText, for: text)
+        if picture != word.picture { word.picture = picture.map(Self.shrunk) }
         word.recording = recording
         try save()
     }
@@ -124,7 +158,8 @@ final class BoardRepository {
             context.insert(change)
         }
         edit(change)
-        if change.text == nil, change.picture == nil, change.recording == nil {
+        if change.text == nil, change.picture == nil, change.recording == nil,
+           change.englishText == nil, change.category == nil {
             context.delete(change)
         }
         try save()
@@ -155,6 +190,12 @@ final class BoardRepository {
         (words(in: category).map(\.categoryPosition).max() ?? -1) + 1
     }
 
+    /// The English text to store, or nil if it's empty or only repeats the Arabic text.
+    private static func english(_ englishText: String, for text: String) -> String? {
+        let english = englishText.trimmingCharacters(in: .whitespacesAndNewlines)
+        return (english.isEmpty || english == text) ? nil : english
+    }
+
     // MARK: - Building tiles
 
     /// Rebuilds every tile from words.json plus what is saved.
@@ -171,15 +212,16 @@ final class BoardRepository {
         return BoardWord(
             id: word.id,
             arabicText: changedText ?? word.arabicText,
-            // Typed text shows exactly as typed in both languages.
-            englishText: changedText ?? word.englishText ?? word.arabicText,
-            category: word.category,
+            // Typed text shows exactly as typed in both languages, unless they also typed English.
+            englishText: change?.englishText ?? changedText ?? word.englishText ?? word.arabicText,
+            category: change?.category ?? word.category,
             mainBoardPosition: word.mainBoardPosition,
-            categoryPosition: word.categoryPosition,
+            categoryPosition: change?.categoryPosition ?? word.categoryPosition,
             picture: change?.picture,
             recording: change?.recording,
             isAdded: false,
-            hasChangedText: changedText != nil
+            hasChangedText: changedText != nil,
+            hasChanges: change != nil
         )
     }
 
@@ -187,14 +229,15 @@ final class BoardRepository {
         BoardWord(
             id: word.id,
             arabicText: word.text,
-            englishText: word.text,
+            englishText: word.englishText ?? word.text,
             category: word.category,
             mainBoardPosition: nil,
             categoryPosition: word.position,
             picture: word.picture,
             recording: word.recording,
             isAdded: true,
-            hasChangedText: false
+            hasChangedText: false,
+            hasChanges: false
         )
     }
 

@@ -1,7 +1,18 @@
-//
-//  CategorySelectionViewModel.swift
-//  MyApp
-//
-//  Created by Athari Alotaibi on 17/07/1448 AH.
-//
+import Foundation
+import Observation
 
+@MainActor
+@Observable
+final class CategorySelectionViewModel {
+    let categories: [WordCategory]
+    var selectedCategory: WordCategory?
+
+    init(categories: [WordCategory] = WordCategory.folders, selectedCategory: WordCategory? = nil) {
+        self.categories = categories
+        self.selectedCategory = selectedCategory
+    }
+
+    func select(_ category: WordCategory) {
+        selectedCategory = category
+    }
+}
