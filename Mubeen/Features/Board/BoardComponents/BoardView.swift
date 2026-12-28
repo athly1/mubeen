@@ -1,20 +1,116 @@
 import SwiftUI
 
-struct BoardView: View {
-    var voice: ChildVoice
-    @Environment(AudioPlayer.self) private var audio
-    // The words, from words.json plus the caregiver's changes. Never copied here.
-    @Environment(BoardRepository.self) private var repository
-    @State private var sentence: [BoardWord] = []
-    @State private var folder: WordCategory?
+enum BoardCharacter: String {
+    case boy = "BoardBoy"
+    case girl = "BoardGirl"
+}
 
-    private static let folderStyles: [WordCategory: (title: String, color: Color)] = [
-        .people: ("الأشخاص", .pink),
-        .feelings: ("المشاعر", .purple),
-        .actions: ("الأفعال", .indigo),
-        .places: ("الأماكن", .purple.opacity(0.7)),
-        .things: ("الأشياء", .blue),
-        .food: ("الأكل", .orange)
+// IDs match the shared words.json and stay the same for both characters.
+struct BoardCardWord: Identifiable {
+    let id: String
+    let arabicText: String
+}
+
+struct BoardView: View {
+    var character: BoardCharacter
+    @State private var sentence: [BoardCardWord] = []
+    @State private var folder: Int?
+    @State private var showingParentMode = false
+
+    private let core: [BoardCardWord] = [
+        .init(id: "word_i", arabicText: "أنا"),
+        .init(id: "word_you", arabicText: "أنت"),
+        .init(id: "word_this", arabicText: "هذا"),
+        .init(id: "word_here", arabicText: "هنا"),
+        .init(id: "word_water", arabicText: "موية"),
+        .init(id: "word_want", arabicText: "أبغى"),
+        .init(id: "word_more", arabicText: "أكثر"),
+        .init(id: "word_not", arabicText: "ما"),
+        .init(id: "word_extra", arabicText: "زيادة"),
+        .init(id: "word_finished", arabicText: "خلصت"),
+        .init(id: "word_food", arabicText: "أكل"),
+        .init(id: "word_help", arabicText: "ساعدني"),
+        .init(id: "word_yes", arabicText: "إيه"),
+        .init(id: "word_no", arabicText: "لا"),
+        .init(id: "word_enough", arabicText: "بس"),
+        .init(id: "word_that", arabicText: "هذاك"),
+        .init(id: "word_tired", arabicText: "تعبان"),
+        .init(id: "word_hurts", arabicText: "يعورني")
+    ]
+    private let groups: [(title: String, color: Color, cover: String, words: [BoardCardWord])] = [
+        ("الأشخاص", .pink, "ماما", [
+            .init(id: "word_mom", arabicText: "ماما"),
+            .init(id: "word_dad", arabicText: "بابا"),
+            .init(id: "word_brother", arabicText: "أخوي"),
+            .init(id: "word_sister", arabicText: "أختي"),
+            .init(id: "word_grandpa", arabicText: "جدي"),
+            .init(id: "word_grandma", arabicText: "جدتي"),
+            .init(id: "word_baby", arabicText: "البيبي"),
+            .init(id: "word_friend", arabicText: "صديقي"),
+            .init(id: "word_teacher", arabicText: "معلمتي"),
+            .init(id: "word_doctor", arabicText: "دكتور")
+        ]),
+        ("المشاعر", .purple, "متحمس", [
+            .init(id: "word_happy", arabicText: "مبسوط"),
+            .init(id: "word_sad", arabicText: "حزين"),
+            .init(id: "word_scared", arabicText: "خايف"),
+            .init(id: "word_upset", arabicText: "زعلان"),
+            .init(id: "word_tired", arabicText: "تعبان"),
+            .init(id: "word_sleepy", arabicText: "نعسان"),
+            .init(id: "word_hungry", arabicText: "جوعان"),
+            .init(id: "word_thirsty", arabicText: "عطشان"),
+            .init(id: "word_excited", arabicText: "متحمس")
+        ]),
+        ("الأفعال", .indigo, "أروح", [
+            .init(id: "word_play", arabicText: "ألعب"),
+            .init(id: "word_sleep", arabicText: "أنام"),
+            .init(id: "word_eat", arabicText: "آكل"),
+            .init(id: "word_drink", arabicText: "أشرب"),
+            .init(id: "word_go", arabicText: "أروح"),
+            .init(id: "word_sit", arabicText: "أقعد"),
+            .init(id: "word_stand", arabicText: "أوقف"),
+            .init(id: "word_listen", arabicText: "أسمع"),
+            .init(id: "word_see", arabicText: "أشوف"),
+            .init(id: "word_read", arabicText: "أقرا"),
+            .init(id: "word_draw", arabicText: "أرسم"),
+            .init(id: "word_open", arabicText: "أفتح")
+        ]),
+        ("الأماكن", .purple.opacity(0.7), "البيت", [
+            .init(id: "word_home", arabicText: "البيت"),
+            .init(id: "word_school", arabicText: "المدرسة"),
+            .init(id: "word_park", arabicText: "الحديقة"),
+            .init(id: "word_bathroom", arabicText: "الحمام"),
+            .init(id: "word_kitchen", arabicText: "المطبخ"),
+            .init(id: "word_my_room", arabicText: "غرفتي"),
+            .init(id: "word_hospital", arabicText: "المستشفى"),
+            .init(id: "word_market", arabicText: "السوق"),
+            .init(id: "word_car", arabicText: "السيارة")
+        ]),
+        ("الأشياء", .blue, "كورة", [
+            .init(id: "word_toy", arabicText: "لعبة"),
+            .init(id: "word_ball", arabicText: "كورة"),
+            .init(id: "word_book", arabicText: "كتاب"),
+            .init(id: "word_pen", arabicText: "قلم"),
+            .init(id: "word_phone", arabicText: "جوال"),
+            .init(id: "word_bag", arabicText: "شنطة"),
+            .init(id: "word_chair", arabicText: "كرسي"),
+            .init(id: "word_clothes", arabicText: "ملابس"),
+            .init(id: "word_shoes", arabicText: "جزمة")
+        ]),
+        ("الأكل", .orange, "تفاح", [
+            .init(id: "word_water", arabicText: "موية"),
+            .init(id: "word_milk", arabicText: "حليب"),
+            .init(id: "word_juice", arabicText: "عصير"),
+            .init(id: "word_bread", arabicText: "خبز"),
+            .init(id: "word_rice", arabicText: "رز"),
+            .init(id: "word_chicken", arabicText: "دجاج"),
+            .init(id: "word_apple", arabicText: "تفاح"),
+            .init(id: "word_banana", arabicText: "موز"),
+            .init(id: "word_dates", arabicText: "تمر"),
+            .init(id: "word_eggs", arabicText: "بيض"),
+            .init(id: "word_cheese", arabicText: "جبن"),
+            .init(id: "word_yogurt", arabicText: "زبادي")
+        ])
     ]
 
     var body: some View {
@@ -26,30 +122,35 @@ struct BoardView: View {
                 toolbar
                 ScrollView {
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: gap), count: columns), spacing: gap) {
-                        let words = folder.map(repository.words(in:)) ?? repository.mainBoardWords
-                        // At least 18 cells keep the folders in place; a folder with added words grows and scrolls.
-                        ForEach(0..<max(18, words.count), id: \.self) { index in
+                        ForEach(0..<18, id: \.self) { index in
+                            let words = folder.map { groups[$0].words } ?? core
                             if index < words.count {
                                 card(words[index], height: height)
                             } else if columns == 6 {
                                 Color.clear.frame(height: height)
                             }
                         }
-                        ForEach(WordCategory.folders) { category in
-                            let style = Self.folderStyles[category] ?? (category.rawValue, .gray)
+                        ForEach(groups.indices, id: \.self) { i in
+                            let group = groups[i]
                             Button {
-                                folder = folder == category ? nil : category
+                                folder = folder == i ? nil : i
                             } label: {
-                                VStack {
-                                    Image(systemName: folder == category ? "folder.badge.minus" : "folder.fill")
-                                        .font(.title).foregroundStyle(style.color)
-                                    Text(style.title).font(.headline)
+                                VStack(spacing: 3) {
+                                    if let cover = picture(for: group.cover) {
+                                        Image(cover)
+                                            .resizable().scaledToFit()
+                                            .frame(height: height * 0.60)
+                                            .accessibilityHidden(true)
+                                    }
+                                    Text(group.title).font(.headline).lineLimit(1).minimumScaleFactor(0.7)
                                 }
                                 .frame(maxWidth: .infinity).frame(height: height)
-                                .background(style.color.opacity(folder == category ? 0.20 : 0.045))
+                                .background(group.color.opacity(folder == i ? 0.20 : 0.045))
                                 .clipShape(RoundedRectangle(cornerRadius: 15))
-                                .overlay(RoundedRectangle(cornerRadius: 15).stroke(style.color.opacity(0.5), lineWidth: folder == category ? 3 : 1))
+                                .overlay(RoundedRectangle(cornerRadius: 15).stroke(group.color.opacity(0.5), lineWidth: folder == i ? 3 : 1))
                             }
+                            .accessibilityLabel(group.title)
+                            .accessibilityAddTraits(folder == i ? .isSelected : [])
                         }
                     }.padding(5)
                 }
@@ -58,17 +159,30 @@ struct BoardView: View {
         .background(Color(white: 0.98))
         .foregroundStyle(Color(white: 0.12))
         .buttonStyle(.plain)
+        .sheet(isPresented: $showingParentMode) {
+            ParentModeView()
+        }
         .environment(\.layoutDirection, .rightToLeft)
     }
 
     private var toolbar: some View {
         HStack(spacing: 8) {
+            Button {
+                showingParentMode = true
+            } label: {
+                Image(systemName: "figure.and.child.holdinghands")
+                    .font(.system(size: 21, weight: .medium))
+                    .foregroundStyle(.white)
+                    .frame(width: 48, height: 48)
+                    .background(Color(white: 0.12), in: RoundedRectangle(cornerRadius: 14))
+            }
+            .accessibilityLabel("وضع الوالدين")
             if folder != nil {
                 Button { folder = nil } label: { Image(systemName: "house.fill").frame(width: 44, height: 44) }
                     .accessibilityLabel("اللوحة الرئيسية")
             }
             Button {
-                audio.play(sentence, voice: voice)
+                // fix this with the real audio
             } label: {
                 Label("تكلم", systemImage: "speaker.wave.2.fill")
                     .font(.headline).padding(.horizontal, 12).frame(height: 48)
@@ -84,7 +198,7 @@ struct BoardView: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack {
                         ForEach(sentence.indices, id: \.self) { i in
-                            Text(spokenWord(sentence[i])).font(.headline).padding(8)
+                            Text(spokenWord(sentence[i].arabicText)).font(.headline).padding(8)
                                 .background(.white, in: RoundedRectangle(cornerRadius: 9)).id(i)
                         }
                     }.padding(.horizontal, 6).frame(height: 54)
@@ -95,44 +209,44 @@ struct BoardView: View {
         }
     }
 
-    /// Feelings the girl says with ة. Text the caregiver typed shows exactly as typed.
-    private static let girlFormIDs: Set<String> = [
-        "word_happy", "word_sad", "word_scared", "word_upset", "word_tired",
-        "word_sleepy", "word_hungry", "word_thirsty", "word_excited"
-    ]
-
-    private func spokenWord(_ word: BoardWord) -> String {
-        guard voice == .girl, !word.hasChangedText, Self.girlFormIDs.contains(word.id) else { return word.arabicText }
-        return word.arabicText + "ة"
+    private func spokenWord(_ word: String) -> String {
+        guard character == .girl else { return word }
+        switch word {
+        case "مبسوط", "حزين", "خايف", "زعلان", "تعبان", "نعسان", "جوعان", "عطشان", "متحمس":
+            return word + "ة"
+        default:
+            return word
+        }
     }
 
     // Original Mulberry symbols. See MulberryCredits.txt for attribution.
     private static let symbols: [String: ImageResource] = [
-        "word_ball": .boardFootball, "word_pen": .boardPencil, "word_chair": .boardChair,
-        "word_home": .boardHouse, "word_school": .boardSchool,
-        "word_bathroom": .boardToilet, "word_car": .boardCar,
+        "كورة": .boardFootball, "قلم": .boardPencil, "كرسي": .boardChair,
+        "البيت": .boardHouse, "المدرسة": .boardSchool,
+        "الحمام": .boardToilet, "السيارة": .boardCar,
         // Additional Mulberry artwork is listed in MulberryFoodCredits.txt.
-        "word_water": .boardWater, "word_milk": .boardMilk, "word_juice": .boardOrangeJuice,
-        "word_bread": .boardBread, "word_rice": .boardRice, "word_chicken": .boardChickenLeg,
-        "word_apple": .boardApple, "word_banana": .boardBanana, "word_dates": .boardDates,
-        "word_eggs": .boardEggs, "word_cheese": .boardCheese, "word_yogurt": .boardYogurt,
-        "word_phone": .boardMobilePhone, "word_bag": .boardSchoolBag, "word_food": .boardFood
+        "موية": .boardWater, "حليب": .boardMilk, "عصير": .boardOrangeJuice,
+        "خبز": .boardBread, "رز": .boardRice, "دجاج": .boardChickenLeg,
+        "تفاح": .boardApple, "موز": .boardBanana, "تمر": .boardDates,
+        "بيض": .boardEggs, "جبن": .boardCheese, "زبادي": .boardYogurt,
+        "جوال": .boardMobilePhone, "شنطة": .boardSchoolBag, "أكل": .boardFood
     ]
 
-    private func card(_ tile: BoardWord, height: CGFloat) -> some View {
-        let word = spokenWord(tile)
-        let picture = voice.illustration(for: tile.id) ?? FamilyPictures.images[tile.id]
-            ?? Self.symbols[tile.id] ?? BoardPictures.images[tile.id]
+    private func picture(for key: String) -> ImageResource? {
+        character.illustration(for: key) ?? FamilyPictures.images[key]
+            ?? Self.symbols[key] ?? BoardPictures.images[key]
+    }
+
+    private func card(_ item: BoardCardWord, height: CGFloat) -> some View {
+        let key = item.arabicText
+        let word = spokenWord(key)
+        let picture = picture(for: key)
         return Button {
-            sentence.append(tile)
-            audio.play([tile], voice: voice)
+            sentence.append(item)
         } label: {
             VStack(spacing: 3) {
-                if let data = tile.picture, let photo = UIImage(data: data) {
-                    // The caregiver's photo replaces the bundled picture.
-                    Image(uiImage: photo).resizable().scaledToFit().frame(height: height * 0.64)
-                } else if tile.id == "word_i" {
-                    Image(voice == .girl ? "BoardGirl" : "BoardBoy").resizable().scaledToFit().frame(height: height * 0.64)
+                if word == "أنا" {
+                    Image(character.rawValue).resizable().scaledToFit().frame(height: height * 0.64)
                 } else if let symbol = picture {
                     Image(symbol).resizable().scaledToFit().frame(height: height * 0.64)
                 } else {
@@ -144,13 +258,13 @@ struct BoardView: View {
             .frame(maxWidth: .infinity).frame(height: height)
             .background(.white, in: RoundedRectangle(cornerRadius: 15))
             .shadow(color: .black.opacity(0.07), radius: 4, y: 2)
-        }.accessibilityLabel(word)
+        }
+        .accessibilityLabel(word)
+        .accessibilityIdentifier(item.id)
     }
 
 }
 
 #Preview("بنت") {
-    BoardView(voice: .girl).frame(width: 1024, height: 720)
-        .environment(AudioPlayer())
-        .environment(BoardRepository.preview())
+    BoardView(character: .girl).frame(width: 1024, height: 720)
 }
