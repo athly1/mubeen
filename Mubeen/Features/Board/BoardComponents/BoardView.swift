@@ -11,7 +11,8 @@ struct BoardView: View {
     @Environment(\.locale) private var locale
     @State private var sentence: [BoardWord] = []
     @State private var folder: WordCategory?
-    @State private var showingParentMode = false
+    // Parent Mode runs on this same board; nil means the child's normal board.
+    @State private var parentMode: ParentModeViewModel?
 
     // التسلسل: أبغى، ثم تكلم، ثم المجلد، ثم البيت، ثم وضع الوالدين
     @State private var tips = TipGroup(.ordered) {
@@ -21,12 +22,19 @@ struct BoardView: View {
         HomeTip()
         ParentModeTip()
     }
+    // نصائح وضع الوالدين: كلمة جديدة، ثم تعديل، ثم اختيار كلمة، ثم دليل التواصل
+    @State private var parentTips = TipGroup(.ordered) {
+        AddWordTip()
+        EditWordTip()
+        PickWordTip()
+        GuideTip()
+    }
     // فاضي = كارد اختيار الصوت لسه ظاهر
     @AppStorage("childVoice") private var chosenVoice: ChildVoice?
 
     // ما تطلع أي نصيحة إلا بعد اختيار الصوت
     private var currentTip: (any Tip)? {
-        chosenVoice == nil ? nil : tips.currentTip
+        chosenVoice == nil ? nil : parentMode == nil ? tips.currentTip : parentTips.currentTip
     }
 
     // cover: the word whose picture shows on the folder.
@@ -40,6 +48,33 @@ struct BoardView: View {
     ]
 
     var body: some View {
+        HStack(spacing: 0) {
+            // First in right-to-left, so the sidebar sits on the right of the board.
+            if let parentMode {
+                ParentModeView(viewModel: parentMode, finishTip: finish, onExit: { self.parentMode = nil })
+                    .padding(.trailing, 14)
+            }
+            board
+        }
+        // النصيحة تطلع فوق اللوحة بدون ما تحجز الضغطات
+        .overlayPreferenceValue(TipSpotKey.self) { spots in
+            GeometryReader { proxy in
+                tipLayer(spots, proxy)
+            }
+            .environment(\.layoutDirection, .leftToRight)
+        }
+        .background(Color(white: 0.98))
+        .environment(\.layoutDirection, .rightToLeft)
+        .overlay {
+            if let parentMode { ParentModeChoiceOverlays(viewModel: parentMode) }
+        }
+        // إذا سكر نصيحة التعديل بـ ✕، ما نوقف عند "اختر كلمة"
+        .onChange(of: parentTips.currentTip is PickWordTip) { _, isPicking in
+            if isPicking, parentMode?.isEditing != true { finish(PickWordTip()) }
+        }
+    }
+
+    private var board: some View {
         GeometryReader { geo in
             let columns = geo.size.width >= 700 ? 6 : 3
             let gap: CGFloat = columns == 6 ? 14 : 8
@@ -71,27 +106,15 @@ struct BoardView: View {
                 }
             }.padding(gap)
         }
-        // النصيحة تطلع فوق اللوحة بدون ما تحجز الضغطات
-        .overlayPreferenceValue(TipSpotKey.self) { spots in
-            GeometryReader { proxy in
-                tipLayer(spots, proxy)
-            }
-            .environment(\.layoutDirection, .leftToRight)
-        }
-        .background(Color(white: 0.98))
         .foregroundStyle(Color(white: 0.12))
         .buttonStyle(.plain)
-        .sheet(isPresented: $showingParentMode) {
-            ParentModeEntryView()
-        }
-        .environment(\.layoutDirection, .rightToLeft)
     }
 
     // MARK: - النصائح
 
     /// جديد: ينهي النصيحة إذا كان دورها الحين، فتطلع اللي بعدها.
-    private func finish<T: Tip>(_ tip: T) {
-        if currentTip is T { tip.invalidate(reason: .actionPerformed) }
+    private func finish(_ tip: any Tip) {
+        if let current = currentTip, type(of: current) == type(of: tip) { tip.invalidate(reason: .actionPerformed) }
     }
 
     /// يختار النصيحة الحالية ويحطها عند مكانها.
@@ -107,6 +130,14 @@ struct BoardView: View {
             bubble(tip, at: proxy[spot], in: proxy.size)
         } else if let tip = currentTip as? ParentModeTip, let spot = spots[.parentMode] {
             TipBubble(tip: tip, spot: .parentMode, target: proxy[spot], size: proxy.size)
+        } else if let tip = currentTip as? AddWordTip, let spot = spots[.addWord] {
+            TipBubble(tip: tip, spot: .addWord, target: proxy[spot], size: proxy.size, isBeside: true)
+        } else if let tip = currentTip as? EditWordTip, let spot = spots[.editWord] {
+            TipBubble(tip: tip, spot: .editWord, target: proxy[spot], size: proxy.size, isBeside: true)
+        } else if parentMode?.isEditing == true, let tip = currentTip as? PickWordTip, let spot = spots[.word] {
+            bubble(tip, at: proxy[spot], in: proxy.size)
+        } else if let tip = currentTip as? GuideTip, let spot = spots[.guide] {
+            TipBubble(tip: tip, spot: .guide, target: proxy[spot], size: proxy.size, isBeside: true)
         }
     }
 
@@ -190,18 +221,20 @@ struct BoardView: View {
 
     private var toolbar: some View {
         HStack(spacing: 8) {
-            Button {
-                finish(ParentModeTip())
-                showingParentMode = true
-            } label: {
-                Image(systemName: "figure.and.child.holdinghands")
-                    .font(.system(size: 21, weight: .medium))
-                    .foregroundStyle(.white)
-                    .frame(width: 48, height: 48)
-                    .background(Color(white: 0.12), in: RoundedRectangle(cornerRadius: 14))
+            if parentMode == nil {
+                Button {
+                    finish(ParentModeTip())
+                    parentMode = ParentModeViewModel(boardRepository: repository)
+                } label: {
+                    Image(systemName: "figure.and.child.holdinghands")
+                        .font(.system(size: 21, weight: .medium))
+                        .foregroundStyle(.white)
+                        .frame(width: 48, height: 48)
+                        .background(Color(white: 0.12), in: RoundedRectangle(cornerRadius: 14))
+                }
+                .accessibilityLabel("وضع الوالدين")
+                .tipSpot(.parentMode)
             }
-            .accessibilityLabel("وضع الوالدين")
-            .tipSpot(.parentMode)
             if folder != nil {
                 Button {
                     finish(HomeTip()) // جديد
@@ -276,7 +309,13 @@ struct BoardView: View {
         let word = spokenWord(tile)
         // النصيحة على بطاقة "أبغى" بس
         let isTipSpot = tile.id == "word_want"
+        let isEditing = parentMode?.isEditing == true
         return Button {
+            if isEditing {
+                finish(PickWordTip())
+                parentMode?.showEditWord(tile)
+                return
+            }
             if isTipSpot { finish(TapWordTip()) } // جديد
             sentence.append(tile)
             audio.play([tile], voice: voice)
@@ -301,13 +340,32 @@ struct BoardView: View {
                 // كلمة من الموقف التدريبي
                 if targetWordIDs.contains(tile.id) {
                     RoundedRectangle(cornerRadius: 15).stroke(Color.orange, lineWidth: 4)
+                } else if isEditing {
+                    RoundedRectangle(cornerRadius: 15).stroke(Color.orange, lineWidth: 2)
                 }
             }
             .shadow(color: .black.opacity(0.07), radius: 4, y: 2)
         }
         .accessibilityLabel(word)
+        .accessibilityHint(isEditing ? "تعديل الكلمة" : "")
         .accessibilityIdentifier(tile.id)
         .anchorPreference(key: TipSpotKey.self, value: .bounds) { isTipSpot ? [.word: $0] : [:] }
+        .overlay(alignment: .topLeading) {
+            // Added words can be deleted; changed built-in words can be reset.
+            if isEditing, tile.isAdded || tile.hasChanges {
+                Button {
+                    parentMode?.showDeleteConfirmation(for: tile)
+                } label: {
+                    Image(systemName: tile.isAdded ? "trash.fill" : "arrow.counterclockwise")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(tile.isAdded ? .red : .orange)
+                        .frame(width: 32, height: 32)
+                        .background(.white.opacity(0.94), in: Circle())
+                }
+                .padding(6)
+                .accessibilityLabel(tile.isAdded ? "حذف الكلمة" : "إرجاع الكلمة")
+            }
+        }
     }
 
 }

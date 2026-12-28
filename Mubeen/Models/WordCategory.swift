@@ -20,7 +20,7 @@ enum WordCategory: String, Codable, CaseIterable, Identifiable {
     var id: Self { self }
 
     /// Categories that appear as folders and can hold added words.
-    static var folders: [WordCategory] { allCases.filter { $0 != .core } }
+    nonisolated static var folders: [WordCategory] { allCases.filter { $0 != .core } }
 
     /// The name shown in ParentMode, in the app's language.
     var localizedTitle: String {
