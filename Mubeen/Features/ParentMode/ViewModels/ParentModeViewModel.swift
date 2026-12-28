@@ -1,7 +1,86 @@
-//
-//  ParentModeViewModel.swift
-//  MyApp
-//
-//  Created by Athari Alotaibi on 17/07/1448 AH.
-//
+import Foundation
+import Observation
 
+@MainActor
+@Observable
+final class ParentModeViewModel {
+    var isEditing = false
+    var selectedWord: BoardWord?
+    var isShowingAddWord = false
+    var isShowingEditWord = false
+    var isShowingDeleteConfirmation = false
+    var isShowingGuide = false
+    var isShowingVoiceSelection = false
+    var isShowingSpeechLevelSelection = false
+    var speechLevel: ParentSpeechLevel = .oneWord
+    var selectedVoice: ParentVoice?
+
+    private let boardRepository: BoardRepository
+
+    init(boardRepository: BoardRepository) {
+        self.boardRepository = boardRepository
+    }
+
+    var repositoryForPresentation: BoardRepository {
+        boardRepository
+    }
+
+    var words: [BoardWord] {
+        boardRepository.parentModeWords
+    }
+
+    func toggleEditingMode() {
+        isEditing.toggle()
+        if !isEditing {
+            selectedWord = nil
+        }
+    }
+
+    func showVoiceSelection() {
+        isShowingVoiceSelection = true
+    }
+
+    func selectVoice(_ voice: ParentVoice) {
+        selectedVoice = voice
+        isShowingVoiceSelection = false
+    }
+
+    func showSpeechLevelSelection() {
+        isShowingSpeechLevelSelection = true
+    }
+
+    func selectSpeechLevel(_ level: ParentSpeechLevel) {
+        speechLevel = level
+        isShowingSpeechLevelSelection = false
+    }
+
+    func showAddWord() {
+        selectedWord = nil
+        isShowingAddWord = true
+    }
+
+    func showEditWord(_ word: BoardWord) {
+        selectedWord = word
+        isShowingEditWord = true
+    }
+
+    func showDeleteConfirmation(for word: BoardWord) {
+        guard word.isAdded || word.hasChangedText else { return }
+        selectedWord = word
+        isShowingDeleteConfirmation = true
+    }
+
+    func deleteSelectedWord() {
+        guard let selectedWord else { return }
+        boardRepository.deleteWord(id: selectedWord.id)
+        self.selectedWord = nil
+        isShowingDeleteConfirmation = false
+    }
+
+    func resetSelectedWord() {
+        guard let selectedWord else { return }
+        boardRepository.resetWord(id: selectedWord.id)
+        self.selectedWord = nil
+        isShowingDeleteConfirmation = false
+    }
+}

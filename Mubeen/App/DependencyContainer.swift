@@ -1,2 +1,10 @@
-// Central dependency composition point for the application.
-// Future implementation: Construct and provide repositories, services, and shared dependencies to features.
+import Foundation
+
+@MainActor
+final class DependencyContainer {
+    let boardRepository: BoardRepository
+
+    init() {
+        self.boardRepository = BoardRepository()
+    }
+}

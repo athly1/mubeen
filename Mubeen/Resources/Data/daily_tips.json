@@ -1,0 +1,242 @@
+[
+  {
+    "id": "tip_001",
+    "arabicText": "أثناء اللعب، أشر إلى رموز لوحة التواصل وأنت تتحدث مع طفلك، حتى تريه كيف يستخدمها للتعبير.",
+    "englishText": "During play, point to symbols on the communication board while talking with your child to model how they can communicate.",
+    "category": "AAC Modeling",
+    "sourceName": "AssistiveWare - Learn AAC Guide",
+    "sourceURL": "https://download.assistiveware.com/assistiveware/files/Learn-AAC-guide-English.pdf"
+  },
+  {
+    "id": "tip_002",
+    "arabicText": "لا تستخدم لوحة التواصل للطلبات فقط؛ نمذج كلمات للتعليق والمشاركة والتعبير عن الأفكار أيضًا.",
+    "englishText": "Do not use the communication board only for requesting. Model words for commenting, sharing, and expressing ideas too.",
+    "category": "AAC Modeling",
+    "sourceName": "AssistiveWare - Learn AAC Guide",
+    "sourceURL": "https://download.assistiveware.com/assistiveware/files/Learn-AAC-guide-English.pdf"
+  },
+  {
+    "id": "tip_003",
+    "arabicText": "عندما تقول كلمة لطفلك، حاول الإشارة إلى رمزها في لوحة التواصل في الوقت نفسه.",
+    "englishText": "When saying a word to your child, try pointing to its symbol on the communication board at the same time.",
+    "category": "AAC Modeling",
+    "sourceName": "ASHA - AAC Practice Portal",
+    "sourceURL": "https://www.asha.org/practice-portal/professional-issues/augmentative-and-alternative-communication/"
+  },
+  {
+    "id": "tip_004",
+    "arabicText": "نمذج كلمات متنوعة خلال اليوم، ولا تحصر استخدام اللوحة في نشاط واحد أو موقف واحد.",
+    "englishText": "Model a variety of words throughout the day instead of limiting the board to one activity or situation.",
+    "category": "AAC Modeling",
+    "sourceName": "AssistiveWare - Learn AAC Guide",
+    "sourceURL": "https://download.assistiveware.com/assistiveware/files/Learn-AAC-guide-English.pdf"
+  },
+  {
+    "id": "tip_005",
+    "arabicText": "استخدم كلمات من لوحة التواصل أثناء المحادثات الطبيعية، وليس فقط عندما تطلب من طفلك تنفيذ نشاط.",
+    "englishText": "Use communication board words during natural conversations, not only when asking your child to complete an activity.",
+    "category": "AAC Modeling",
+    "sourceName": "AssistiveWare - Learn AAC Guide",
+    "sourceURL": "https://download.assistiveware.com/assistiveware/files/Learn-AAC-guide-English.pdf"
+  },
+  {
+    "id": "tip_006",
+    "arabicText": "أظهر لطفلك كيفية استخدام الرموز بنفسك؛ فالنمذجة تمنحه مثالًا عمليًا على التواصل.",
+    "englishText": "Show your child how to use symbols yourself. Modeling gives them a practical example of communication.",
+    "category": "AAC Modeling",
+    "sourceName": "ASHA - AAC Practice Portal",
+    "sourceURL": "https://www.asha.org/practice-portal/professional-issues/augmentative-and-alternative-communication/"
+  },
+  {
+    "id": "tip_007",
+    "arabicText": "وقت الأكل، أشر إلى كلمات مرتبطة بالوجبة مثل «أكل» و«ماء» و«انتهيت» أثناء الحديث.",
+    "englishText": "During meals, point to words related to eating, such as 'eat', 'water', and 'finished', while talking.",
+    "category": "Daily Routines",
+    "sourceName": "AssistiveWare - Learn AAC Guide",
+    "sourceURL": "https://download.assistiveware.com/assistiveware/files/Learn-AAC-guide-English.pdf"
+  },
+  {
+    "id": "tip_008",
+    "arabicText": "اجعل لوحة التواصل متاحة لطفلك خلال أنشطته اليومية، حتى يستطيع استخدامها عند الحاجة.",
+    "englishText": "Keep the communication board available during your child's daily activities so they can use it whenever needed.",
+    "category": "Daily Routines",
+    "sourceName": "AssistiveWare - Learn AAC Guide",
+    "sourceURL": "https://download.assistiveware.com/assistiveware/files/Learn-AAC-guide-English.pdf"
+  },
+  {
+    "id": "tip_009",
+    "arabicText": "أثناء قراءة قصة، استخدم لوحة التواصل للتحدث عن الشخصيات والأحداث وما يحدث في الصور.",
+    "englishText": "While reading a story, use the communication board to talk about characters, events, and what is happening in the pictures.",
+    "category": "Daily Routines",
+    "sourceName": "AssistiveWare - Learn AAC Guide",
+    "sourceURL": "https://download.assistiveware.com/assistiveware/files/Learn-AAC-guide-English.pdf"
+  },
+  {
+    "id": "tip_010",
+    "arabicText": "فكر في الأنشطة اليومية التي يمكن دمج لوحة التواصل فيها، وحدد متى وأين ستستخدمونها.",
+    "englishText": "Think about daily activities where the communication board can be included, and plan when and where to use it.",
+    "category": "Daily Routines",
+    "sourceName": "AssistiveWare - Learn AAC Guide",
+    "sourceURL": "https://download.assistiveware.com/assistiveware/files/Learn-AAC-guide-English.pdf"
+  },
+  {
+    "id": "tip_011",
+    "arabicText": "أثناء اللعب، نمذج كلمات تصف النشاط بدلًا من التركيز على أسماء الألعاب والأشياء فقط.",
+    "englishText": "During play, model words that describe the activity instead of focusing only on the names of toys and objects.",
+    "category": "Daily Routines",
+    "sourceName": "AssistiveWare - Learn AAC Guide",
+    "sourceURL": "https://download.assistiveware.com/assistiveware/files/Learn-AAC-guide-English.pdf"
+  },
+  {
+    "id": "tip_012",
+    "arabicText": "تأكد من أن جهاز التواصل مشحون وجاهز للاستخدام قبل الخروج من المنزل.",
+    "englishText": "Make sure the communication device is charged and ready to use before leaving home.",
+    "category": "Daily Routines",
+    "sourceName": "AssistiveWare - Learn AAC Guide",
+    "sourceURL": "https://download.assistiveware.com/assistiveware/files/Learn-AAC-guide-English.pdf"
+  },
+  {
+    "id": "tip_013",
+    "arabicText": "بعد أن ترسل رسالة عبر لوحة التواصل، امنح طفلك وقتًا كافيًا ليأخذ دوره في المحادثة.",
+    "englishText": "After modeling a message on the communication board, give your child enough time to take their turn in the conversation.",
+    "category": "Communication Skills",
+    "sourceName": "ASHA - AAC Practice Portal",
+    "sourceURL": "https://www.asha.org/practice-portal/professional-issues/augmentative-and-alternative-communication/"
+  },
+  {
+    "id": "tip_014",
+    "arabicText": "استمع لمحاولات طفلك في التواصل، سواء استخدم الرموز أو الإشارات أو الأصوات أو الكلمات.",
+    "englishText": "Listen to your child's communication attempts, whether they use symbols, gestures, vocalizations, or words.",
+    "category": "Communication Skills",
+    "sourceName": "ASHA - AAC Practice Portal",
+    "sourceURL": "https://www.asha.org/practice-portal/professional-issues/augmentative-and-alternative-communication/"
+  },
+  {
+    "id": "tip_015",
+    "arabicText": "تجنب إكمال جملة طفلك أو التحدث نيابة عنه؛ امنحه فرصة للتعبير عن رسالته بنفسه.",
+    "englishText": "Avoid finishing your child's sentences or speaking on their behalf. Give them an opportunity to express their own message.",
+    "category": "Communication Skills",
+    "sourceName": "ASHA - AAC Practice Portal",
+    "sourceURL": "https://www.asha.org/practice-portal/professional-issues/augmentative-and-alternative-communication/"
+  },
+  {
+    "id": "tip_016",
+    "arabicText": "استخدم أسئلة مفتوحة تشجع طفلك على التعبير عن أفكاره بدلًا من الاقتصار على أسئلة نعم أو لا.",
+    "englishText": "Use open-ended questions that encourage your child to express ideas instead of relying only on yes-or-no questions.",
+    "category": "Communication Skills",
+    "sourceName": "ASHA - AAC Practice Portal",
+    "sourceURL": "https://www.asha.org/practice-portal/professional-issues/augmentative-and-alternative-communication/"
+  },
+  {
+    "id": "tip_017",
+    "arabicText": "إذا لم تفهم رسالة طفلك، حاول التأكد من قصده بدلًا من افتراض ما يريد قوله.",
+    "englishText": "If you do not understand your child's message, try to clarify what they mean instead of assuming what they want to say.",
+    "category": "Communication Skills",
+    "sourceName": "ASHA - AAC Practice Portal",
+    "sourceURL": "https://www.asha.org/practice-portal/professional-issues/augmentative-and-alternative-communication/"
+  },
+  {
+    "id": "tip_018",
+    "arabicText": "انتبه للمواقف التي تجعل التواصل صعبًا، مثل المقاطعات أو سرعة الحديث أو تداخل أصوات المتحدثين.",
+    "englishText": "Notice situations that make communication difficult, such as interruptions, fast conversations, or overlapping speakers.",
+    "category": "Communication Skills",
+    "sourceName": "ASHA - AAC Practice Portal",
+    "sourceURL": "https://www.asha.org/practice-portal/professional-issues/augmentative-and-alternative-communication/"
+  },
+  {
+    "id": "tip_019",
+    "arabicText": "شارك طفلك النشاط الذي يفضله، واستخدم لوحة التواصل للتحدث عما يحدث أثناء مشاركتكما.",
+    "englishText": "Join your child in an activity they enjoy and use the communication board to talk about what is happening together.",
+    "category": "Parent-Child Interaction",
+    "sourceName": "AssistiveWare - Learn AAC Guide",
+    "sourceURL": "https://download.assistiveware.com/assistiveware/files/Learn-AAC-guide-English.pdf"
+  },
+  {
+    "id": "tip_020",
+    "arabicText": "أشرك أفراد الأسرة في استخدام لوحة التواصل، حتى يجد طفلك شركاء تواصل في مواقف مختلفة.",
+    "englishText": "Involve family members in using the communication board so your child has communication partners in different situations.",
+    "category": "Parent-Child Interaction",
+    "sourceName": "ASHA - AAC Practice Portal",
+    "sourceURL": "https://www.asha.org/practice-portal/professional-issues/augmentative-and-alternative-communication/"
+  },
+  {
+    "id": "tip_021",
+    "arabicText": "عندما يحاول طفلك التواصل، أظهر له أنك انتبهت لمحاولته واستجب لها.",
+    "englishText": "When your child attempts to communicate, show that you noticed their attempt and respond to it.",
+    "category": "Parent-Child Interaction",
+    "sourceName": "ASHA - AAC Practice Portal",
+    "sourceURL": "https://www.asha.org/practice-portal/professional-issues/augmentative-and-alternative-communication/"
+  },
+  {
+    "id": "tip_022",
+    "arabicText": "خططوا لاستخدام لوحة التواصل معًا في أكثر من مكان، مثل المنزل والمدرسة والأنشطة الخارجية.",
+    "englishText": "Plan together to use the communication board in different places, such as home, school, and community activities.",
+    "category": "Parent-Child Interaction",
+    "sourceName": "ASHA - AAC Practice Portal",
+    "sourceURL": "https://www.asha.org/practice-portal/professional-issues/augmentative-and-alternative-communication/"
+  },
+  {
+    "id": "tip_023",
+    "arabicText": "تحدث مع طفلك مباشرة أثناء التفاعل، واجعله جزءًا أساسيًا من المحادثة.",
+    "englishText": "Speak directly to your child during interactions and make them an active part of the conversation.",
+    "category": "Parent-Child Interaction",
+    "sourceName": "ASHA - AAC Practice Portal",
+    "sourceURL": "https://www.asha.org/practice-portal/professional-issues/augmentative-and-alternative-communication/"
+  },
+  {
+    "id": "tip_024",
+    "arabicText": "تعاون مع المعلمين والمختصين لتبادل الملاحظات حول احتياجات طفلك وطريقة استخدامه للتواصل.",
+    "englishText": "Work with teachers and specialists to share observations about your child's needs and communication use.",
+    "category": "Parent-Child Interaction",
+    "sourceName": "ASHA - AAC Practice Portal",
+    "sourceURL": "https://www.asha.org/practice-portal/professional-issues/augmentative-and-alternative-communication/"
+  },
+  {
+    "id": "tip_025",
+    "arabicText": "التواصل المعزز والبديل لا يقتصر على الأجهزة الإلكترونية؛ فقد يشمل الصور والرموز والإشارات أيضًا.",
+    "englishText": "AAC is not limited to electronic devices. It can also include pictures, symbols, and gestures.",
+    "category": "AAC Awareness",
+    "sourceName": "ASHA - AAC Practice Portal",
+    "sourceURL": "https://www.asha.org/practice-portal/professional-issues/augmentative-and-alternative-communication/"
+  },
+  {
+    "id": "tip_026",
+    "arabicText": "يمكن لطفلك استخدام أكثر من طريقة للتواصل، مثل الكلام والإشارات ولوحة التواصل.",
+    "englishText": "Your child can use more than one way to communicate, such as speech, gestures, and a communication board.",
+    "category": "AAC Awareness",
+    "sourceName": "ASHA - AAC Practice Portal",
+    "sourceURL": "https://www.asha.org/practice-portal/professional-issues/augmentative-and-alternative-communication/"
+  },
+  {
+    "id": "tip_027",
+    "arabicText": "لا يشترط امتلاك الطفل مهارات مسبقة معينة حتى يبدأ باستخدام التواصل المعزز والبديل.",
+    "englishText": "A child does not need to demonstrate specific prerequisite skills before being introduced to AAC.",
+    "category": "AAC Awareness",
+    "sourceName": "ASHA - AAC Practice Portal",
+    "sourceURL": "https://www.asha.org/practice-portal/professional-issues/augmentative-and-alternative-communication/"
+  },
+  {
+    "id": "tip_028",
+    "arabicText": "احرص على بقاء وسيلة التواصل متاحة لطفلك، ولا تجعل استخدامها مرتبطًا بالمكافأة أو العقاب.",
+    "englishText": "Keep your child's communication system accessible and never make access to it dependent on rewards or punishment.",
+    "category": "AAC Awareness",
+    "sourceName": "ASHA - AAC Practice Portal",
+    "sourceURL": "https://www.asha.org/practice-portal/professional-issues/augmentative-and-alternative-communication/"
+  },
+  {
+    "id": "tip_029",
+    "arabicText": "خصص مفردات لوحة التواصل بما يتناسب مع كلمات طفلك واهتماماته ومواقف حياته اليومية.",
+    "englishText": "Personalize the communication board vocabulary to match your child's words, interests, and everyday situations.",
+    "category": "AAC Awareness",
+    "sourceName": "AssistiveWare - Learn AAC Guide",
+    "sourceURL": "https://download.assistiveware.com/assistiveware/files/Learn-AAC-guide-English.pdf"
+  },
+  {
+    "id": "tip_030",
+    "arabicText": "إذا كان طفلك يستخدم أكثر من لغة، احرص على مراعاة لغاته واحتياجاته اللغوية عند تخصيص نظام التواصل.",
+    "englishText": "If your child uses more than one language, consider their languages and communication needs when personalizing their AAC system.",
+    "category": "AAC Awareness",
+    "sourceName": "ASHA - AAC Practice Portal",
+    "sourceURL": "https://www.asha.org/practice-portal/professional-issues/augmentative-and-alternative-communication/"
+  }
+]

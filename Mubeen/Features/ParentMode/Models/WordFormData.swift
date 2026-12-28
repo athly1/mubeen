@@ -1,7 +1,9 @@
-//
-//  WordFormData.swift
-//  MyApp
-//
-//  Created by Athari Alotaibi on 17/07/1448 AH.
-//
+import Foundation
 
+struct WordFormData {
+    var arabicText = ""
+    var englishText = ""
+    var category: WordCategory = .feelings
+    var picture: Data?
+    var recording: Data?
+}

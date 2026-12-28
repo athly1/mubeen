@@ -1,0 +1,846 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ will be deleted from the board." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "سيتم حذف %@ من اللوحة."
+          }
+        }
+      }
+    },
+    "%@ will return to its original state." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ستعود كلمة %@ إلى حالتها الأصلية."
+          }
+        }
+      }
+    },
+    "%@, %lld words" : {
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%1$@، %2$lld كلمات"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%1$@، %2$lld كلمة"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%1$@، %2$lld كلمة"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%1$@، %2$lld كلمة"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%1$@، %2$lld كلمتان"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%1$@، %2$lld كلمة"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%1$@, %2$lld word"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%1$@, %2$lld words"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%1$@, %2$lld words"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld words" : {
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld كلمات"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld كلمة"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld كلمة"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld كلمة"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld كلمتان"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld كلمة"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld word"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld words"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld words"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "3 words or more" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "٣ كلمات أو أكثر"
+          }
+        }
+      }
+    },
+    "Add word" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "إضافة كلمة"
+          }
+        }
+      }
+    },
+    "Arabic word" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "الكلمة العربية"
+          }
+        }
+      }
+    },
+    "Ask “What do you want?” instead of “Do you want water?”" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "اسأل \"ماذا تريد؟\" بدلًا من \"هل تريد ماءً؟\""
+          }
+        }
+      }
+    },
+    "Ask open-ended questions" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "طرح أسئلة مفتوحة"
+          }
+        }
+      }
+    },
+    "Body" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "الجسم"
+          }
+        }
+      }
+    },
+    "Boy" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ولد"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "إلغاء"
+          }
+        }
+      }
+    },
+    "Category" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "التصنيف"
+          }
+        }
+      }
+    },
+    "Change image" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "تغيير الصورة"
+          }
+        }
+      }
+    },
+    "Choose category" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "اختيار التصنيف"
+          }
+        }
+      }
+    },
+    "Choose image" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "اختيار صورة"
+          }
+        }
+      }
+    },
+    "Clear sentence" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "مسح الجملة"
+          }
+        }
+      }
+    },
+    "Close communication guide" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "إغلاق دليل التواصل"
+          }
+        }
+      }
+    },
+    "Communication board" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "لوحة التواصل"
+          }
+        }
+      }
+    },
+    "Communication guide" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "دليل التواصل"
+          }
+        }
+      }
+    },
+    "Delete" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "حذف"
+          }
+        }
+      }
+    },
+    "Delete word" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "حذف الكلمة"
+          }
+        }
+      }
+    },
+    "Delete word?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "حذف الكلمة؟"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "تم"
+          }
+        }
+      }
+    },
+    "Edit" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "تعديل"
+          }
+        }
+      }
+    },
+    "Edit word" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "تعديل الكلمة"
+          }
+        }
+      }
+    },
+    "English translation (optional)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "الترجمة الإنجليزية (اختياري)"
+          }
+        }
+      }
+    },
+    "Enter the Arabic word first" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "أدخل الكلمة العربية أولًا"
+          }
+        }
+      }
+    },
+    "Exit" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "خروج"
+          }
+        }
+      }
+    },
+    "Feelings" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "المشاعر"
+          }
+        }
+      }
+    },
+    "Food" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "الطعام"
+          }
+        }
+      }
+    },
+    "Girl" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "بنت"
+          }
+        }
+      }
+    },
+    "Give your child time to respond in their own way without asking them to tap" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "امنح طفلك وقتًا ليجيب بطريقته دون أن تطلب منه الضغط"
+          }
+        }
+      }
+    },
+    "Hello, world!" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "مرحبًا بالعالم!"
+          }
+        }
+      }
+    },
+    "How do you use the board with your child?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "كيف تستخدم اللوحة مع طفلك؟"
+          }
+        }
+      }
+    },
+    "How many words does the child use at a time?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "كم كلمة يستخدم الطفل في كل مرة؟"
+          }
+        }
+      }
+    },
+    "If your child points to or taps a word, respond to them" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "إذا أشار طفلك إلى كلمة أو ضغط عليها، فاستجب له"
+          }
+        }
+      }
+    },
+    "Image" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "صورة"
+          }
+        }
+      }
+    },
+    "Level" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "المستوى"
+          }
+        }
+      }
+    },
+    "Mealtime" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "وقت تناول الطعام"
+          }
+        }
+      }
+    },
+    "Microphone access is required to record audio" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "يلزم السماح بالوصول إلى الميكروفون لتسجيل الصوت"
+          }
+        }
+      }
+    },
+    "New word" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "كلمة جديدة"
+          }
+        }
+      }
+    },
+    "Not using words yet" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "لا يستخدم الكلمات بعد"
+          }
+        }
+      }
+    },
+    "One word" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "كلمة واحدة"
+          }
+        }
+      }
+    },
+    "Parent Mode — Learn modeling" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "وضع ولي الأمر — تعلّم النمذجة"
+          }
+        }
+      }
+    },
+    "Places" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "أماكن"
+          }
+        }
+      }
+    },
+    "Play recording" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "تشغيل التسجيل"
+          }
+        }
+      }
+    },
+    "Record again" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "إعادة التسجيل"
+          }
+        }
+      }
+    },
+    "Record the word in a familiar voice" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "تسجيل الكلمة بصوت مألوف"
+          }
+        }
+      }
+    },
+    "Recording…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "جارٍ التسجيل…"
+          }
+        }
+      }
+    },
+    "Reset" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "إعادة التعيين"
+          }
+        }
+      }
+    },
+    "Reset word" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "إعادة تعيين الكلمة"
+          }
+        }
+      }
+    },
+    "Reset word?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "هل تريد إعادة تعيين الكلمة؟"
+          }
+        }
+      }
+    },
+    "Respond to every attempt" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "استجب لكل محاولة"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "حفظ"
+          }
+        }
+      }
+    },
+    "Say the whole sentence and tap one or two of its words" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "قل الجملة كاملة واضغط على كلمة أو كلمتين منها"
+          }
+        }
+      }
+    },
+    "Sentence" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "الجملة"
+          }
+        }
+      }
+    },
+    "Short clip, 20 seconds" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "مقطع قصير، ٢٠ ثانية"
+          }
+        }
+      }
+    },
+    "Start recording" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "بدء التسجيل"
+          }
+        }
+      }
+    },
+    "Stop recording" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "إيقاف التسجيل"
+          }
+        }
+      }
+    },
+    "Tap “I want”, then “water” while saying “I want water”." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "اضغط على «أريد»، ثم «ماء» وأنت تقول «أريد ماء»."
+          }
+        }
+      }
+    },
+    "Tap a word to edit it" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "اضغط على كلمة لتحريرها"
+          }
+        }
+      }
+    },
+    "Tap the word picture while saying it, so your child learns how to use the board in everyday situations." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "اضغط على صورة الكلمة أثناء نطقها، ليتعلم طفلك كيفية استخدام اللوحة في المواقف اليومية."
+          }
+        }
+      }
+    },
+    "Tap while you talk" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "اضغط أثناء حديثك"
+          }
+        }
+      }
+    },
+    "Today's tip is about a two-word sentence. Expand your child's message by adding one word." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "نصيحة اليوم عن جملة من كلمتين. وسّع رسالة طفلك بإضافة كلمة واحدة."
+          }
+        }
+      }
+    },
+    "Two words" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "كلمتان"
+          }
+        }
+      }
+    },
+    "Unable to play the recording" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "تعذّر تشغيل التسجيل"
+          }
+        }
+      }
+    },
+    "Unable to start recording" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "تعذّر بدء التسجيل"
+          }
+        }
+      }
+    },
+    "Voice preference" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "تفضيل الصوت"
+          }
+        }
+      }
+    },
+    "Voice recording (optional)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "تسجيل الصوت (اختياري)"
+          }
+        }
+      }
+    },
+    "Wait" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "انتظر"
+          }
+        }
+      }
+    },
+    "Word details" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "تفاصيل الكلمة"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.3"
+}

@@ -1,13 +1,13 @@
 import SwiftUI
 
-@main struct MubeenApp: App {
-    // Created once at launch and shared with every screen through the environment.
-    @State private var boardRepository = BoardRepository()
+@main
+struct MubeenApp: App {
+    private let dependencies = DependencyContainer()
 
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .environment(boardRepository)
+                .environment(dependencies.boardRepository)
         }
     }
 }
