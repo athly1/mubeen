@@ -12,6 +12,12 @@ struct BoardCardWord: Identifiable {
 }
 
 struct BoardView: View {
+    @Environment(\.locale) private var locale
+    @Environment(AudioPlayer.self) private var audioPlayer
+    @Environment(BoardRepository.self) private var boardRepository
+    @Environment(ModelingCoordinator.self) private var modelingCoordinator
+    @Environment(ModelingScenarioRepository.self) private var scenarioRepository
+
     var character: BoardCharacter
     @State private var sentence: [BoardCardWord] = []
     @State private var folder: Int?
@@ -113,6 +119,55 @@ struct BoardView: View {
         ])
     ]
 
+    private var activeGuidedCategoryIndexes: Set<Int> {
+        guard let targetWordIDs = modelingCoordinator.activeScenario?.targetWordIDs else {
+            return []
+        }
+
+        let targetIDs = Set(targetWordIDs)
+        return Set(groups.indices.filter { index in
+            !targetIDs.isDisjoint(with: groups[index].words.map(\.id))
+        })
+    }
+
+    private var categoryGuidance: String? {
+        guard !activeGuidedCategoryIndexes.isEmpty else { return nil }
+
+        let names = activeGuidedCategoryIndexes
+            .sorted()
+            .map { categoryTitle(for: groups[$0].title) }
+
+        if isArabic {
+            if names.count == 1 {
+                return "افتح تصنيف \(names[0]) للعثور على الكلمة."
+            }
+            return "افتح التصنيفات: \(names.joined(separator: "، "))."
+        }
+
+        if names.count == 1 {
+            return "Open the \(names[0]) category to find the word."
+        }
+        return "Open these categories: \(names.joined(separator: ", "))."
+    }
+
+    private var isArabic: Bool {
+        locale.identifier.lowercased().hasPrefix("ar")
+    }
+
+    private func categoryTitle(for arabicTitle: String) -> String {
+        guard !isArabic else { return arabicTitle }
+
+        switch arabicTitle {
+        case "الأشخاص": return "People"
+        case "المشاعر": return "Feelings"
+        case "الأفعال": return "Actions"
+        case "الأماكن": return "Places"
+        case "الأشياء": return "Things"
+        case "الأكل": return "Food"
+        default: return arabicTitle
+        }
+    }
+
     var body: some View {
         GeometryReader { geo in
             let columns = geo.size.width >= 700 ? 6 : 3
@@ -120,6 +175,14 @@ struct BoardView: View {
             let height = max(100, (geo.size.height - 86 - gap * 5) / CGFloat(24 / columns))
             VStack(spacing: gap) {
                 toolbar
+                if let scenario = modelingCoordinator.activeScenario {
+                    ModelingInstructionOverlay(
+                        scenario: scenario,
+                        categoryGuidance: categoryGuidance,
+                        onFinish: modelingCoordinator.finish
+                    )
+                    .frame(maxWidth: .infinity)
+                }
                 ScrollView {
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: gap), count: columns), spacing: gap) {
                         ForEach(0..<18, id: \.self) { index in
@@ -132,6 +195,7 @@ struct BoardView: View {
                         }
                         ForEach(groups.indices, id: \.self) { i in
                             let group = groups[i]
+                            let isGuidedCategory = activeGuidedCategoryIndexes.contains(i)
                             Button {
                                 folder = folder == i ? nil : i
                             } label: {
@@ -145,11 +209,18 @@ struct BoardView: View {
                                     Text(group.title).font(.headline).lineLimit(1).minimumScaleFactor(0.7)
                                 }
                                 .frame(maxWidth: .infinity).frame(height: height)
-                                .background(group.color.opacity(folder == i ? 0.20 : 0.045))
+                                .background(group.color.opacity(folder == i ? 0.20 : isGuidedCategory ? 0.12 : 0.045))
                                 .clipShape(RoundedRectangle(cornerRadius: 15))
-                                .overlay(RoundedRectangle(cornerRadius: 15).stroke(group.color.opacity(0.5), lineWidth: folder == i ? 3 : 1))
+                                .overlay {
+                                    RoundedRectangle(cornerRadius: 15)
+                                        .stroke(
+                                            isGuidedCategory ? AppColors.warmOrange : group.color.opacity(0.5),
+                                            lineWidth: isGuidedCategory || folder == i ? 3 : 1
+                                        )
+                                }
                             }
                             .accessibilityLabel(group.title)
+                            .accessibilityHint(isGuidedCategory ? (isArabic ? "افتح هذا التصنيف للعثور على كلمة مستهدفة" : "Open this category to find a target word") : "")
                             .accessibilityAddTraits(folder == i ? .isSelected : [])
                         }
                     }.padding(5)
@@ -160,7 +231,11 @@ struct BoardView: View {
         .foregroundStyle(Color(white: 0.12))
         .buttonStyle(.plain)
         .sheet(isPresented: $showingParentMode) {
-            ParentModeView()
+            ParentModeView(
+                repository: boardRepository,
+                modelingCoordinator: modelingCoordinator,
+                scenarios: scenarioRepository.scenarios
+            )
         }
         .environment(\.layoutDirection, .rightToLeft)
     }
@@ -182,7 +257,7 @@ struct BoardView: View {
                     .accessibilityLabel("اللوحة الرئيسية")
             }
             Button {
-                // fix this with the real audio
+                audioPlayer.play(ids: sentence.map(\.id), voice: childVoice)
             } label: {
                 Label("تكلم", systemImage: "speaker.wave.2.fill")
                     .font(.headline).padding(.horizontal, 12).frame(height: 48)
@@ -203,7 +278,11 @@ struct BoardView: View {
                         }
                     }.padding(.horizontal, 6).frame(height: 54)
                 }.onChange(of: sentence.count) { _, count in
-                    if count > 0 { reader.scrollTo(count - 1) }
+                    if count > 0 {
+                        withAnimation(.easeOut(duration: 0.2)) {
+                            reader.scrollTo(count - 1, anchor: .trailing)
+                        }
+                    }
                 }
             }.background(Color.black.opacity(0.035), in: RoundedRectangle(cornerRadius: 14))
         }
@@ -241,8 +320,10 @@ struct BoardView: View {
         let key = item.arabicText
         let word = spokenWord(key)
         let picture = picture(for: key)
+        let isHighlighted = modelingCoordinator.activeScenario?.targetWordIDs.contains(item.id) == true
         return Button {
             sentence.append(item)
+            audioPlayer.play(ids: [item.id], voice: childVoice)
         } label: {
             VStack(spacing: 3) {
                 if word == "أنا" {
@@ -258,9 +339,17 @@ struct BoardView: View {
             .frame(maxWidth: .infinity).frame(height: height)
             .background(.white, in: RoundedRectangle(cornerRadius: 15))
             .shadow(color: .black.opacity(0.07), radius: 4, y: 2)
+            .overlay {
+                RoundedRectangle(cornerRadius: 15)
+                    .stroke(isHighlighted ? Color.orange : .clear, lineWidth: isHighlighted ? 4 : 0)
+            }
         }
         .accessibilityLabel(word)
         .accessibilityIdentifier(item.id)
+    }
+
+    private var childVoice: ChildVoice {
+        character == .girl ? .girl : .boy
     }
 
 }

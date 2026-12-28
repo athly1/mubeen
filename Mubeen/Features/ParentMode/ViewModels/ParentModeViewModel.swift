@@ -26,7 +26,15 @@ final class ParentModeViewModel {
     }
 
     var words: [BoardWord] {
-        boardRepository.parentModeWords
+        boardRepository.mainBoardWords
+    }
+
+    var categories: [WordCategory] {
+        WordCategory.allCases.filter { !boardRepository.words(in: $0).isEmpty }
+    }
+
+    func words(in category: WordCategory) -> [BoardWord] {
+        boardRepository.words(in: category)
     }
 
     func toggleEditingMode() {

@@ -45,6 +45,7 @@ struct ParentModeVoiceSelectionOverlay: View {
             HStack(spacing: AppSpacing.md) {
                 ForEach(ParentVoice.allCases) { voice in
                     ParentModeChoiceCard(
+                        voice: voice,
                         title: voice.title,
                         isSelected: voice == selectedVoice,
                         action: { onSelect(voice) }
@@ -188,6 +189,7 @@ private struct ParentModeModalContainer<Content: View>: View {
 }
 
 private struct ParentModeChoiceCard: View {
+    let voice: ParentVoice
     let title: String
     let isSelected: Bool
     let action: () -> Void
@@ -199,9 +201,10 @@ private struct ParentModeChoiceCard: View {
                     .stroke(AppColors.calmBlue, style: StrokeStyle(lineWidth: 1, dash: [5]))
                     .frame(height: 112)
                     .overlay {
-                        Image(systemName: "photo")
-                            .font(.system(size: 28))
-                            .foregroundStyle(AppColors.secondaryText)
+                        Image(voice.boardCharacter.rawValue)
+                            .resizable()
+                            .scaledToFit()
+                            .padding(AppSpacing.xs)
                     }
 
                 Text(title)

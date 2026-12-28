@@ -8,6 +8,9 @@ struct MubeenApp: App {
         WindowGroup {
             ContentView()
                 .environment(dependencies.boardRepository)
+                .environment(dependencies.audioPlayer)
+                .environment(dependencies.modelingCoordinator)
+                .environment(dependencies.modelingScenarioRepository)
         }
     }
 }

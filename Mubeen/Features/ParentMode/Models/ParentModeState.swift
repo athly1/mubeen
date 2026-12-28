@@ -50,4 +50,20 @@ enum ParentVoice: CaseIterable, Identifiable {
             return String(localized: "Girl")
         }
     }
+
+    var boardCharacter: BoardCharacter {
+        switch self {
+        case .boy:
+            return .boy
+        case .girl:
+            return .girl
+        }
+    }
+
+    var childVoice: ChildVoice {
+        switch self {
+        case .boy: return .boy
+        case .girl: return .girl
+        }
+    }
 }

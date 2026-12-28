@@ -1,23 +1,29 @@
 import Foundation
 
 enum WordCategory: String, Codable, CaseIterable, Identifiable {
+    case people
     case feelings
+    case actions
     case food
     case places
-    case body
+    case things
 
     var id: Self { self }
 
     var localizedTitle: String {
         switch self {
+        case .people:
+            return String(localized: "People")
         case .feelings:
             return String(localized: "Feelings")
+        case .actions:
+            return String(localized: "Actions")
         case .food:
             return String(localized: "Food")
         case .places:
             return String(localized: "Places")
-        case .body:
-            return String(localized: "Body")
+        case .things:
+            return String(localized: "Things")
         }
     }
 
@@ -25,14 +31,18 @@ enum WordCategory: String, Codable, CaseIterable, Identifiable {
 
     var systemImage: String {
         switch self {
+        case .people:
+            return "person.2.fill"
         case .feelings:
             return "heart.fill"
+        case .actions:
+            return "figure.walk"
         case .food:
             return "fork.knife"
         case .places:
             return "house.fill"
-        case .body:
-            return "figure.stand"
+        case .things:
+            return "cube.fill"
         }
     }
 }
