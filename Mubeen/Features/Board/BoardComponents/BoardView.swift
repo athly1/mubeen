@@ -1,4 +1,5 @@
 import SwiftUI
+import TipKit
 
 struct BoardView: View {
     var voice: ChildVoice
@@ -8,6 +9,21 @@ struct BoardView: View {
     @State private var sentence: [BoardWord] = []
     @State private var folder: WordCategory?
     @State private var showingParentMode = false
+
+    // التسلسل: أبغى، ثم تكلم، ثم المجلد، ثم البيت
+    @State private var tips = TipGroup(.ordered) {
+        TapWordTip()
+        SpeakTip()
+        FoldersTip()
+        HomeTip()
+    }
+    // فاضي = كارد اختيار الصوت لسه ظاهر
+    @AppStorage("childVoice") private var chosenVoice: ChildVoice?
+
+    // ما تطلع أي نصيحة إلا بعد اختيار الصوت
+    private var currentTip: (any Tip)? {
+        chosenVoice == nil ? nil : tips.currentTip
+    }
 
     // cover: the word whose picture shows on the folder.
     private static let folderStyles: [WordCategory: (title: String, color: Color, cover: String)] = [
@@ -38,30 +54,18 @@ struct BoardView: View {
                             }
                         }
                         ForEach(WordCategory.folders) { category in
-                            let style = Self.folderStyles[category] ?? (category.rawValue, .gray, "")
-                            Button {
-                                folder = folder == category ? nil : category
-                            } label: {
-                                VStack(spacing: 3) {
-                                    if let cover = picture(for: style.cover) {
-                                        Image(cover)
-                                            .resizable().scaledToFit()
-                                            .frame(height: height * 0.60)
-                                            .accessibilityHidden(true)
-                                    }
-                                    Text(style.title).font(.headline).lineLimit(1).minimumScaleFactor(0.7)
-                                }
-                                .frame(maxWidth: .infinity).frame(height: height)
-                                .background(style.color.opacity(folder == category ? 0.20 : 0.045))
-                                .clipShape(RoundedRectangle(cornerRadius: 15))
-                                .overlay(RoundedRectangle(cornerRadius: 15).stroke(style.color.opacity(0.5), lineWidth: folder == category ? 3 : 1))
-                            }
-                            .accessibilityLabel(style.title)
-                            .accessibilityAddTraits(folder == category ? .isSelected : [])
+                            folderButton(category, height: height)
                         }
                     }.padding(5)
                 }
             }.padding(gap)
+        }
+        // النصيحة تطلع فوق اللوحة بدون ما تحجز الضغطات
+        .overlayPreferenceValue(TipSpotKey.self) { spots in
+            GeometryReader { proxy in
+                tipLayer(spots, proxy)
+            }
+            .environment(\.layoutDirection, .leftToRight)
         }
         .background(Color(white: 0.98))
         .foregroundStyle(Color(white: 0.12))
@@ -70,6 +74,71 @@ struct BoardView: View {
             ParentModeView()
         }
         .environment(\.layoutDirection, .rightToLeft)
+    }
+
+    // MARK: - النصائح
+
+    /// جديد: ينهي النصيحة إذا كان دورها الحين، فتطلع اللي بعدها.
+    private func finish<T: Tip>(_ tip: T) {
+        if currentTip is T { tip.invalidate(reason: .actionPerformed) }
+    }
+
+    /// يختار النصيحة الحالية ويحطها عند مكانها.
+    @ViewBuilder
+    private func tipLayer(_ spots: [TipSpot: Anchor<CGRect>], _ proxy: GeometryProxy) -> some View {
+        if let tip = currentTip as? TapWordTip, let spot = spots[.word] {
+            bubble(tip, at: proxy[spot], in: proxy.size)
+        } else if let tip = currentTip as? SpeakTip, let spot = spots[.speak] {
+            bubble(tip, at: proxy[spot], in: proxy.size)
+        } else if let tip = currentTip as? FoldersTip, let spot = spots[.folder] {
+            bubble(tip, at: proxy[spot], in: proxy.size, above: true)
+        } else if let tip = currentTip as? HomeTip, let spot = spots[.home] {
+            bubble(tip, at: proxy[spot], in: proxy.size)
+        }
+    }
+
+    /// فقاعة أبل الجاهزة (TipView)، تحت الزر أو فوقه.
+    private func bubble<T: Tip>(_ tip: T, at target: CGRect, in size: CGSize, above: Bool = false) -> some View {
+        let room = min(target.midX, size.width - target.midX) * 2 - 16
+        let width = max(200, min(320, room))
+        let x = min(max(target.midX - width / 2, 8), size.width - width - 8)
+        return TipView(tip, arrowEdge: above ? .bottom : .top)
+            .tipBackground(Color.white)
+            .environment(\.layoutDirection, .rightToLeft)
+            .shadow(color: .black.opacity(0.2), radius: 10, y: 3)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(width: width)
+            .frame(height: above ? max(0, target.minY - 4) : nil, alignment: .bottom)
+            .offset(x: x, y: above ? 0 : target.maxY + 4)
+    }
+
+    // MARK: - الأزرار
+
+    private func folderButton(_ category: WordCategory, height: CGFloat) -> some View {
+        let style = Self.folderStyles[category] ?? (category.rawValue, .gray, "")
+        // النصيحة على أول مجلد بس
+        let isTipSpot = category == WordCategory.folders.first
+        return Button {
+            folder = folder == category ? nil : category
+            if folder != nil { finish(FoldersTip()) } // جديد
+        } label: {
+            VStack(spacing: 3) {
+                if let cover = picture(for: style.cover) {
+                    Image(cover)
+                        .resizable().scaledToFit()
+                        .frame(height: height * 0.60)
+                        .accessibilityHidden(true)
+                }
+                Text(style.title).font(.headline).lineLimit(1).minimumScaleFactor(0.7)
+            }
+            .frame(maxWidth: .infinity).frame(height: height)
+            .background(style.color.opacity(folder == category ? 0.20 : 0.045))
+            .clipShape(RoundedRectangle(cornerRadius: 15))
+            .overlay(RoundedRectangle(cornerRadius: 15).stroke(style.color.opacity(0.5), lineWidth: folder == category ? 3 : 1))
+        }
+        .accessibilityLabel(style.title)
+        .accessibilityAddTraits(folder == category ? .isSelected : [])
+        .anchorPreference(key: TipSpotKey.self, value: .bounds) { isTipSpot ? [.folder: $0] : [:] }
     }
 
     private var toolbar: some View {
@@ -85,16 +154,24 @@ struct BoardView: View {
             }
             .accessibilityLabel("وضع الوالدين")
             if folder != nil {
-                Button { folder = nil } label: { Image(systemName: "house.fill").frame(width: 44, height: 44) }
-                    .accessibilityLabel("اللوحة الرئيسية")
+                Button {
+                    finish(HomeTip()) // جديد
+                    folder = nil
+                } label: {
+                    Image(systemName: "house.fill").frame(width: 44, height: 44)
+                }
+                .accessibilityLabel("اللوحة الرئيسية")
+                .anchorPreference(key: TipSpotKey.self, value: .bounds) { [.home: $0] }
             }
             Button {
+                finish(SpeakTip()) // جديد
                 audio.play(sentence, voice: voice)
             } label: {
                 Label("تكلم", systemImage: "speaker.wave.2.fill")
                     .font(.headline).padding(.horizontal, 12).frame(height: 48)
                     .background(Color.orange, in: Capsule())
             }
+            .anchorPreference(key: TipSpotKey.self, value: .bounds) { [.speak: $0] }
             Button {
                 _ = sentence.popLast()
             } label: {
@@ -148,7 +225,10 @@ struct BoardView: View {
 
     private func card(_ tile: BoardWord, height: CGFloat) -> some View {
         let word = spokenWord(tile)
+        // النصيحة على بطاقة "أبغى" بس
+        let isTipSpot = tile.id == "word_want"
         return Button {
+            if isTipSpot { finish(TapWordTip()) } // جديد
             sentence.append(tile)
             audio.play([tile], voice: voice)
         } label: {
@@ -172,8 +252,25 @@ struct BoardView: View {
         }
         .accessibilityLabel(word)
         .accessibilityIdentifier(tile.id)
+        .anchorPreference(key: TipSpotKey.self, value: .bounds) { isTipSpot ? [.word: $0] : [:] }
     }
 
+}
+
+// MARK: - أماكن النصائح
+
+/// الأزرار اللي تطلع عندها النصائح.
+nonisolated enum TipSpot: Hashable {
+    case word, speak, folder, home
+}
+
+/// يوصل مكان كل زر للوحة، عشان تطلع النصيحة عنده.
+nonisolated struct TipSpotKey: PreferenceKey {
+    static var defaultValue: [TipSpot: Anchor<CGRect>] { [:] }
+
+    static func reduce(value: inout [TipSpot: Anchor<CGRect>], nextValue: () -> [TipSpot: Anchor<CGRect>]) {
+        value.merge(nextValue()) { _, new in new }
+    }
 }
 
 #Preview("بنت") {

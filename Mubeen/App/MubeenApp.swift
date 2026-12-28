@@ -1,5 +1,6 @@
 import SwiftData
 import SwiftUI
+import TipKit
 
 @main struct MubeenApp: App {
     // The caregiver's changes and added words. Sync is off: they stay on this iPad.
@@ -10,6 +11,7 @@ import SwiftUI
     @State private var voiceRecorder = VoiceRecorder()
 
     init() {
+        try? Tips.configure([.displayFrequency(.immediate)])
         do {
             modelContainer = try ModelContainer(
                 for: WordChange.self, AddedWord.self,
