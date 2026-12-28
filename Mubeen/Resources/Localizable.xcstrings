@@ -2,7 +2,6 @@
   "sourceLanguage" : "en",
   "strings" : {
     "Board" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -37,6 +36,9 @@
           }
         }
       }
+    },
+    "Hello, world!" : {
+
     },
     "more" : {
       "localizations" : {
@@ -170,6 +172,16 @@
         }
       }
     },
+    "Voice preference" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تفضيل الصوت"
+          }
+        }
+      }
+    },
     "want" : {
       "localizations" : {
         "ar" : {
@@ -189,25 +201,6 @@
           }
         }
       }
-    },
-    "Who is the board for?" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اللوحة لمن؟"
-          }
-        }
-      }
-    },
-    "اللوحة الرئيسية" : {
-
-    },
-    "تكلم" : {
-
-    },
-    "حذف آخر كلمة" : {
-
     }
   },
   "version" : "1.0"
