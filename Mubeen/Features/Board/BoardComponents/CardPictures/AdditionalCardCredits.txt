@@ -1,0 +1,30 @@
+Mulberry Symbols © 2018–2026 Steve Lee. Unchanged. CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+https://github.com/mulberrysymbols/mulberry-symbols/tree/master/EN
+want_,_to, more, help_,_to, teacher_2a, doctor_1a, play_,_to, sleep_male_,_to, eat_,_to, drink_,_to, go_,_to, sit_,_to, stand_,_to, read_,_to, draw_,_to, open_,_to, back_garden, shop, toys, clothes_male, shoe_-_mans
+
+Tabler Icons, outline. Stroke colors set for contrast.
+https://github.com/tabler/tabler-icons/tree/main/icons/outline
+user, hand-finger, map-pin, ban, plus, checks, check, x, hand-stop, hand-finger-right, bandage, users, ear, eye, cooker, bed, building-hospital, book, battery-1
+MIT License
+
+Copyright (c) 2020-2026 Paweł Kuna
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
