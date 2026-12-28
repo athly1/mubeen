@@ -33,7 +33,7 @@ private struct VoiceCard: View {
 
     var body: some View {
         VStack(spacing: 20) {
-            Text("Who is the board for?")
+            Text("Voice preference")
                 .font(.appTitle)
                 .accessibilityAddTraits(.isHeader)
 

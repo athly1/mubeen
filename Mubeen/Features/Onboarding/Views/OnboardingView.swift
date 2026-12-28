@@ -30,7 +30,7 @@ struct OnboardingView: View {
                     .accessibilityAddTraits(.isHeader)
 
                 Text(page.message)
-                    .font(.appSubtitle)
+                    .font(.appMessage)
             }
             .foregroundStyle(.navyInk)
             .padding(.top, 40)

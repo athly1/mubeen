@@ -172,6 +172,16 @@
         }
       }
     },
+    "Voice preference" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تفضيل الصوت"
+          }
+        }
+      }
+    },
     "want" : {
       "localizations" : {
         "ar" : {
@@ -188,16 +198,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ماء"
-          }
-        }
-      }
-    },
-    "Who is the board for?" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اللوحة لمن؟"
           }
         }
       }
