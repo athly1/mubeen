@@ -6,9 +6,19 @@ struct OnboardingView: View {
 
     var body: some View {
         GeometryReader { geo in
-            HStack(spacing: 60) {
-                textColumn
-                OnboardingArt(scale: geo.size.height / 820)
+           
+            if geo.size.height > geo.size.width {
+                // واقف: الرسمة فوق والنص تحت
+                VStack(spacing: 0) {
+                    OnboardingArt(scale: geo.size.width / 820, isPortrait: true)
+                    textColumn(isPortrait: true)
+                }
+            } else {
+                // بالعرض: مثل ما كان
+                HStack(spacing: 60) {
+                    textColumn(isPortrait: false)
+                    OnboardingArt(scale: geo.size.height / 820, isPortrait: false)
+                }
             }
         }
         .background(Color(red: 254/255, green: 253/255, blue: 254/255))
@@ -18,7 +28,7 @@ struct OnboardingView: View {
     }
 
     // MARK: - النصوص والزر
-    private var textColumn: some View {
+    private func textColumn(isPortrait: Bool) -> some View {
         let page = viewModel.pages[viewModel.currentPage]
 
         return VStack(alignment: .leading, spacing: 0) {
@@ -30,7 +40,7 @@ struct OnboardingView: View {
                     .accessibilityAddTraits(.isHeader)
 
                 Text(page.message)
-                    .font(.appSubtitle)
+                    .font(.appMessage)
             }
             .foregroundStyle(.navyInk)
             .padding(.top, 40)
@@ -52,7 +62,8 @@ struct OnboardingView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.leading, 28)
-        .padding(.top, 60)
+        .padding(.trailing, isPortrait ? 28 : 0)
+        .padding(.top, isPortrait ? 24 : 60)
         .padding(.bottom, 33)
     }
 
@@ -93,7 +104,12 @@ struct OnboardingView: View {
 // MARK: - الخلفية والصور
 private struct OnboardingArt: View {
     let scale: CGFloat
+    let isPortrait: Bool
     @Environment(\.layoutDirection) private var layoutDirection
+
+    // مقاس الرسمة قبل التكبير والتصغير
+    private var width: CGFloat { isPortrait ? 820 : 563 }
+    private var height: CGFloat { isPortrait ? 563 : 820 }
 
     var body: some View {
         ZStack(alignment: .topLeading) {
@@ -105,67 +121,90 @@ private struct OnboardingArt: View {
             Image("Cards")
                 .resizable()
                 .frame(width: 351, height: 379)
-                .overlay { cardWords }      // جديد
-                .offset(x: 107, y: 314)
+                .overlay { cardContent }
+                .offset(x: isPortrait ? 234 : 107, y: isPortrait ? 108 : 314)
         }
-        .frame(width: 563, height: 820, alignment: .topLeading)
+        .frame(width: width, height: height, alignment: .topLeading)
         .scaleEffect(scale, anchor: .topLeading)
-        .frame(width: 563 * scale, height: 820 * scale, alignment: .topLeading)
+        .frame(width: width * scale, height: height * scale, alignment: .topLeading)
         .environment(\.layoutDirection, .leftToRight)
         .accessibilityHidden(true)
     }
 
-    // جديد: الكلمات فوق المربعات
-    private var cardWords: some View {
+    // MARK: - الصور والكلمات فوق المربعات
+    private var cardContent: some View {
         ZStack {
-            word("want", x: 84, y: 154)
-            word("water", x: 267, y: 154)
-            word("more", x: 84, y: 352)
-            word("no", x: 267, y: 352)
+            card("want", image: "CardWant", x: 84, y: 73)
+            card("water", image: "CardWater", x: 267, y: 73)
+            card("more", image: "CardMore", x: 84, y: 270)
+            card("no", image: "CardNo", x: 267, y: 270)
         }
     }
 
-    private func word(_ text: LocalizedStringKey, x: CGFloat, y: CGFloat) -> some View {
-        Text(text)
-            .font(.system(size: 22, weight: .semibold))
-            .foregroundStyle(.navyInk)
-            .position(x: x, y: y)
+    private func card(_ text: LocalizedStringKey, image: String, x: CGFloat, y: CGFloat) -> some View {
+        ZStack {
+            // يغطي المربع المنقّط
+            Color.white
+                .frame(width: 146, height: 120)
+                .position(x: x, y: y)
+
+            Image(image)
+                .resizable()
+                .scaledToFit()
+                .frame(width: 125, height: 105)
+                .position(x: x, y: y)
+
+            Text(text)
+                .font(.system(size: 22, weight: .semibold))
+                .foregroundStyle(.navyInk)
+                .position(x: x, y: y + 81)
+        }
     }
 
+    // MARK: - الخلفية والهدهد
     private var decorations: some View {
         ZStack(alignment: .topLeading) {
+            // بالوضع الواقف ندوّر الفرشاة عشان يصير طرفها تحت
             Image("Bitmap")
                 .resizable()
                 .frame(width: 563, height: 820)
+                .rotationEffect(.degrees(isPortrait ? 90 : 0))
+                .frame(width: width, height: height)
 
             Image("Hoopoe")
                 .resizable()
                 .frame(width: 204, height: 210)
-                .offset(x: 10, y: 36)
+                .offset(x: isPortrait ? 14 : 10, y: isPortrait ? 40 : 36)
 
             Image("Bvoice")
                 .resizable()
                 .frame(width: 138, height: 68)
-                .offset(x: 213, y: 30)
+                .offset(x: isPortrait ? 220 : 213, y: isPortrait ? 34 : 30)
 
             Image("PinkVoiceArrow")
                 .resizable()
                 .frame(width: 111, height: 204)
                 .rotationEffect(.degrees(90))
                 .frame(width: 204, height: 111)
-                .offset(x: 385, y: 708)
+                .offset(x: isPortrait ? 606 : 385, y: isPortrait ? 446 : 708)
         }
-        .frame(width: 563, height: 820, alignment: .topLeading)
+        .frame(width: width, height: height, alignment: .topLeading)
     }
 }
 
-#Preview("Arabic", traits: .landscapeLeft) {
+#Preview("Arabic - Landscape", traits: .landscapeLeft) {
     OnboardingView(viewModel: OnboardingViewModel())
         .environment(\.locale, Locale(identifier: "ar"))
         .environment(\.layoutDirection, .rightToLeft)
 }
 
-#Preview("English", traits: .landscapeLeft) {
+#Preview("Arabic - Portrait", traits: .portrait) {
+    OnboardingView(viewModel: OnboardingViewModel())
+        .environment(\.locale, Locale(identifier: "ar"))
+        .environment(\.layoutDirection, .rightToLeft)
+}
+
+#Preview("English - Landscape", traits: .landscapeLeft) {
     OnboardingView(viewModel: OnboardingViewModel())
         .environment(\.locale, Locale(identifier: "en"))
         .environment(\.layoutDirection, .leftToRight)
