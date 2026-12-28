@@ -223,3 +223,23 @@ final class BoardRepository {
         }
     }
 }
+
+#if DEBUG
+extension BoardRepository {
+    /// For previews: the built-in words and an empty store that is never written to disk.
+    static func preview() -> BoardRepository {
+        BoardRepository(context: previewContainer.mainContext)
+    }
+
+    private static let previewContainer: ModelContainer = {
+        do {
+            return try ModelContainer(
+                for: WordChange.self, AddedWord.self,
+                configurations: ModelConfiguration(isStoredInMemoryOnly: true)
+            )
+        } catch {
+            fatalError("Could not create the preview store: \(error)")
+        }
+    }()
+}
+#endif
