@@ -184,12 +184,34 @@
         }
       }
     },
+    "Add a new word with your own picture and voice." : {
+
+    },
+    "Add a second word" : {
+
+    },
+    "Add a word" : {
+
+    },
+    "Add and edit words, and learn modeling: using the board in front of your child so they learn from you." : {
+
+    },
     "Add word" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "إضافة كلمة"
+          }
+        }
+      }
+    },
+    "App language" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لغة التطبيق"
           }
         }
       }
@@ -225,6 +247,9 @@
           }
         }
       }
+    },
+    "Back to the board" : {
+
     },
     "Board" : {
       "extractionState" : "stale",
@@ -295,10 +320,27 @@
       }
     },
     "Choose a scenario to practice" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر موقفًا للتدرّب عليه"
+          }
+        }
+      }
+    },
+    "Choose a word" : {
 
     },
     "Choose an everyday activity, then use the board naturally while following the guidance." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر نشاطًا يوميًا، ثم استخدم اللوحة بشكل طبيعي وأنت تتبع الإرشادات."
+          }
+        }
+      }
     },
     "Choose category" : {
       "localizations" : {
@@ -382,8 +424,10 @@
         }
       }
     },
+    "Delete last word" : {
+
+    },
     "Delete word" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -433,8 +477,18 @@
         }
       }
     },
-    "End modeling" : {
+    "Edit words" : {
 
+    },
+    "End modeling" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إنهاء النمذجة"
+          }
+        }
+      }
     },
     "English translation (optional)" : {
       "localizations" : {
@@ -508,6 +562,16 @@
       }
     },
     "Goal: " : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الهدف:"
+          }
+        }
+      }
+    },
+    "Hear your sentence" : {
 
     },
     "Hello, world!" : {
@@ -562,8 +626,18 @@
         }
       }
     },
-    "Let's start" : {
+    "Learn modeling with simple steps and everyday situations to practice with your child." : {
 
+    },
+    "Let's start" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يلا نبدأ"
+          }
+        }
+      }
     },
     "Level" : {
       "localizations" : {
@@ -631,6 +705,9 @@
           }
         }
       }
+    },
+    "More words" : {
+
     },
     "Mubeen" : {
       "localizations" : {
@@ -704,6 +781,9 @@
         }
       }
     },
+    "Open a category to find more words." : {
+
+    },
     "Page %lld of %lld" : {
       "localizations" : {
         "ar" : {
@@ -719,6 +799,9 @@
           }
         }
       }
+    },
+    "Parent Mode" : {
+
     },
     "Parent Mode — Learn modeling" : {
       "extractionState" : "stale",
@@ -757,6 +840,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "تشغيل التسجيل"
+          }
+        }
+      }
+    },
+    "Preferences" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تفضيلات"
           }
         }
       }
@@ -802,7 +895,6 @@
       }
     },
     "Reset word" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -865,6 +957,9 @@
         }
       }
     },
+    "Speak" : {
+
+    },
     "Start recording" : {
       "localizations" : {
         "ar" : {
@@ -874,6 +969,9 @@
           }
         }
       }
+    },
+    "Start with a word" : {
+
     },
     "Stop recording" : {
       "localizations" : {
@@ -912,8 +1010,18 @@
         }
       }
     },
-    "Tap a word symbol while saying it so your child sees how the board can be used in everyday situations." : {
+    "Tap a card to hear the word and add it to your sentence." : {
 
+    },
+    "Tap a word symbol while saying it so your child sees how the board can be used in everyday situations." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط على رمز الكلمة وأنت تنطقها، ليرى طفلك كيف تُستخدم اللوحة في المواقف اليومية."
+          }
+        }
+      }
     },
     "Tap a word to edit it" : {
       "extractionState" : "stale",
@@ -925,6 +1033,18 @@
           }
         }
       }
+    },
+    "Tap any word to edit it. Try this one." : {
+
+    },
+    "Tap here to hear the whole sentence." : {
+
+    },
+    "Tap here to make a sentence: want water." : {
+
+    },
+    "Tap here to start editing." : {
+
     },
     "Tap the word picture while saying it, so your child learns how to use the board in everyday situations." : {
       "extractionState" : "stale",
@@ -947,6 +1067,9 @@
           }
         }
       }
+    },
+    "The board returns by itself after you choose a word. You can also tap here." : {
+
     },
     "The board supports communication and does not hold back speech" : {
       "localizations" : {
@@ -985,6 +1108,7 @@
       }
     },
     "Try the board" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -1097,13 +1221,13 @@
     "أضف كلمة" : {
 
     },
+    "أضف كلمة ثانية" : {
+
+    },
     "أضف كلمة جديدة بصورة وصوت من عندك" : {
 
     },
     "إرجاع الكلمة" : {
-
-    },
-    "إغلاق" : {
 
     },
     "إغلاق دليل التواصل" : {
@@ -1127,10 +1251,10 @@
     "اسمع الجملة" : {
 
     },
-    "اضغط على البطاقة لسماع الكلمة وإضافتها إلى الجملة" : {
+    "اضغط على أي كلمة لتعديلها. جرّب هذه" : {
 
     },
-    "اضغط على الكلمة التي تريد تعديلها" : {
+    "اضغط على البطاقة لسماع الكلمة وإضافتها إلى الجملة" : {
 
     },
     "اضغط على رمز الكلمة وأنت تقولها، حتى يرى طفلك كيف يمكن استخدام اللوحة في مواقف الحياة اليومية." : {
@@ -1139,10 +1263,10 @@
     "اضغط هنا لتبدأ التعديل" : {
 
     },
-    "اضغط هنا لسماع الجملة كاملة" : {
+    "اضغط هنا لتكوّن جملة: أبغى موية" : {
 
     },
-    "اضغط هنا للرجوع إلى اللوحة الرئيسية" : {
+    "اضغط هنا لسماع الجملة كاملة" : {
 
     },
     "افتح المجلد لتجد كلمات أكثر" : {
@@ -1155,6 +1279,9 @@
 
     },
     "الهدف: " : {
+
+    },
+    "ترجع اللوحة تلقائيًا بعد اختيار كلمة، ويمكنك الضغط هنا للرجوع" : {
 
     },
     "تعديل الكلمة" : {

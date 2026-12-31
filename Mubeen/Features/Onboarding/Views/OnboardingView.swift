@@ -2,7 +2,6 @@ import SwiftUI
 
 struct OnboardingView: View {
     let viewModel: OnboardingViewModel
-    @Environment(\.layoutDirection) private var layoutDirection
 
     var body: some View {
         GeometryReader { geo in
@@ -23,11 +22,13 @@ struct OnboardingView: View {
         }
         .background(Color(red: 254/255, green: 253/255, blue: 254/255))
         .ignoresSafeArea()
-        .contentShape(Rectangle())
-        .gesture(swipe)
+        // كل صفحة تطلع 3 ثواني ثم تنتقل لحالها.
+        .task(id: viewModel.currentPage) {
+            await viewModel.waitThenContinue()
+        }
     }
 
-    // MARK: - النصوص والزر
+    // MARK: - النصوص
     private func textColumn(isPortrait: Bool) -> some View {
         let page = viewModel.pages[viewModel.currentPage]
 
@@ -48,17 +49,6 @@ struct OnboardingView: View {
             .transition(.opacity)
 
             Spacer()
-
-            Button {
-                viewModel.tryBoard()
-            } label: {
-                Text("Try the board")
-                    .font(.appButton)
-                    .foregroundStyle(.white)
-                    .frame(maxWidth: .infinity, minHeight: 56)
-                    .background(.buttonBlack, in: .capsule)
-            }
-            .buttonStyle(.plain)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.leading, 28)
@@ -79,25 +69,6 @@ struct OnboardingView: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Page \(viewModel.currentPage + 1) of \(viewModel.pages.count)"))
-        .accessibilityAdjustableAction { direction in
-            switch direction {
-            case .increment: viewModel.next()
-            case .decrement: viewModel.previous()
-            @unknown default: break
-            }
-        }
-    }
-
-    // MARK: - السحب بين الصفحتين
-    private var swipe: some Gesture {
-        DragGesture(minimumDistance: 30)
-            .onEnded { value in
-                let swipedLeft = value.translation.width < 0
-                let goNext = layoutDirection == .rightToLeft ? !swipedLeft : swipedLeft
-                withAnimation(.easeInOut) {
-                    if goNext { viewModel.next() } else { viewModel.previous() }
-                }
-            }
     }
 }
 

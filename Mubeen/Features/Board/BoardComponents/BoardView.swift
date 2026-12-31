@@ -14,9 +14,10 @@ struct BoardView: View {
     // Parent Mode runs on this same board; nil means the child's normal board.
     @State private var parentMode: ParentModeViewModel?
 
-    // التسلسل: أبغى، ثم تكلم، ثم المجلد، ثم البيت، ثم وضع الوالدين
+    // التسلسل: أبغى، ثم موية، ثم تكلم، ثم المجلد، ثم البيت، ثم وضع الوالدين
     @State private var tips = TipGroup(.ordered) {
         TapWordTip()
+        SecondWordTip()
         SpeakTip()
         FoldersTip()
         HomeTip()
@@ -56,12 +57,13 @@ struct BoardView: View {
             }
             board
         }
-        // النصيحة تطلع فوق اللوحة بدون ما تحجز الضغطات
+        // وقت النصيحة تتظلل الشاشة، وينضغط الزر المضاء بس أو "التالي"
         .overlayPreferenceValue(TipSpotKey.self) { spots in
             GeometryReader { proxy in
                 tipLayer(spots, proxy)
             }
             .environment(\.layoutDirection, .leftToRight)
+            .animation(.easeInOut(duration: 0.25), value: currentSpot)
         }
         .background(Color(white: 0.98))
         .environment(\.layoutDirection, isArabic ? .rightToLeft : .leftToRight)
@@ -118,43 +120,81 @@ struct BoardView: View {
         if let current = currentTip, type(of: current) == type(of: tip) { tip.invalidate(reason: .actionPerformed) }
     }
 
-    /// يختار النصيحة الحالية ويحطها عند مكانها.
-    @ViewBuilder
-    private func tipLayer(_ spots: [TipSpot: Anchor<CGRect>], _ proxy: GeometryProxy) -> some View {
-        if let tip = currentTip as? TapWordTip, let spot = spots[.word] {
-            bubble(tip, at: proxy[spot], in: proxy.size)
-        } else if let tip = currentTip as? SpeakTip, let spot = spots[.speak] {
-            bubble(tip, at: proxy[spot], in: proxy.size)
-        } else if let tip = currentTip as? FoldersTip, let spot = spots[.folder] {
-            bubble(tip, at: proxy[spot], in: proxy.size, above: true)
-        } else if let tip = currentTip as? HomeTip, let spot = spots[.home] {
-            bubble(tip, at: proxy[spot], in: proxy.size)
-        } else if let tip = currentTip as? ParentModeTip, let spot = spots[.parentMode] {
-            TipBubble(tip: tip, spot: .parentMode, target: proxy[spot], size: proxy.size)
-        } else if let tip = currentTip as? AddWordTip, let spot = spots[.addWord] {
-            TipBubble(tip: tip, spot: .addWord, target: proxy[spot], size: proxy.size, isBeside: true)
-        } else if let tip = currentTip as? EditWordTip, let spot = spots[.editWord] {
-            TipBubble(tip: tip, spot: .editWord, target: proxy[spot], size: proxy.size, isBeside: true)
-        } else if parentMode?.isEditing == true, let tip = currentTip as? PickWordTip, let spot = spots[.word] {
-            bubble(tip, at: proxy[spot], in: proxy.size)
-        } else if let tip = currentTip as? GuideTip, let spot = spots[.guide] {
-            TipBubble(tip: tip, spot: .guide, target: proxy[spot], size: proxy.size, isBeside: true)
+    /// زر "التالي": يكمل الجولة بدون ما يضغط المستخدم الزر المضاء.
+    private func goNext(from tip: any Tip) {
+        switch tip {
+        case is TapWordTip:
+            addToSentence("word_want") // نضيف الكلمة، عشان تكون فيه جملة لما يوصل "تكلم"
+        case is SecondWordTip:
+            addToSentence("word_water")
+        case is FoldersTip:
+            folder = WordCategory.folders.first // نفتح المجلد، عشان يطلع زر البيت للنصيحة اللي بعدها
+        case is HomeTip:
+            folder = nil
+        case is PickWordTip:
+            if parentMode?.isEditing == true { parentMode?.toggleEditingMode() }
+        default:
+            break
+        }
+        finish(tip)
+    }
+
+    private func addToSentence(_ id: String) {
+        guard let word = repository.mainBoardWords.first(where: { $0.id == id }) else { return }
+        sentence.append(word)
+    }
+
+    /// مكان النصيحة الحالية.
+    private var currentSpot: TipSpot? {
+        switch currentTip {
+        case is TapWordTip: return .word
+        case is SecondWordTip: return .secondWord
+        case is SpeakTip: return .speak
+        case is FoldersTip: return .folder
+        case is HomeTip: return .home
+        case is ParentModeTip: return .parentMode
+        case is AddWordTip: return .addWord
+        case is EditWordTip: return .editWord
+        case is PickWordTip: return parentMode?.isEditing == true ? .word : nil
+        case is GuideTip: return .guide
+        default: return nil
         }
     }
 
-    /// فقاعة أبل الجاهزة (TipView)، تحت الزر أو فوقه.
-    private func bubble<T: Tip>(_ tip: T, at target: CGRect, in size: CGSize, above: Bool = false) -> some View {
-        let room = min(target.midX, size.width - target.midX) * 2 - 16
-        let width = max(200, min(320, room))
-        let x = min(max(target.midX - width / 2, 8), size.width - width - 8)
-        return TipView(tip, arrowEdge: above ? .bottom : .top)
-            .tipBackground(Color.white)
-            .environment(\.layoutDirection, isArabic ? .rightToLeft : .leftToRight)
-            .shadow(color: .black.opacity(0.2), radius: 10, y: 3)
-            .fixedSize(horizontal: false, vertical: true)
-            .frame(width: width)
-            .frame(height: above ? max(0, target.minY - 4) : nil, alignment: .bottom)
-            .offset(x: x, y: above ? 0 : target.maxY + 4)
+    /// يظلل الشاشة ويحط النصيحة عند زرها.
+    @ViewBuilder
+    private func tipLayer(_ spots: [TipSpot: Anchor<CGRect>], _ proxy: GeometryProxy) -> some View {
+        if let tip = currentTip, let spot = currentSpot, let anchor = spots[spot] {
+            let target = proxy[anchor]
+            // إذا الزر مو ظاهر على الشاشة ما نظلل، عشان ما يعلق المستخدم
+            if CGRect(origin: .zero, size: proxy.size).contains(CGPoint(x: target.midX, y: target.midY)) {
+                TipSpotlight(target: target)
+                TipBubble(
+                    tip: tip,
+                    spot: spot,
+                    target: target,
+                    size: proxy.size,
+                    placement: placement(for: spot),
+                    nextTitle: nextTitle(for: tip),
+                    onNext: { goNext(from: tip) }
+                )
+                .id(spot)
+            }
+        }
+    }
+
+    private func nextTitle(for tip: any Tip) -> String {
+        let isLast = tip is ParentModeTip || tip is GuideTip
+        if isArabic { return isLast ? "تم" : "التالي" }
+        return isLast ? "Done" : "Next"
+    }
+
+    private func placement(for spot: TipSpot) -> TipBubble.Placement {
+        switch spot {
+        case .word, .secondWord, .speak, .home, .parentMode: return .below
+        case .folder: return .above
+        case .addWord, .editWord, .guide: return .beside
+        }
     }
 
     // MARK: - المواقف التدريبية (من دليل التواصل)
@@ -222,7 +262,7 @@ struct BoardView: View {
         }
         .accessibilityLabel(title)
         .accessibilityAddTraits(folder == category ? .isSelected : [])
-        .anchorPreference(key: TipSpotKey.self, value: .bounds) { isTipSpot ? [.folder: $0] : [:] }
+        .tipSpot(.folder, isOn: isTipSpot)
     }
 
     private var toolbar: some View {
@@ -249,7 +289,7 @@ struct BoardView: View {
                     Image(systemName: "house.fill").frame(width: 44, height: 44)
                 }
                 .accessibilityLabel(isArabic ? "اللوحة الرئيسية" : "Main board")
-                .anchorPreference(key: TipSpotKey.self, value: .bounds) { [.home: $0] }
+                .tipSpot(.home)
             }
             Button {
                 finish(SpeakTip()) // جديد
@@ -259,7 +299,7 @@ struct BoardView: View {
                     .font(.headline).padding(.horizontal, 12).frame(height: 48)
                     .background(Color.orange, in: Capsule())
             }
-            .anchorPreference(key: TipSpotKey.self, value: .bounds) { [.speak: $0] }
+            .tipSpot(.speak)
             Button {
                 _ = sentence.popLast()
             } label: {
@@ -315,8 +355,9 @@ struct BoardView: View {
 
     private func card(_ tile: BoardWord, height: CGFloat) -> some View {
         let word = displayWord(tile)
-        // النصيحة على بطاقة "أبغى" بس
+        // نصيحة على بطاقة "أبغى"، وبعدها نصيحة على "موية"
         let isTipSpot = tile.id == "word_want"
+        let isSecondTipSpot = tile.id == "word_water"
         let isEditing = parentMode?.isEditing == true
         return Button {
             if isEditing {
@@ -324,7 +365,8 @@ struct BoardView: View {
                 parentMode?.showEditWord(tile)
                 return
             }
-            if isTipSpot { finish(TapWordTip()) } // جديد
+            if isTipSpot { finish(TapWordTip()) }
+            if isSecondTipSpot { finish(SecondWordTip()) }
             sentence.append(tile)
             if folder != nil {
                 finish(HomeTip())
@@ -383,7 +425,8 @@ struct BoardView: View {
         .accessibilityLabel(word)
         .accessibilityHint(isEditing ? (isArabic ? "تعديل الكلمة" : "Edit word") : "")
         .accessibilityIdentifier(tile.id)
-        .anchorPreference(key: TipSpotKey.self, value: .bounds) { isTipSpot ? [.word: $0] : [:] }
+        .tipSpot(.word, isOn: isTipSpot)
+        .tipSpot(.secondWord, isOn: isSecondTipSpot)
         .overlay(alignment: .topLeading) {
             // Added words can be deleted; changed built-in words can be reset.
             if isEditing, tile.isAdded || tile.hasChanges {
@@ -600,7 +643,7 @@ private enum BoardPlace: String, View {
 
 /// الأزرار اللي تطلع عندها النصائح.
 nonisolated enum TipSpot: Hashable {
-    case word, speak, folder, home, parentMode
+    case word, secondWord, speak, folder, home, parentMode
     case addWord, editWord, guide  // في وضع الوالدين
 }
 
