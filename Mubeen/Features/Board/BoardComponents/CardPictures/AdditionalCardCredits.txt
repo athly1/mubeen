@@ -5,7 +5,7 @@ want_,_to, more, help_,_to, teacher_2a, doctor_1a, play_,_to, sleep_male_,_to, e
 
 Tabler Icons, outline. Stroke colors set for contrast.
 https://github.com/tabler/tabler-icons/tree/main/icons/outline
-user, hand-finger, map-pin, ban, plus, checks, check, x, hand-stop, hand-finger-right, bandage, users, ear, eye, cooker, bed, building-hospital, book, battery-1
+user, hand-finger, map-pin, ban, plus, checks, check, x, hand-stop, hand-finger-right, bandage, users, ear, eye, cooker, bed, building-hospital, battery-1
 MIT License
 
 Copyright (c) 2020-2026 Paweł Kuna
