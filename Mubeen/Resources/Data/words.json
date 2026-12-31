@@ -30,6 +30,7 @@
   {"id": "word_read", "arabicText": "أقرا", "englishText": "Read", "category": "actions", "categoryPosition": 9},
   {"id": "word_draw", "arabicText": "أرسم", "englishText": "Draw", "category": "actions", "categoryPosition": 10},
   {"id": "word_open", "arabicText": "أفتح", "englishText": "Open", "category": "actions", "categoryPosition": 11},
+    {"id": "word_love", "arabicText": "أحب", "englishText": "Love", "category": "actions", "categoryPosition": 12},
   {"id": "word_home", "arabicText": "البيت", "englishText": "Home", "category": "places", "categoryPosition": 0},
   {"id": "word_school", "arabicText": "المدرسة", "englishText": "School", "category": "places", "categoryPosition": 1},
   {"id": "word_park", "arabicText": "الحديقة", "englishText": "Park", "category": "places", "categoryPosition": 2},
