@@ -31,7 +31,7 @@ struct WordEditorForm: View {
 
             Section(String(localized: "Category")) {
                 Picker(String(localized: "Category"), selection: $viewModel.form.category) {
-                    ForEach(WordCategory.allCases) { category in
+                    ForEach(viewModel.categories) { category in
                         Text(category.localizedTitle).tag(category)
                     }
                 }

@@ -1,12 +1,16 @@
+import AVFoundation
 import SwiftUI
 
+/// Record, play back and clear the caregiver's recording for one word.
+/// Recording goes through the shared VoiceRecorder (10 s limit, gives the audio back to the board).
 struct WordAudioRecorderView: View {
     @Binding var recordingData: Data?
-    @State private var recorder: WordAudioRecorder
+    @Environment(VoiceRecorder.self) private var recorder
+    @State private var player: AVAudioPlayer?
+    @State private var errorMessage: String?
 
     init(recordingData: Binding<Data?>) {
         _recordingData = recordingData
-        _recorder = State(initialValue: WordAudioRecorder(initialData: recordingData.wrappedValue))
     }
 
     var body: some View {
@@ -14,29 +18,29 @@ struct WordAudioRecorderView: View {
             HStack(spacing: AppSpacing.md) {
                 AudioRecorderActionButton(
                     systemImage: "arrow.counterclockwise",
-                    isEnabled: recorder.hasRecording,
-                    action: recorder.resetRecording
+                    isEnabled: recordingData != nil && !recorder.isRecording,
+                    action: { player?.stop(); recordingData = nil }
                 )
 
                 AudioRecorderActionButton(
                     systemImage: "play.fill",
-                    isEnabled: recorder.hasRecording,
-                    action: recorder.playRecording
+                    isEnabled: recordingData != nil && !recorder.isRecording,
+                    action: playRecording
                 )
 
                 AudioRecorderActionButton(
                     systemImage: recorder.isRecording ? "stop.fill" : "mic.fill",
                     isEnabled: true,
                     isPrimary: true,
-                    action: recorder.toggleRecording
+                    action: toggleRecording
                 )
             }
 
             Text(recorder.isRecording ? String(localized: "Recording…") : String(localized: "Record the word in a familiar voice"))
                 .font(AppTypography.callout)
-                .foregroundStyle(AppColors.secondaryText)
+                .foregroundStyle(recorder.isRecording ? .red : AppColors.secondaryText)
 
-            if let errorMessage = recorder.errorMessage {
+            if let errorMessage {
                 Text(errorMessage)
                     .font(AppTypography.caption)
                     .foregroundStyle(.red)
@@ -47,9 +51,35 @@ struct WordAudioRecorderView: View {
         .padding(AppSpacing.md)
         .background(AppColors.white)
         .clipShape(RoundedRectangle(cornerRadius: AppRadius.large))
-        .onChange(of: recorder.recordingData) { _, newValue in
-            recordingData = newValue
+        // A finished recording (stop, 10 s limit or a call) becomes this word's recording.
+        .onChange(of: recorder.isRecording) { _, isRecording in
+            if !isRecording, let recording = recorder.recording { recordingData = recording }
         }
+        .onDisappear { recorder.stop() }
+    }
+
+    private func toggleRecording() {
+        if recorder.isRecording {
+            recorder.stop()
+            return
+        }
+        player?.stop()
+        errorMessage = nil
+        Task {
+            do {
+                try await recorder.start()
+            } catch VoiceRecorder.RecordingError.microphoneDenied {
+                errorMessage = String(localized: "Microphone access is required to record audio")
+            } catch {
+                errorMessage = String(localized: "Unable to start recording")
+            }
+        }
+    }
+
+    private func playRecording() {
+        guard let recordingData else { return }
+        player = try? AVAudioPlayer(data: recordingData)
+        if player?.play() != true { errorMessage = String(localized: "Unable to play the recording") }
     }
 }
 
@@ -96,6 +126,7 @@ private struct AudioRecorderActionButton: View {
 
 #Preview {
     WordAudioRecorderView(recordingData: .constant(nil))
+        .environment(VoiceRecorder())
         .padding()
         .background(AppColors.mist)
 }

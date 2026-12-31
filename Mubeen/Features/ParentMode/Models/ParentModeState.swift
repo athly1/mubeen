@@ -51,12 +51,12 @@ enum ParentVoice: CaseIterable, Identifiable {
         }
     }
 
-    var boardCharacter: BoardCharacter {
+    var imageName: String {
         switch self {
         case .boy:
-            return .boy
+            return "BoardBoy"
         case .girl:
-            return .girl
+            return "BoardGirl"
         }
     }
 

@@ -30,7 +30,7 @@ final class ParentModeViewModel {
     }
 
     var categories: [WordCategory] {
-        WordCategory.allCases.filter { !boardRepository.words(in: $0).isEmpty }
+        WordCategory.folders.filter { !boardRepository.words(in: $0).isEmpty }
     }
 
     func words(in category: WordCategory) -> [BoardWord] {
@@ -73,21 +73,22 @@ final class ParentModeViewModel {
     }
 
     func showDeleteConfirmation(for word: BoardWord) {
-        guard word.isAdded || word.hasChangedText else { return }
+        guard word.isAdded || word.hasChanges else { return }
         selectedWord = word
         isShowingDeleteConfirmation = true
     }
 
     func deleteSelectedWord() {
         guard let selectedWord else { return }
-        boardRepository.deleteWord(id: selectedWord.id)
+        // If saving fails the repository undoes it, so the word stays on the board.
+        try? boardRepository.deleteAddedWord(selectedWord.id)
         self.selectedWord = nil
         isShowingDeleteConfirmation = false
     }
 
     func resetSelectedWord() {
         guard let selectedWord else { return }
-        boardRepository.resetWord(id: selectedWord.id)
+        try? boardRepository.reset(selectedWord.id)
         self.selectedWord = nil
         isShowingDeleteConfirmation = false
     }

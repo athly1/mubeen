@@ -184,12 +184,34 @@
         }
       }
     },
+    "Add a new word with your own picture and voice." : {
+
+    },
+    "Add a second word" : {
+
+    },
+    "Add a word" : {
+
+    },
+    "Add and edit words, and learn modeling: using the board in front of your child so they learn from you." : {
+
+    },
     "Add word" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "إضافة كلمة"
+          }
+        }
+      }
+    },
+    "App language" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لغة التطبيق"
           }
         }
       }
@@ -216,11 +238,32 @@
       }
     },
     "Ask open-ended questions" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "طرح أسئلة مفتوحة"
+          }
+        }
+      }
+    },
+    "Back to the board" : {
+
+    },
+    "Board" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اللوحة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Board"
           }
         }
       }
@@ -240,7 +283,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "ولد"
           }
         }
@@ -277,10 +320,27 @@
       }
     },
     "Choose a scenario to practice" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر موقفًا للتدرّب عليه"
+          }
+        }
+      }
+    },
+    "Choose a word" : {
 
     },
     "Choose an everyday activity, then use the board naturally while following the guidance." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر نشاطًا يوميًا، ثم استخدم اللوحة بشكل طبيعي وأنت تتبع الإرشادات."
+          }
+        }
+      }
     },
     "Choose category" : {
       "localizations" : {
@@ -303,6 +363,7 @@
       }
     },
     "Clear sentence" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -323,6 +384,7 @@
       }
     },
     "Communication board" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -342,6 +404,16 @@
         }
       }
     },
+    "Couldn't save the word. Try again." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر حفظ الكلمة. حاول مرة أخرى."
+          }
+        }
+      }
+    },
     "Delete" : {
       "localizations" : {
         "ar" : {
@@ -351,6 +423,9 @@
           }
         }
       }
+    },
+    "Delete last word" : {
+
     },
     "Delete word" : {
       "localizations" : {
@@ -402,8 +477,18 @@
         }
       }
     },
-    "End modeling" : {
+    "Edit words" : {
 
+    },
+    "End modeling" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إنهاء النمذجة"
+          }
+        }
+      }
     },
     "English translation (optional)" : {
       "localizations" : {
@@ -459,7 +544,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "بنت"
           }
         }
@@ -477,6 +562,16 @@
       }
     },
     "Goal: " : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الهدف:"
+          }
+        }
+      }
+    },
+    "Hear your sentence" : {
 
     },
     "Hello, world!" : {
@@ -531,8 +626,18 @@
         }
       }
     },
-    "Let's start" : {
+    "Learn modeling with simple steps and everyday situations to practice with your child." : {
 
+    },
+    "Let's start" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يلا نبدأ"
+          }
+        }
+      }
     },
     "Level" : {
       "localizations" : {
@@ -540,6 +645,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "المستوى"
+          }
+        }
+      }
+    },
+    "Main board" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اللوحة الرئيسية"
           }
         }
       }
@@ -565,12 +680,83 @@
         }
       }
     },
+    "more" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "زيادة"
+          }
+        }
+      }
+    },
+    "More than a picture" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "للتعبير أكثر من صورة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More than a picture"
+          }
+        }
+      }
+    },
+    "More words" : {
+
+    },
+    "Mubeen" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مبين"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mubeen"
+          }
+        }
+      }
+    },
+    "Mubeen is a talking communication board that helps express ideas, feelings and needs" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مُبين لوحة تواصل ناطقة تساعد على التعبير عن الأفكار والمشاعر والاحتياجات"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mubeen is a talking communication board that helps express ideas, feelings and needs"
+          }
+        }
+      }
+    },
     "New word" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "كلمة جديدة"
+          }
+        }
+      }
+    },
+    "no" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا"
           }
         }
       }
@@ -595,7 +781,26 @@
         }
       }
     },
-    "Open this category to find a target word" : {
+    "Open a category to find more words." : {
+
+    },
+    "Page %lld of %lld" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الصفحة %1$lld من %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Parent Mode" : {
 
     },
     "Parent Mode — Learn modeling" : {
@@ -635,6 +840,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "تشغيل التسجيل"
+          }
+        }
+      }
+    },
+    "Preferences" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تفضيلات"
           }
         }
       }
@@ -700,6 +915,7 @@
       }
     },
     "Respond to every attempt" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -731,6 +947,7 @@
       }
     },
     "Sentence" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -739,6 +956,9 @@
           }
         }
       }
+    },
+    "Speak" : {
+
     },
     "Start recording" : {
       "localizations" : {
@@ -750,12 +970,31 @@
         }
       }
     },
+    "Start with a word" : {
+
+    },
     "Stop recording" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "إيقاف التسجيل"
+          }
+        }
+      }
+    },
+    "Studies suggest that AAC does not delay speech and may even help it develop" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تشير الدراسات إلى أن وسائل التواصل المعزّز والبديل لا تعيق تطوّر الكلام بل قد تُسهم في تنميته"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Studies suggest that AAC does not delay speech and may even help it develop"
           }
         }
       }
@@ -771,10 +1010,21 @@
         }
       }
     },
-    "Tap a word symbol while saying it so your child sees how the board can be used in everyday situations." : {
+    "Tap a card to hear the word and add it to your sentence." : {
 
     },
+    "Tap a word symbol while saying it so your child sees how the board can be used in everyday situations." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط على رمز الكلمة وأنت تنطقها، ليرى طفلك كيف تُستخدم اللوحة في المواقف اليومية."
+          }
+        }
+      }
+    },
     "Tap a word to edit it" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -783,6 +1033,18 @@
           }
         }
       }
+    },
+    "Tap any word to edit it. Try this one." : {
+
+    },
+    "Tap here to hear the whole sentence." : {
+
+    },
+    "Tap here to make a sentence: want water." : {
+
+    },
+    "Tap here to start editing." : {
+
     },
     "Tap the word picture while saying it, so your child learns how to use the board in everyday situations." : {
       "extractionState" : "stale",
@@ -796,11 +1058,31 @@
       }
     },
     "Tap while you talk" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "اضغط أثناء حديثك"
+          }
+        }
+      }
+    },
+    "The board returns by itself after you choose a word. You can also tap here." : {
+
+    },
+    "The board supports communication and does not hold back speech" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اللوحة تدعم التواصل ولا تعيق الكلام"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The board supports communication and does not hold back speech"
           }
         }
       }
@@ -821,6 +1103,23 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "نصيحة اليوم عن جملة من كلمتين. وسّع رسالة طفلك بإضافة كلمة واحدة."
+          }
+        }
+      }
+    },
+    "Try the board" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تجربة اللوحة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try the board"
           }
         }
       }
@@ -859,7 +1158,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "machine_translated",
+            "state" : "translated",
             "value" : "تفضيل الصوت"
           }
         }
@@ -876,11 +1175,32 @@
       }
     },
     "Wait" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "انتظر"
+          }
+        }
+      }
+    },
+    "want" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أبغى"
+          }
+        }
+      }
+    },
+    "water" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ماء"
           }
         }
       }
@@ -895,10 +1215,31 @@
         }
       }
     },
+    "أضف الكلمات وعدّلها، وتعلّم النمذجة: كيف تستخدم اللوحة أمام طفلك ليتعلم منك" : {
+
+    },
+    "أضف كلمة" : {
+
+    },
+    "أضف كلمة ثانية" : {
+
+    },
+    "أضف كلمة جديدة بصورة وصوت من عندك" : {
+
+    },
+    "إرجاع الكلمة" : {
+
+    },
     "إغلاق دليل التواصل" : {
 
     },
     "إنهاء النمذجة" : {
+
+    },
+    "ابدأ بكلمة" : {
+
+    },
+    "اختر كلمة" : {
 
     },
     "اختر موقفًا للتدرب" : {
@@ -907,10 +1248,31 @@
     "اختر نشاطًا يوميًا، ثم استخدم اللوحة بشكل طبيعي أثناء اتباع الإرشادات." : {
 
     },
+    "اسمع الجملة" : {
+
+    },
+    "اضغط على أي كلمة لتعديلها. جرّب هذه" : {
+
+    },
+    "اضغط على البطاقة لسماع الكلمة وإضافتها إلى الجملة" : {
+
+    },
     "اضغط على رمز الكلمة وأنت تقولها، حتى يرى طفلك كيف يمكن استخدام اللوحة في مواقف الحياة اليومية." : {
 
     },
-    "افتح هذا التصنيف للعثور على كلمة مستهدفة" : {
+    "اضغط هنا لتبدأ التعديل" : {
+
+    },
+    "اضغط هنا لتكوّن جملة: أبغى موية" : {
+
+    },
+    "اضغط هنا لسماع الجملة كاملة" : {
+
+    },
+    "افتح المجلد لتجد كلمات أكثر" : {
+
+    },
+    "الرجوع إلى اللوحة" : {
 
     },
     "اللوحة الرئيسية" : {
@@ -919,10 +1281,31 @@
     "الهدف: " : {
 
     },
+    "ترجع اللوحة تلقائيًا بعد اختيار كلمة، ويمكنك الضغط هنا للرجوع" : {
+
+    },
+    "تعديل الكلمة" : {
+
+    },
+    "تعلّم النمذجة بخطوات بسيطة ومواقف يومية تتدرب عليها مع طفلك" : {
+
+    },
     "تكلم" : {
 
     },
     "حذف آخر كلمة" : {
+
+    },
+    "حذف الكلمة" : {
+
+    },
+    "دليل التواصل" : {
+
+    },
+    "عدّل الكلمات" : {
+
+    },
+    "كلمات أكثر" : {
 
     },
     "كيف تستخدم اللوحة مع طفلك؟" : {

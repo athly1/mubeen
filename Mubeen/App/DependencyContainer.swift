@@ -1,4 +1,5 @@
 import Foundation
+import SwiftData
 
 @MainActor
 final class DependencyContainer {
@@ -7,8 +8,8 @@ final class DependencyContainer {
     let modelingCoordinator: ModelingCoordinator
     let modelingScenarioRepository: ModelingScenarioRepository
 
-    init() {
-        self.boardRepository = BoardRepository()
+    init(context: ModelContext) {
+        self.boardRepository = BoardRepository(context: context)
         self.audioPlayer = AudioPlayer()
         self.modelingCoordinator = ModelingCoordinator()
         self.modelingScenarioRepository = ModelingScenarioRepository()

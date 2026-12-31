@@ -7,7 +7,7 @@ struct CategorySelectionView: View {
 
     var body: some View {
         NavigationStack {
-            List(WordCategory.allCases) { category in
+            List(WordCategory.folders) { category in
                 Button {
                     onSelect(category)
                     dismiss()

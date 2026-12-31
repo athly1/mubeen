@@ -7,7 +7,7 @@ final class CategorySelectionViewModel {
     let categories: [WordCategory]
     var selectedCategory: WordCategory?
 
-    init(categories: [WordCategory] = WordCategory.allCases, selectedCategory: WordCategory? = nil) {
+    init(categories: [WordCategory] = WordCategory.folders, selectedCategory: WordCategory? = nil) {
         self.categories = categories
         self.selectedCategory = selectedCategory
     }

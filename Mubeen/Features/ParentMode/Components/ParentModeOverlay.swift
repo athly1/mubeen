@@ -32,16 +32,20 @@ struct ParentModeOverlay: View {
     }
 }
 
-struct ParentModeVoiceSelectionOverlay: View {
+/// التفضيلات: صوت الطفل، ولغة التطبيق.
+struct ParentModePreferencesOverlay: View {
     let selectedVoice: ParentVoice?
     let onSelect: (ParentVoice) -> Void
     let onDismiss: () -> Void
+    @State private var language = AppLanguage.saved
 
     var body: some View {
         ParentModeModalContainer(
-            title: String(localized: "Voice preference"),
+            title: String(localized: "Preferences"),
             onDismiss: onDismiss
         ) {
+            sectionTitle(String(localized: "Voice preference"))
+
             HStack(spacing: AppSpacing.md) {
                 ForEach(ParentVoice.allCases) { voice in
                     ParentModeChoiceCard(
@@ -52,7 +56,57 @@ struct ParentModeVoiceSelectionOverlay: View {
                     )
                 }
             }
+
+            sectionTitle(String(localized: "App language"))
+                .padding(.top, AppSpacing.xs)
+
+            HStack(spacing: AppSpacing.md) {
+                ForEach(AppLanguage.allCases) { option in
+                    languageButton(option)
+                }
+            }
+
+            // اللغة تتغير لما ينفتح التطبيق من جديد
+            if language != AppLanguage.current {
+                Text(language.restartMessage)
+                    .font(AppTypography.callout)
+                    .foregroundStyle(AppColors.navyInk)
+                    .multilineTextAlignment(.center)
+                    .padding(AppSpacing.sm)
+                    .frame(maxWidth: .infinity)
+                    .background(AppColors.mist)
+                    .clipShape(RoundedRectangle(cornerRadius: AppRadius.medium))
+            }
         }
+    }
+
+    private func sectionTitle(_ title: String) -> some View {
+        Text(title)
+            .font(AppTypography.headline)
+            .foregroundStyle(AppColors.navyInk)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    private func languageButton(_ option: AppLanguage) -> some View {
+        let isSelected = option == language
+        return Button {
+            option.save()
+            language = option
+        } label: {
+            Text(option.name)
+                .font(AppTypography.tile)
+                .foregroundStyle(AppColors.navyInk)
+                .frame(maxWidth: .infinity, minHeight: 56)
+                .background(AppColors.white)
+                .clipShape(RoundedRectangle(cornerRadius: AppRadius.medium))
+                .overlay {
+                    RoundedRectangle(cornerRadius: AppRadius.medium)
+                        .stroke(isSelected ? AppColors.blueText : AppColors.line, lineWidth: isSelected ? 2 : 1)
+                }
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
 
@@ -170,8 +224,8 @@ private struct ParentModeModalContainer<Content: View>: View {
     }
 }
 
-#Preview("Voice selection") {
-    ParentModeVoiceSelectionOverlay(
+#Preview("Preferences") {
+    ParentModePreferencesOverlay(
         selectedVoice: .boy,
         onSelect: { _ in },
         onDismiss: {}
@@ -201,7 +255,7 @@ private struct ParentModeChoiceCard: View {
                     .stroke(AppColors.calmBlue, style: StrokeStyle(lineWidth: 1, dash: [5]))
                     .frame(height: 112)
                     .overlay {
-                        Image(voice.boardCharacter.rawValue)
+                        Image(voice.imageName)
                             .resizable()
                             .scaledToFit()
                             .padding(AppSpacing.xs)
