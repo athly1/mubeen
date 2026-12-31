@@ -13,7 +13,7 @@ struct ParentModeToolbar: View {
     let onExit: () -> Void
 
     var body: some View {
-        VStack(spacing: AppSpacing.xs) {
+        VStack(spacing: 14) { // نفس المسافة بين البطاقات
             ParentModeToolButton(
                 title: String(localized: "New word"),
                 systemImage: "plus",
@@ -31,8 +31,8 @@ struct ParentModeToolbar: View {
             .tipSpot(.editWord)
 
             ParentModeToolButton(
-                title: String(localized: "Voice preference"),
-                systemImage: "speaker.wave.2.fill",
+                title: String(localized: "Preferences"),
+                systemImage: "gearshape.fill",
                 tint: AppColors.buttonBlack,
                 isSelected: isVoiceSelected,
                 action: onVoice
@@ -62,7 +62,8 @@ struct ParentModeToolbar: View {
                 action: onExit
             )
         }
-        .frame(width: 80)
+        // لا تزيدينه عن 102: بعدها اللوحة تصير 3 أعمدة على آيباد 11 وهو واقف
+        .frame(width: 100)
     }
 }
 
@@ -92,22 +93,25 @@ private struct ParentModeToolButton: View {
 
     var body: some View {
         Button(action: action) {
-            VStack(spacing: 3) {
+            VStack(spacing: 6) {
                 Image(systemName: systemImage)
-                    .font(.system(size: 18, weight: .semibold))
+                    .font(.system(size: 30, weight: .semibold))
                 Text(title)
-                    .font(AppTypography.caption)
-                    .lineLimit(1)
+                    .font(.system(size: 16, weight: .semibold))
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
                     .minimumScaleFactor(0.7)
                 if let subtitle {
                     Text(subtitle)
-                        .font(.system(size: 10))
+                        .font(.system(size: 13))
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
                 }
             }
             .foregroundStyle(tint)
-            .frame(width: 72, height: subtitle == nil ? 58 : 68)
+            .padding(.horizontal, 6)
+            // الأزرار تتقاسم الطول بالتساوي
+            .frame(maxWidth: .infinity, minHeight: 60, maxHeight: 140)
             .background(isSelected ? AppColors.calmBlue.opacity(0.16) : AppColors.white)
             .clipShape(RoundedRectangle(cornerRadius: AppRadius.medium))
             .overlay {

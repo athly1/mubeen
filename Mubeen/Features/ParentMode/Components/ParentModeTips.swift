@@ -22,7 +22,7 @@ nonisolated struct EditWordTip: Tip {
 /// بعد الضغط على زر التعديل.
 nonisolated struct PickWordTip: Tip {
     var title: Text { Text("اختر كلمة") }
-    var message: Text? { Text("اضغط على الكلمة التي تريد تعديلها") }
+    var message: Text? { Text("اضغط على أي كلمة لتعديلها. جرّب هذه") }
 }
 
 nonisolated struct GuideTip: Tip {
@@ -43,11 +43,14 @@ extension View {
     }
 }
 
-/// ترتيب المحتوى داخل الفقاعة من اليمين لليسار: العنوان والنص، ثم زر الإغلاق.
-/// الفقاعة والسهم والظل يرسمها TipView نفسه مرة وحدة.
+/// محتوى الفقاعة من اليمين لليسار: العنوان والنص، وتحتهم زر "التالي".
+/// الفقاعة والسهم يرسمها TipView نفسه.
 struct ArabicTipStyle: TipViewStyle {
+    let nextTitle: String
+    let onNext: () -> Void
+
     func makeBody(configuration: Configuration) -> some View {
-        HStack(alignment: .top, spacing: 8) {
+        VStack(alignment: .leading, spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
                 configuration.title?
                     .font(.headline)
@@ -56,59 +59,90 @@ struct ArabicTipStyle: TipViewStyle {
                     .foregroundStyle(.secondary)
             }
             .multilineTextAlignment(.leading)
-            .frame(maxWidth: .infinity, alignment: .leading)
 
-            Button {
-                configuration.tip.invalidate(reason: .tipClosed)
-            } label: {
-                Image(systemName: "xmark")
-                    .font(.system(size: 11, weight: .bold))
-                    .foregroundStyle(.secondary)
-                    .frame(width: 26, height: 26)
-                    .background(Color.black.opacity(0.08), in: Circle())
+            Button(action: onNext) {
+                Text(nextTitle)
+                    .font(.headline)
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .background(Color(white: 0.12), in: Capsule())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("إغلاق")
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
         .environment(\.layoutDirection, .rightToLeft)
     }
 }
 
-/// فقاعة أبل الجاهزة (TipView)، تحت الزر أو جنبه. ما تحجز الضغطات عن باقي الشاشة.
-struct TipBubble<Content: Tip>: View {
-    let tip: Content
+/// يظلل الشاشة كلها إلا الزر اللي عليه النصيحة.
+/// الضغط يوصل للزر المضاء بس، وباقي الشاشة ما تستجيب.
+struct TipSpotlight: View {
+    let target: CGRect
+
+    var body: some View {
+        let path = Path { path in
+            // أكبر من الشاشة، عشان يغطي أطرافها بعد
+            path.addRect(CGRect(x: -2000, y: -2000, width: 6000, height: 6000))
+            path.addRoundedRect(
+                in: target.insetBy(dx: -6, dy: -6),
+                cornerSize: CGSize(width: 18, height: 18)
+            )
+        }
+        path
+            .fill(Color.black.opacity(0.55), style: FillStyle(eoFill: true))
+            .contentShape(path, eoFill: true)
+            .onTapGesture {}
+            .accessibilityHidden(true)
+    }
+}
+
+/// فقاعة أبل (TipView) عند الزر: تحته، أو فوقه، أو جنبه.
+struct TipBubble: View {
+    enum Placement {
+        case below, above, beside
+    }
+
+    let tip: any Tip
     let spot: TipSpot
     let target: CGRect
     let size: CGSize
-    var isBeside = false
+    let placement: Placement
+    let nextTitle: String
+    let onNext: () -> Void
 
     private let width: CGFloat = 260
 
+    // ما تطلع الفقاعة برا الشاشة
+    private var centeredX: CGFloat {
+        min(max(target.midX - width / 2, 8), size.width - width - 8)
+    }
+
     var body: some View {
-        if isBeside {
+        switch placement {
+        case .below:
+            bubble(arrow: .top)
+                .offset(x: centeredX, y: target.maxY + 10)
+        case .above:
+            bubble(arrow: .bottom)
+                .frame(height: max(0, target.minY - 10), alignment: .bottom)
+                .offset(x: centeredX)
+        case .beside:
             // الزر يسار الشاشة: الفقاعة يمينه وسهمها يسار. والعكس صحيح.
             let isOnLeft = target.midX < size.width / 2
             bubble(arrow: isOnLeft ? .leading : .trailing)
                 .position(
-                    x: isOnLeft ? target.maxX + 6 + width / 2 : target.minX - 6 - width / 2,
-                    y: max(target.midY, 64)
-                )
-        } else {
-            bubble(arrow: .top)
-                .offset(
-                    x: min(max(target.midX - width / 2, 8), size.width - width - 8),
-                    y: target.maxY + 4
+                    x: isOnLeft ? target.maxX + 10 + width / 2 : target.minX - 10 - width / 2,
+                    y: min(max(target.midY, 100), size.height - 100)
                 )
         }
     }
 
     private func bubble(arrow: Edge) -> some View {
         TipView(tip, arrowEdge: arrow, anchorID: spot)
-            .tipViewStyle(ArabicTipStyle())
+            .tipViewStyle(ArabicTipStyle(nextTitle: nextTitle, onNext: onNext))
             .tipBackground(Color.white)
             .environment(\.layoutDirection, .leftToRight)
-            .shadow(color: .black.opacity(0.2), radius: 10, y: 3)
             .fixedSize(horizontal: false, vertical: true)
             .frame(width: width)
     }

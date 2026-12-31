@@ -15,18 +15,36 @@ final class OnboardingViewModel {
         )
     ]
 
+    /// كم ثانية تطلع كل صفحة. غيّري الرقم من هنا.
+    private let secondsPerPage = 3.0
+
+    private static let seenKey = "hasSeenOnboarding"
+
     var currentPage = 0
-    var isFinished = false
+    /// محفوظة على الجهاز: إذا خلصت الصفحات مرة، ما تطلع مرة ثانية.
+    private(set) var isFinished = UserDefaults.standard.bool(forKey: OnboardingViewModel.seenKey)
 
-    func next() {
-        if currentPage < pages.count - 1 { currentPage += 1 }
+    /// يروح للصفحة اللي بعدها، أو يبدأ التطبيق إذا كانت آخر صفحة.
+    private func goNext() {
+        if currentPage < pages.count - 1 {
+            withAnimation(.easeInOut) { currentPage += 1 }
+        } else {
+            finish()
+        }
     }
 
-    func previous() {
-        if currentPage > 0 { currentPage -= 1 }
+    /// ينتظر وقت الصفحة، ثم ينتقل لحاله.
+    func waitThenContinue() async {
+        do {
+            try await Task.sleep(for: .seconds(secondsPerPage))
+        } catch {
+            return // الصفحة انسكرت قبل ما يخلص الوقت
+        }
+        goNext()
     }
 
-    func tryBoard() {
+    private func finish() {
+        UserDefaults.standard.set(true, forKey: Self.seenKey)
         isFinished = true
     }
 }

@@ -8,6 +8,12 @@ nonisolated struct TapWordTip: Tip {
     var message: Text? { Text("اضغط على البطاقة لسماع الكلمة وإضافتها إلى الجملة") }
 }
 
+/// بعد "أبغى"، على بطاقة "موية".
+nonisolated struct SecondWordTip: Tip {
+    var title: Text { Text("أضف كلمة ثانية") }
+    var message: Text? { Text("اضغط هنا لتكوّن جملة: أبغى موية") }
+}
+
 nonisolated struct SpeakTip: Tip {
     var title: Text { Text("اسمع الجملة") }
     var message: Text? { Text("اضغط هنا لسماع الجملة كاملة") }

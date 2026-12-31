@@ -194,6 +194,16 @@
         }
       }
     },
+    "App language" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لغة التطبيق"
+          }
+        }
+      }
+    },
     "Arabic word" : {
       "localizations" : {
         "ar" : {
@@ -295,10 +305,24 @@
       }
     },
     "Choose a scenario to practice" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر موقفًا للتدرّب عليه"
+          }
+        }
+      }
     },
     "Choose an everyday activity, then use the board naturally while following the guidance." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر نشاطًا يوميًا، ثم استخدم اللوحة بشكل طبيعي وأنت تتبع الإرشادات."
+          }
+        }
+      }
     },
     "Choose category" : {
       "localizations" : {
@@ -434,7 +458,14 @@
       }
     },
     "End modeling" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إنهاء النمذجة"
+          }
+        }
+      }
     },
     "English translation (optional)" : {
       "localizations" : {
@@ -508,7 +539,14 @@
       }
     },
     "Goal: " : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الهدف:"
+          }
+        }
+      }
     },
     "Hello, world!" : {
       "extractionState" : "stale",
@@ -563,7 +601,14 @@
       }
     },
     "Let's start" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يلا نبدأ"
+          }
+        }
+      }
     },
     "Level" : {
       "localizations" : {
@@ -761,6 +806,16 @@
         }
       }
     },
+    "Preferences" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تفضيلات"
+          }
+        }
+      }
+    },
     "Record again" : {
       "localizations" : {
         "ar" : {
@@ -913,7 +968,14 @@
       }
     },
     "Tap a word symbol while saying it so your child sees how the board can be used in everyday situations." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط على رمز الكلمة وأنت تنطقها، ليرى طفلك كيف تُستخدم اللوحة في المواقف اليومية."
+          }
+        }
+      }
     },
     "Tap a word to edit it" : {
       "extractionState" : "stale",
@@ -985,6 +1047,7 @@
       }
     },
     "Try the board" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -1097,13 +1160,13 @@
     "أضف كلمة" : {
 
     },
+    "أضف كلمة ثانية" : {
+
+    },
     "أضف كلمة جديدة بصورة وصوت من عندك" : {
 
     },
     "إرجاع الكلمة" : {
-
-    },
-    "إغلاق" : {
 
     },
     "إغلاق دليل التواصل" : {
@@ -1127,16 +1190,19 @@
     "اسمع الجملة" : {
 
     },
-    "اضغط على البطاقة لسماع الكلمة وإضافتها إلى الجملة" : {
+    "اضغط على أي كلمة لتعديلها. جرّب هذه" : {
 
     },
-    "اضغط على الكلمة التي تريد تعديلها" : {
+    "اضغط على البطاقة لسماع الكلمة وإضافتها إلى الجملة" : {
 
     },
     "اضغط على رمز الكلمة وأنت تقولها، حتى يرى طفلك كيف يمكن استخدام اللوحة في مواقف الحياة اليومية." : {
 
     },
     "اضغط هنا لتبدأ التعديل" : {
+
+    },
+    "اضغط هنا لتكوّن جملة: أبغى موية" : {
 
     },
     "اضغط هنا لسماع الجملة كاملة" : {

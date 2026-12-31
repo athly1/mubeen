@@ -36,7 +36,10 @@ struct ParentModeView: View {
             },
             onExit: onExit
         )
-        .padding(.vertical, AppSpacing.sm)
+        // يبدأ الشريط من أول صف البطاقات، وينتهي مع آخر صف (المجلدات)
+        .padding(.top, 87)
+        .padding(.bottom, 27)
+        .padding(.leading, 4)
         .frame(maxHeight: .infinity, alignment: .top)
         .sheet(isPresented: $viewModel.isShowingAddWord) {
             AddWordView(repository: viewModel.repositoryForPresentation)
@@ -77,14 +80,14 @@ struct ParentModeView: View {
     }
 }
 
-/// The voice and level choices. They dim the whole board, so BoardView shows them on top of everything.
+/// The preferences (voice and language) and level choices. They dim the whole board, so BoardView shows them on top of everything.
 struct ParentModeChoiceOverlays: View {
     let viewModel: ParentModeViewModel
     @AppStorage("childVoice") private var childVoice: ChildVoice = .boy
 
     var body: some View {
         if viewModel.isShowingVoiceSelection {
-            ParentModeVoiceSelectionOverlay(
+            ParentModePreferencesOverlay(
                 selectedVoice: viewModel.selectedVoice ?? (childVoice == .girl ? .girl : .boy),
                 onSelect: { voice in
                     viewModel.selectVoice(voice)
