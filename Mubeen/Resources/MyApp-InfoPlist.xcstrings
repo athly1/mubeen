@@ -1,6 +1,18 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Bundle display name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Mubeen"
+          }
+        }
+      }
+    },
     "CFBundleName" : {
       "comment" : "Bundle name",
       "extractionState" : "extracted_with_value",
@@ -20,7 +32,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "يستخدم Mubeen الميكروفون لتسجيل صوت الكلمة بصوت مألوف للطفل."
+            "value" : "لتسجيل صوتك لكلمة على اللوحة، فيسمعها طفلك بصوتك. To record your voice for a word on the board, so your child hears it in your voice."
           }
         }
       }
