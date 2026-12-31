@@ -5,29 +5,29 @@ import TipKit
 
 /// على زر الوالدين في اللوحة، بعد نصيحة البيت.
 nonisolated struct ParentModeTip: Tip {
-    var title: Text { Text("وضع الوالدين") }
-    var message: Text? { Text("أضف الكلمات وعدّلها، وتعلّم النمذجة: كيف تستخدم اللوحة أمام طفلك ليتعلم منك") }
+    var title: Text { Text(isTipArabic ? "وضع الوالدين" : "Parent Mode") }
+    var message: Text? { Text(isTipArabic ? "أضف الكلمات وعدّلها، وتعلّم النمذجة: كيف تستخدم اللوحة أمام طفلك ليتعلم منك" : "Add and edit words, and learn modeling: using the board in front of your child so they learn from you.") }
 }
 
 nonisolated struct AddWordTip: Tip {
-    var title: Text { Text("أضف كلمة") }
-    var message: Text? { Text("أضف كلمة جديدة بصورة وصوت من عندك") }
+    var title: Text { Text(isTipArabic ? "أضف كلمة" : "Add a word") }
+    var message: Text? { Text(isTipArabic ? "أضف كلمة جديدة بصورة وصوت من عندك" : "Add a new word with your own picture and voice.") }
 }
 
 nonisolated struct EditWordTip: Tip {
-    var title: Text { Text("عدّل الكلمات") }
-    var message: Text? { Text("اضغط هنا لتبدأ التعديل") }
+    var title: Text { Text(isTipArabic ? "عدّل الكلمات" : "Edit words") }
+    var message: Text? { Text(isTipArabic ? "اضغط هنا لتبدأ التعديل" : "Tap here to start editing.") }
 }
 
 /// بعد الضغط على زر التعديل.
 nonisolated struct PickWordTip: Tip {
-    var title: Text { Text("اختر كلمة") }
-    var message: Text? { Text("اضغط على أي كلمة لتعديلها. جرّب هذه") }
+    var title: Text { Text(isTipArabic ? "اختر كلمة" : "Choose a word") }
+    var message: Text? { Text(isTipArabic ? "اضغط على أي كلمة لتعديلها. جرّب هذه" : "Tap any word to edit it. Try this one.") }
 }
 
 nonisolated struct GuideTip: Tip {
-    var title: Text { Text("دليل التواصل") }
-    var message: Text? { Text("تعلّم النمذجة بخطوات بسيطة ومواقف يومية تتدرب عليها مع طفلك") }
+    var title: Text { Text(isTipArabic ? "دليل التواصل" : "Communication guide") }
+    var message: Text? { Text(isTipArabic ? "تعلّم النمذجة بخطوات بسيطة ومواقف يومية تتدرب عليها مع طفلك" : "Learn modeling with simple steps and everyday situations to practice with your child.") }
 }
 
 extension View {
@@ -43,7 +43,7 @@ extension View {
     }
 }
 
-/// محتوى الفقاعة من اليمين لليسار: العنوان والنص، وتحتهم زر "التالي".
+/// محتوى الفقاعة حسب اتجاه اللغة: العنوان والنص، وتحتهم زر "التالي".
 /// الفقاعة والسهم يرسمها TipView نفسه.
 struct ArabicTipStyle: TipViewStyle {
     let nextTitle: String
@@ -71,7 +71,7 @@ struct ArabicTipStyle: TipViewStyle {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
-        .environment(\.layoutDirection, .rightToLeft)
+        .environment(\.layoutDirection, isTipArabic ? .rightToLeft : .leftToRight)
     }
 }
 

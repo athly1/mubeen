@@ -184,6 +184,18 @@
         }
       }
     },
+    "Add a new word with your own picture and voice." : {
+
+    },
+    "Add a second word" : {
+
+    },
+    "Add a word" : {
+
+    },
+    "Add and edit words, and learn modeling: using the board in front of your child so they learn from you." : {
+
+    },
     "Add word" : {
       "localizations" : {
         "ar" : {
@@ -235,6 +247,9 @@
           }
         }
       }
+    },
+    "Back to the board" : {
+
     },
     "Board" : {
       "extractionState" : "stale",
@@ -313,6 +328,9 @@
           }
         }
       }
+    },
+    "Choose a word" : {
+
     },
     "Choose an everyday activity, then use the board naturally while following the guidance." : {
       "localizations" : {
@@ -406,8 +424,10 @@
         }
       }
     },
+    "Delete last word" : {
+
+    },
     "Delete word" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -456,6 +476,9 @@
           }
         }
       }
+    },
+    "Edit words" : {
+
     },
     "End modeling" : {
       "localizations" : {
@@ -548,6 +571,9 @@
         }
       }
     },
+    "Hear your sentence" : {
+
+    },
     "Hello, world!" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -599,6 +625,9 @@
           }
         }
       }
+    },
+    "Learn modeling with simple steps and everyday situations to practice with your child." : {
+
     },
     "Let's start" : {
       "localizations" : {
@@ -677,6 +706,9 @@
         }
       }
     },
+    "More words" : {
+
+    },
     "Mubeen" : {
       "localizations" : {
         "ar" : {
@@ -749,6 +781,9 @@
         }
       }
     },
+    "Open a category to find more words." : {
+
+    },
     "Page %lld of %lld" : {
       "localizations" : {
         "ar" : {
@@ -764,6 +799,9 @@
           }
         }
       }
+    },
+    "Parent Mode" : {
+
     },
     "Parent Mode — Learn modeling" : {
       "extractionState" : "stale",
@@ -857,7 +895,6 @@
       }
     },
     "Reset word" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -920,6 +957,9 @@
         }
       }
     },
+    "Speak" : {
+
+    },
     "Start recording" : {
       "localizations" : {
         "ar" : {
@@ -929,6 +969,9 @@
           }
         }
       }
+    },
+    "Start with a word" : {
+
     },
     "Stop recording" : {
       "localizations" : {
@@ -967,6 +1010,9 @@
         }
       }
     },
+    "Tap a card to hear the word and add it to your sentence." : {
+
+    },
     "Tap a word symbol while saying it so your child sees how the board can be used in everyday situations." : {
       "localizations" : {
         "ar" : {
@@ -987,6 +1033,18 @@
           }
         }
       }
+    },
+    "Tap any word to edit it. Try this one." : {
+
+    },
+    "Tap here to hear the whole sentence." : {
+
+    },
+    "Tap here to make a sentence: want water." : {
+
+    },
+    "Tap here to start editing." : {
+
     },
     "Tap the word picture while saying it, so your child learns how to use the board in everyday situations." : {
       "extractionState" : "stale",
@@ -1009,6 +1067,9 @@
           }
         }
       }
+    },
+    "The board returns by itself after you choose a word. You can also tap here." : {
+
     },
     "The board supports communication and does not hold back speech" : {
       "localizations" : {
@@ -1208,9 +1269,6 @@
     "اضغط هنا لسماع الجملة كاملة" : {
 
     },
-    "اضغط هنا للرجوع إلى اللوحة الرئيسية" : {
-
-    },
     "افتح المجلد لتجد كلمات أكثر" : {
 
     },
@@ -1221,6 +1279,9 @@
 
     },
     "الهدف: " : {
+
+    },
+    "ترجع اللوحة تلقائيًا بعد اختيار كلمة، ويمكنك الضغط هنا للرجوع" : {
 
     },
     "تعديل الكلمة" : {
