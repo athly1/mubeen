@@ -49,23 +49,23 @@ final class VoiceRecorder: NSObject {
         guard !isRecording else { return }
         guard await AVAudioApplication.requestRecordPermission() else { throw RecordingError.microphoneDenied }
 
-        let session = AVAudioSession.sharedInstance()
-        // .defaultToSpeaker so playing it back afterwards isn't quiet through the earpiece route.
-        try session.setCategory(.playAndRecord, options: [.defaultToSpeaker])
-        try session.setActive(true)
-
-        let url = FileManager.default.temporaryDirectory.appending(path: "\(UUID().uuidString).m4a")
-        let settings: [String: Any] = [
-            AVFormatIDKey: kAudioFormatMPEG4AAC,
-            AVSampleRateKey: 44_100,
-            AVNumberOfChannelsKey: 1,
-            AVEncoderAudioQualityKey: AVAudioQuality.high.rawValue
-        ]
-        let recorder = try AVAudioRecorder(url: url, settings: settings)
-        recorder.delegate = self
-        guard recorder.record(forDuration: Self.maxDuration) else {
-            restorePlayback()
-            throw RecordingError.couldNotStart
+        let recorder: AVAudioRecorder
+        do {
+            try await AudioSession.useRecording()
+            let url = FileManager.default.temporaryDirectory.appending(path: "\(UUID().uuidString).m4a")
+            let settings: [String: Any] = [
+                AVFormatIDKey: kAudioFormatMPEG4AAC,
+                AVSampleRateKey: 44_100,
+                AVNumberOfChannelsKey: 1,
+                AVEncoderAudioQualityKey: AVAudioQuality.high.rawValue
+            ]
+            recorder = try AVAudioRecorder(url: url, settings: settings)
+            recorder.delegate = self
+            guard recorder.record(forDuration: Self.maxDuration) else { throw RecordingError.couldNotStart }
+        } catch {
+            // Give the audio back to the board, or it would stop playing in silent mode.
+            AudioSession.usePlayback()
+            throw error
         }
         self.recorder = recorder
         recording = nil
@@ -87,12 +87,7 @@ final class VoiceRecorder: NSObject {
         isRecording = false
         if successfully { recording = try? Data(contentsOf: recorder.url) }
         try? FileManager.default.removeItem(at: recorder.url)
-        restorePlayback()
-    }
-
-    /// Back to the board's setting, so words still play in silent mode.
-    private func restorePlayback() {
-        try? AVAudioSession.sharedInstance().setCategory(.playback)
+        AudioSession.usePlayback()
     }
 }
 
