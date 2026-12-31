@@ -373,6 +373,16 @@
         }
       }
     },
+    "Close" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إغلاق"
+          }
+        }
+      }
+    },
     "Close communication guide" : {
       "localizations" : {
         "ar" : {
@@ -761,6 +771,16 @@
         }
       }
     },
+    "Not selected" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "غير محدد"
+          }
+        }
+      }
+    },
     "Not using words yet" : {
       "localizations" : {
         "ar" : {
@@ -844,6 +864,9 @@
         }
       }
     },
+    "Plays the words in the sentence bar" : {
+
+    },
     "Preferences" : {
       "localizations" : {
         "ar" : {
@@ -883,6 +906,9 @@
           }
         }
       }
+    },
+    "Removes the last word from the sentence bar" : {
+
     },
     "Reset" : {
       "localizations" : {
@@ -942,6 +968,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "قل الجملة كاملة واضغط على كلمة أو كلمتين منها"
+          }
+        }
+      }
+    },
+    "Selected" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "محدد"
           }
         }
       }
@@ -1312,6 +1348,12 @@
 
     },
     "وضع الوالدين" : {
+
+    },
+    "يحذف آخر كلمة من شريط الجملة" : {
+
+    },
+    "يشغّل الكلمات الموجودة في شريط الجملة" : {
 
     },
     "يلا نبدأ" : {

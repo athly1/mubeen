@@ -14,6 +14,7 @@ struct ParentModeOverlay: View {
                 }
                 .buttonStyle(.plain)
                 .foregroundStyle(AppColors.secondaryText)
+                .accessibilityLabel(String(localized: "Close"))
             }
 
             Text(title)
@@ -106,6 +107,8 @@ struct ParentModePreferencesOverlay: View {
                 }
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(option.name)
+        .accessibilityValue(isSelected ? String(localized: "Selected") : String(localized: "Not selected"))
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
@@ -143,6 +146,9 @@ struct ParentModeSpeechLevelSelectionOverlay: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(level.title)
+                    .accessibilityValue(level == selectedLevel ? String(localized: "Selected") : String(localized: "Not selected"))
+                    .accessibilityAddTraits(level == selectedLevel ? .isSelected : [])
 
                     if level != ParentSpeechLevel.allCases.last {
                         Divider()
@@ -197,6 +203,7 @@ private struct ParentModeModalContainer<Content: View>: View {
                             .frame(width: 32, height: 32)
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(String(localized: "Close"))
 
                     Spacer()
                 }
@@ -275,5 +282,8 @@ private struct ParentModeChoiceCard: View {
             }
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(title)
+        .accessibilityValue(isSelected ? String(localized: "Selected") : String(localized: "Not selected"))
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }

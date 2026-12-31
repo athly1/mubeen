@@ -300,12 +300,16 @@ struct BoardView: View {
                     .background(Color.orange, in: Capsule())
             }
             .tipSpot(.speak)
+            .accessibilityHint(isArabic ? "يشغّل الكلمات الموجودة في شريط الجملة" : "Plays the words in the sentence bar")
+            .accessibilityAddTraits(.startsMediaSession)
             Button {
                 _ = sentence.popLast()
             } label: {
                 Image(systemName: "delete.backward").frame(width: 44, height: 44)
                     .foregroundStyle(.white).background(.black, in: Circle())
-            }.accessibilityLabel(isArabic ? "حذف آخر كلمة" : "Delete last word")
+            }
+            .accessibilityLabel(isArabic ? "حذف آخر كلمة" : "Delete last word")
+            .accessibilityHint(isArabic ? "يحذف آخر كلمة من شريط الجملة" : "Removes the last word from the sentence bar")
             ScrollViewReader { reader in
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack {
