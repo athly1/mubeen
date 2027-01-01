@@ -151,7 +151,7 @@ struct ParentModeSpeechLevelSelectionOverlay: View {
             .background(AppColors.white)
             .clipShape(RoundedRectangle(cornerRadius: AppRadius.medium))
 
-            Text(selectedLevel.modelingTip)
+            Text(boldingQuotes: selectedLevel.modelingTip)
                 .font(AppTypography.callout)
                 .foregroundStyle(AppColors.secondaryText)
                 .multilineTextAlignment(.center)

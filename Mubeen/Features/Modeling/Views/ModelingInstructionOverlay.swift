@@ -4,9 +4,12 @@ struct ModelingInstructionOverlay: View {
     @Environment(\.locale) private var locale
     // The pictures and quoted words follow the child's voice, like the board.
     @AppStorage("childVoice") private var voice: ChildVoice = .boy
+    @AppStorage("speechLevel") private var level: ParentSpeechLevel = .oneWord
 
     let scenario: ModelingScenario
     let categoryGuidance: String?
+    /// The parent tapped the scenario's words in order.
+    var isComplete = false
     let onFinish: () -> Void
 
     private var isArabic: Bool {
@@ -26,18 +29,6 @@ struct ModelingInstructionOverlay: View {
 
     var body: some View {
         HStack(alignment: .center, spacing: AppSpacing.sm) {
-            Button(action: onFinish) {
-                Image(systemName: "xmark")
-                    .font(.system(size: 13, weight: .bold))
-                    .foregroundStyle(AppColors.secondaryText)
-                    .frame(width: 32, height: 32)
-                    .background(AppColors.white, in: Circle())
-                    .frame(width: 44, height: 44)  // a 44 pt tap area around the small circle
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(isArabic ? "إنهاء النمذجة" : "End modeling")
-
             Image(scenarioImage)
                 .resizable()
                 .scaledToFit()
@@ -51,12 +42,24 @@ struct ModelingInstructionOverlay: View {
                     .foregroundStyle(AppColors.navyInk)
                     .frame(maxWidth: .infinity, alignment: .leading)
 
-                Text(scenario.instructions(for: locale, voice: voice))
-                    .font(AppTypography.callout)
-                    .foregroundStyle(AppColors.navyInk)
-                    .multilineTextAlignment(.leading)
-                    .lineLimit(2)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                if isComplete {
+                    // All words tapped: say so, and point to the way back.
+                    Label {
+                        Text(boldingQuotes: isArabic ? "أحسنت! تقدر تعيد الجملة، أو تضغط «انتهيت»." : "Well done! You can repeat the sentence, or tap “Done”.")
+                    } icon: {
+                        Image(systemName: "checkmark.circle.fill")
+                    }
+                        .font(AppTypography.callout)
+                        .foregroundStyle(.green)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                } else {
+                    Text(boldingQuotes: scenario.instructions(for: locale, voice: voice, level: level))
+                        .font(AppTypography.callout)
+                        .foregroundStyle(AppColors.navyInk)
+                        .multilineTextAlignment(.leading)
+                        .lineLimit(2)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
 
                 HStack(alignment: .center, spacing: AppSpacing.xs) {
                     Image(systemName: "target")
@@ -89,7 +92,22 @@ struct ModelingInstructionOverlay: View {
                     }
                 }
             }
+
+            // A labeled button, not a small ✕, so the parent can always see how to leave practice.
+            // It fills in once the words are tapped, as the clear next step.
+            Button(action: onFinish) {
+                Text(isComplete ? (isArabic ? "انتهيت" : "Done") : (isArabic ? "إنهاء" : "End"))
+                    .font(AppTypography.callout)
+                    .foregroundStyle(isComplete ? AppColors.white : AppColors.navyInk)
+                    .padding(.horizontal, AppSpacing.md)
+                    .frame(minWidth: 96, minHeight: 44)
+                    .background(isComplete ? AppColors.buttonBlack : AppColors.white, in: Capsule())
+                    .overlay { Capsule().stroke(AppColors.line, lineWidth: isComplete ? 0 : 1) }
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(isComplete ? (isArabic ? "انتهيت" : "Done") : (isArabic ? "إنهاء التدريب" : "End practice"))
         }
+        .animation(.easeInOut, value: isComplete)
         .padding(.horizontal, AppSpacing.md)
         .padding(.vertical, AppSpacing.sm)
         .background(AppColors.mist, in: RoundedRectangle(cornerRadius: AppRadius.large))

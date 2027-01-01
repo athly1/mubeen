@@ -74,7 +74,8 @@ private struct CommunicationGuidanceSection: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
 
             VStack(spacing: 0) {
-                GuideStep(number: "1", title: isArabic ? "اضغط وأنت تتحدث" : "Tap while you talk", detail: isArabic ? "قل الجملة كاملة واضغط كلمة أو كلمتين منها." : "Say the whole sentence and tap one or two of its words.", isArabic: isArabic)
+                // Matches the level: model one word more than the child uses.
+                GuideStep(number: "1", title: isArabic ? "اضغط وأنت تتحدث" : "Tap while you talk", detail: isArabic ? "قل الجملة واضغط كلماتها، بكلمة واحدة أكثر مما يستخدمه طفلك." : "Say the sentence and tap its words, using one word more than your child uses.", isArabic: isArabic)
                     .padding(.vertical, AppSpacing.xs)
                 Divider().overlay(AppColors.line)
                 GuideStep(number: "2", title: isArabic ? "انتظر" : "Wait", detail: isArabic ? "امنح طفلك وقتًا ليشارك بطريقته دون أن تطلب منه الضغط." : "Give your child time to respond in their own way without asking them to tap.", isArabic: isArabic)
@@ -84,8 +85,7 @@ private struct CommunicationGuidanceSection: View {
                     .padding(.vertical, AppSpacing.xs)
                 Divider().overlay(AppColors.line)
                 GuideStep(number: "4", title: isArabic ? "اسأل أسئلة مفتوحة" : "Ask open-ended questions", detail: isArabic ? "اسأل «ماذا تريد؟» بدلًا من سؤال لا يتيح إلا إجابة نعم أو لا." : "Ask “What do you want?” instead of a question that only allows yes or no.", isArabic: isArabic)
-                    .padding(.vertical, AppSpacing.xs)
-            }
+                    .padding(.vertical, AppSpacing.xs)            }
         }
         .padding(AppSpacing.md)
         .background(AppColors.mist, in: RoundedRectangle(cornerRadius: AppRadius.large))
@@ -116,7 +116,7 @@ private struct GuideStep: View {
                     .foregroundStyle(AppColors.navyInk)
                     .multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                Text(detail)
+                Text(boldingQuotes: detail)
                     .font(AppTypography.body)
                     .foregroundStyle(AppColors.secondaryText)
                     .multilineTextAlignment(.leading)
@@ -135,13 +135,9 @@ private struct ModelingScenarioSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: AppSpacing.md) {
-            Text(isArabic ? "اختر موقفًا للتدرب" : "Choose a scenario to practice")
+            Text(isArabic ? "اختر موقفًا لتتدرب" : "Choose a scenario to practice")
                 .font(AppTypography.title)
                 .foregroundStyle(AppColors.navyInk)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            Text(isArabic ? "اختر نشاطًا يوميًا، ثم استخدم اللوحة بشكل طبيعي أثناء اتباع الإرشادات." : "Choose an everyday activity, then use the board naturally while following the guidance.")
-                .font(AppTypography.body)
-                .foregroundStyle(AppColors.secondaryText)
                 .frame(maxWidth: .infinity, alignment: .leading)
 
             LazyVGrid(
@@ -175,6 +171,8 @@ private struct ModelingScenarioCard: View {
     let onStart: () -> Void
     // The pictures and quoted words follow the child's voice, like the board.
     @AppStorage("childVoice") private var voice: ChildVoice = .boy
+    // The level chosen in Parent Mode decides what the parent models.
+    @AppStorage("speechLevel") private var level: ParentSpeechLevel = .oneWord
 
     private var scenarioImage: ImageResource {
         switch scenario.id {
@@ -192,6 +190,8 @@ private struct ModelingScenarioCard: View {
             Image(scenarioImage)
                 .resizable()
                 .scaledToFit()
+                // The pictures have a white background; multiply lets the gray tile show through it.
+                .blendMode(.multiply)
                 .frame(maxWidth: .infinity, minHeight: 132, maxHeight: 160)
                 .padding(AppSpacing.sm)
                 .background(AppColors.mist, in: RoundedRectangle(cornerRadius: AppRadius.medium))
@@ -200,12 +200,6 @@ private struct ModelingScenarioCard: View {
                 .font(AppTypography.title)
                 .foregroundStyle(AppColors.navyInk)
                 .frame(maxWidth: .infinity, alignment: .leading)
-            Text(scenario.description(for: locale))
-                .font(AppTypography.body)
-                .foregroundStyle(AppColors.secondaryText)
-                .multilineTextAlignment(.leading)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .lineLimit(2)
             ScenarioMetaRow(
                 icon: "target",
                 label: isArabic ? "الهدف" : "Goal",
@@ -214,7 +208,7 @@ private struct ModelingScenarioCard: View {
             ScenarioMetaRow(
                 icon: "hand.tap",
                 label: isArabic ? "ماذا تفعل؟" : "What to do",
-                value: scenario.instructions(for: locale, voice: voice)
+                value: scenario.instructions(for: locale, voice: voice, level: level)
             )
 
             Button(action: onStart) {
@@ -255,7 +249,7 @@ private struct ScenarioMetaRow: View {
                 Text(label)
                     .font(AppTypography.callout)
                     .foregroundStyle(AppColors.blueText)
-                Text(value)
+                Text(boldingQuotes: value)
                     .font(AppTypography.body)
                     .foregroundStyle(AppColors.secondaryText)
                     .multilineTextAlignment(.leading)
