@@ -15,7 +15,7 @@ import Observation
 /// audio.play([word], voice: .boy)
 /// ```
 /// Each word plays, in this order: the caregiver's recording, else the bundled child voice clip,
-/// else the Arabic system voice as a last resort. A new call stops whatever is playing first.
+/// else the system voice as a last resort. In English the clip is the `_en` one and the system voice is English. A new call stops whatever is playing first.
 @MainActor
 @Observable
 final class AudioPlayer: NSObject {
@@ -47,11 +47,21 @@ final class AudioPlayer: NSObject {
         speech.stopSpeaking(at: .immediate)
     }
 
+    /// True when the app runs in English: words play the `_en` clips and the English system voice.
+    nonisolated static var isEnglish: Bool {
+        Bundle.main.preferredLocalizations.first?.hasPrefix("en") == true
+    }
+
     /// The bundled clip for a word, or nil if there isn't one.
     /// A changed text no longer matches the clip, so it gets none.
-    static func clipURL(for word: BoardWord, voice: ChildVoice) -> URL? {
-        guard !word.hasChangedText else { return nil }
-        return Bundle.main.url(forResource: "\(word.id)_\(voice.rawValue)", withExtension: "m4a")
+    /// Clip names: `word_apple_boy.m4a` (Arabic), `word_apple_boy_en.m4a` (English).
+    /// A word without an English clip yet keeps its Arabic clip, so English iPads never lose the child voice.
+    /// A changed English text matches neither clip in English, so the system voice reads it.
+    static func clipURL(for word: BoardWord, voice: ChildVoice, english: Bool = isEnglish) -> URL? {
+        guard !word.hasChangedText, !(english && word.hasChangedEnglishText) else { return nil }
+        let name = "\(word.id)_\(voice.rawValue)"
+        if english, let url = Bundle.main.url(forResource: name + "_en", withExtension: "m4a") { return url }
+        return Bundle.main.url(forResource: name, withExtension: "m4a")
     }
 
     private func playNext() {
@@ -82,12 +92,14 @@ final class AudioPlayer: NSObject {
         return try? AVAudioPlayer(contentsOf: url)
     }
 
-    /// Last resort: the system voice reads the word's Arabic text. Works offline.
-    static func makeUtterance(for word: BoardWord) -> AVSpeechUtterance? {
-        let text = word.arabicText.trimmingCharacters(in: .whitespacesAndNewlines)
+    /// Last resort: the system voice reads the word in the app's language. Works offline.
+    static func makeUtterance(for word: BoardWord, english: Bool = isEnglish) -> AVSpeechUtterance? {
+        let text = (english ? word.englishText : word.arabicText).trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return nil }
         let utterance = AVSpeechUtterance(string: text)
-        utterance.voice = AVSpeechSynthesisVoice(language: "ar-SA")
+        // The text decides the voice: a word the caregiver typed in Arabic is read in Arabic even in English.
+        let isArabicText = text.unicodeScalars.contains { (0x0600...0x06FF).contains($0.value) }
+        utterance.voice = AVSpeechSynthesisVoice(language: isArabicText ? "ar-SA" : "en-US")
         return utterance
     }
 }

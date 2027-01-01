@@ -118,7 +118,6 @@ struct ParentModeSpeechLevelSelectionOverlay: View {
     var body: some View {
         ParentModeModalContainer(
             title: String(localized: "How many words does the child use at a time?"),
-            message: String(localized: "Not using words yet"),
             onDismiss: onDismiss
         ) {
             VStack(spacing: 0) {
@@ -152,7 +151,7 @@ struct ParentModeSpeechLevelSelectionOverlay: View {
             .background(AppColors.white)
             .clipShape(RoundedRectangle(cornerRadius: AppRadius.medium))
 
-            Text(String(localized: "Today's tip is about a two-word sentence. Expand your child's message by adding one word."))
+            Text(boldingQuotes: selectedLevel.modelingTip)
                 .font(AppTypography.callout)
                 .foregroundStyle(AppColors.secondaryText)
                 .multilineTextAlignment(.center)
@@ -194,9 +193,11 @@ private struct ParentModeModalContainer<Content: View>: View {
                         Image(systemName: "xmark")
                             .font(.system(size: 14, weight: .semibold))
                             .foregroundStyle(AppColors.secondaryText)
-                            .frame(width: 32, height: 32)
+                            .frame(width: 44, height: 44)
+                            .contentShape(Rectangle())  // the whole 44 pt square taps, not just the ✕
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(String(localized: "Close"))
 
                     Spacer()
                 }
@@ -220,6 +221,9 @@ private struct ParentModeModalContainer<Content: View>: View {
             .background(AppColors.white)
             .clipShape(RoundedRectangle(cornerRadius: AppRadius.extraLarge))
             .shadow(color: .black.opacity(0.2), radius: 24, y: 8)
+            // VoiceOver stays inside the sheet, not on the buttons behind it.
+            .accessibilityElement(children: .contain)
+            .accessibilityAddTraits(.isModal)
         }
     }
 }
@@ -275,5 +279,6 @@ private struct ParentModeChoiceCard: View {
             }
         }
         .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }

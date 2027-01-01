@@ -22,7 +22,7 @@ struct OnboardingView: View {
         }
         .background(Color(red: 254/255, green: 253/255, blue: 254/255))
         .ignoresSafeArea()
-        // كل صفحة تطلع 3 ثواني ثم تنتقل لحالها.
+        // الصفحة الأولى 4 ثواني ثم تنتقل لحالها، وبآخر صفحة يطلع زر "تجربة اللوحة" بعد 3 ثواني.
         .task(id: viewModel.currentPage) {
             await viewModel.waitThenContinue()
         }
@@ -49,6 +49,21 @@ struct OnboardingView: View {
             .transition(.opacity)
 
             Spacer()
+
+            Button {
+                viewModel.tryBoard()
+            } label: {
+                Text("Try the board")
+                    .font(.appButton)
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity, minHeight: 56)
+                    .background(.buttonBlack, in: .capsule)
+            }
+            .buttonStyle(.plain)
+            // Hidden, not removed, so the text above doesn't jump when it appears.
+            .opacity(viewModel.isShowingButton ? 1 : 0)
+            .disabled(!viewModel.isShowingButton)
+            .accessibilityHidden(!viewModel.isShowingButton)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.leading, 28)

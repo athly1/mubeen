@@ -12,7 +12,14 @@ final class ParentModeViewModel {
     var isShowingGuide = false
     var isShowingVoiceSelection = false
     var isShowingSpeechLevelSelection = false
-    var speechLevel: ParentSpeechLevel = .oneWord
+    /// Saved on the iPad, so it's still set the next time Parent Mode opens.
+    var speechLevel: ParentSpeechLevel = ParentModeViewModel.savedSpeechLevel {
+        didSet { UserDefaults.standard.set(speechLevel.rawValue, forKey: Self.speechLevelKey) }
+    }
+    private static let speechLevelKey = "speechLevel"
+    private static var savedSpeechLevel: ParentSpeechLevel {
+        UserDefaults.standard.string(forKey: speechLevelKey).flatMap(ParentSpeechLevel.init(rawValue:)) ?? .oneWord
+    }
     var selectedVoice: ParentVoice?
 
     private let boardRepository: BoardRepository

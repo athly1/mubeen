@@ -16,34 +16,36 @@ final class OnboardingViewModel {
     ]
 
     /// كم ثانية تطلع كل صفحة. غيّري الرقم من هنا.
-    private let secondsPerPage = 3.0
+    private let secondsPerPage = 4.0
+    /// كم ثانية بآخر صفحة قبل ما يطلع الزر.
+    private let secondsBeforeButton = 3.0
 
     private static let seenKey = "hasSeenOnboarding"
 
     var currentPage = 0
+    /// The "Try the board" button shows only after the last page has had time to be read.
+    private(set) var isShowingButton = false
     /// محفوظة على الجهاز: إذا خلصت الصفحات مرة، ما تطلع مرة ثانية.
     private(set) var isFinished = UserDefaults.standard.bool(forKey: OnboardingViewModel.seenKey)
 
-    /// يروح للصفحة اللي بعدها، أو يبدأ التطبيق إذا كانت آخر صفحة.
-    private func goNext() {
-        if currentPage < pages.count - 1 {
-            withAnimation(.easeInOut) { currentPage += 1 }
-        } else {
-            finish()
-        }
-    }
-
-    /// ينتظر وقت الصفحة، ثم ينتقل لحاله.
+    /// ينتظر وقت الصفحة، ثم ينتقل للي بعدها. بآخر صفحة يطلع الزر بدل ما ينتقل.
     func waitThenContinue() async {
+        let isLastPage = currentPage == pages.count - 1
         do {
-            try await Task.sleep(for: .seconds(secondsPerPage))
+            try await Task.sleep(for: .seconds(isLastPage ? secondsBeforeButton : secondsPerPage))
         } catch {
             return // الصفحة انسكرت قبل ما يخلص الوقت
         }
-        goNext()
+        withAnimation(.easeInOut) {
+            if currentPage < pages.count - 1 {
+                currentPage += 1
+            } else {
+                isShowingButton = true
+            }
+        }
     }
 
-    private func finish() {
+    func tryBoard() {
         UserDefaults.standard.set(true, forKey: Self.seenKey)
         isFinished = true
     }

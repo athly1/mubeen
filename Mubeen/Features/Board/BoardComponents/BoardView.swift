@@ -13,6 +13,8 @@ struct BoardView: View {
     @State private var folder: WordCategory?
     // Parent Mode runs on this same board; nil means the child's normal board.
     @State private var parentMode: ParentModeViewModel?
+    // Height of the practice panel, so the cards shrink and the folders stay on screen.
+    @State private var practicePanelHeight: CGFloat = 0
 
     // التسلسل: أبغى، ثم موية، ثم تكلم، ثم المجلد، ثم البيت، ثم وضع الوالدين
     @State private var tips = TipGroup(.ordered) {
@@ -32,10 +34,15 @@ struct BoardView: View {
     }
     // فاضي = كارد اختيار الصوت لسه ظاهر
     @AppStorage("childVoice") private var chosenVoice: ChildVoice?
+    // From the tour card after the voice card: nil = not asked yet, false = skipped.
+    @AppStorage("showsTips") private var showsTips: Bool?
+    // The child's level from Parent Mode; picks the practice scenario's words.
+    @AppStorage("speechLevel") private var speechLevel: ParentSpeechLevel = .oneWord
 
-    // ما تطلع أي نصيحة إلا بعد اختيار الصوت
+    // ما تطلع أي نصيحة إلا بعد اختيار الصوت، وإذا اختار الجولة
     private var currentTip: (any Tip)? {
-        chosenVoice == nil ? nil : parentMode == nil ? tips.currentTip : parentTips.currentTip
+        guard chosenVoice != nil, showsTips == true else { return nil }
+        return parentMode == nil ? tips.currentTip : parentTips.currentTip
     }
 
     // cover: the word whose picture shows on the folder.
@@ -80,15 +87,22 @@ struct BoardView: View {
         GeometryReader { geo in
             let columns = geo.size.width >= 700 ? 6 : 3
             let gap: CGFloat = columns == 6 ? 14 : 8
-            let height = max(100, (geo.size.height - 86 - gap * 5) / CGFloat(24 / columns))
+            let panel = modeling?.activeScenario == nil ? 0 : practicePanelHeight + gap
+            let height = max(100, (geo.size.height - 86 - panel - gap * 5) / CGFloat(24 / columns))
             VStack(spacing: gap) {
                 toolbar
                 if let scenario = modeling?.activeScenario {
                     ModelingInstructionOverlay(
                         scenario: scenario,
-                        categoryGuidance: folderGuidance,
-                        onFinish: { modeling?.finish() }
+                        categoryGuidance: isPracticeComplete ? nil : folderGuidance,  // nothing left to find
+                        isComplete: isPracticeComplete,
+                        onFinish: {
+                            modeling?.finish()
+                            sentence.removeAll()  // start the normal board clean
+                            folder = nil
+                        }
                     )
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { practicePanelHeight = $0 }
                 }
                 ScrollView {
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: gap), count: columns), spacing: gap) {
@@ -199,8 +213,22 @@ struct BoardView: View {
 
     // MARK: - المواقف التدريبية (من دليل التواصل)
 
+    /// The scenario's words for the child's level, in the order the parent taps them.
+    private var orderedTargetIDs: [String] {
+        modeling?.activeScenario?.targetWordIDs(for: speechLevel) ?? []
+    }
+
     private var targetWordIDs: Set<String> {
-        Set(modeling?.activeScenario?.targetWordIDs ?? [])
+        Set(orderedTargetIDs)
+    }
+
+    /// True once the sentence holds the scenario's words in order (other words in between are fine).
+    private var isPracticeComplete: Bool {
+        var remaining = orderedTargetIDs[...]
+        for word in sentence where word.id == remaining.first {
+            remaining = remaining.dropFirst()
+        }
+        return !orderedTargetIDs.isEmpty && remaining.isEmpty
     }
 
     /// Folders that hold a word of the running scenario.
@@ -405,7 +433,12 @@ struct BoardView: View {
                 } else if let symbol = picture(for: tile.id) {
                     Image(symbol).resizable().scaledToFit().frame(height: height * 0.64)
                 } else {
-                    Color.clear.frame(height: height * 0.64)
+                    // A word added without a photo: a soft placeholder, so the card doesn't look broken.
+                    Image(systemName: "photo")
+                        .font(.system(size: height * 0.26))
+                        .foregroundStyle(Color(white: 0.78))
+                        .frame(height: height * 0.64)
+                        .accessibilityHidden(true)
                 }
                 Text(word).font(.system(size: min(25, height * 0.18), weight: .bold))
                     .lineLimit(1).minimumScaleFactor(0.65)
@@ -421,6 +454,18 @@ struct BoardView: View {
                 }
             }
             .shadow(color: .black.opacity(0.07), radius: 4, y: 2)
+            .overlay(alignment: .topTrailing) {
+                // Practice order: 1, 2, 3… so the parent taps the words as a sentence.
+                if let step = orderedTargetIDs.firstIndex(of: tile.id) {
+                    Text("\(step + 1)")
+                        .font(.system(size: 15, weight: .bold))
+                        .foregroundStyle(.white)
+                        .frame(width: 26, height: 26)
+                        .background(Color.orange, in: Circle())
+                        .padding(6)
+                        .accessibilityHidden(true)
+                }
+            }
         }
         .accessibilityLabel(word)
         .accessibilityHint(isEditing ? (isArabic ? "تعديل الكلمة" : "Edit word") : "")
@@ -438,8 +483,10 @@ struct BoardView: View {
                         .foregroundStyle(tile.isAdded ? .red : .orange)
                         .frame(width: 32, height: 32)
                         .background(.white.opacity(0.94), in: Circle())
+                        .frame(width: 44, height: 44)  // a 44 pt tap area around the small circle
+                        .contentShape(Rectangle())
                 }
-                .padding(6)
+                .padding(2)
                 .accessibilityLabel(tile.isAdded ? (isArabic ? "حذف الكلمة" : "Delete word") : (isArabic ? "إرجاع الكلمة" : "Reset word"))
             }
         }

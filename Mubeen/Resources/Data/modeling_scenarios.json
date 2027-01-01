@@ -3,36 +3,81 @@
     "id": "meal_time",
     "titleAr": "وقت الأكل",
     "titleEn": "Meal Time",
-    "descriptionAr": "نمذجة كلمات أثناء الوجبة.",
-    "descriptionEn": "Model words during a meal.",
-    "goalAr": "نمذجة الطلب والتعليق.",
-    "goalEn": "Model requesting and commenting.",
-    "instructionsAr": "اضغط «موية» أو «تمر» أثناء قول الكلمة، ثم انتظر.",
-    "instructionsEn": "Tap “Water” or “Dates” as you say the word, then wait.",
-    "targetWordIDs": ["word_water", "word_food", "word_dates"]
+    "goalAr": "الطلب والتعليق.",
+    "goalEn": "Requesting and commenting.",
+    "levels": {
+      "oneWord": {
+        "instructionsAr": "اضغط «أبغى» ثم «موية» وأنت تقولها، ثم أعطِ طفلك فرصة يردّ بطريقته.",
+        "instructionsArGirl": "اضغط «أبغى» ثم «موية» وأنت تقولها، ثم أعطِ طفلتك فرصة تردّ بطريقتها.",
+        "instructionsEn": "Tap “Want” then “Water” as you say them, then give your child a chance to respond in their own way.",
+        "targetWordIDs": ["word_want", "word_water"]
+      },
+      "twoWords": {
+        "instructionsAr": "اضغط «أنا» ثم «أبغى» ثم «تمر» وأنت تقولها، ثم أعطِ طفلك فرصة يردّ بطريقته.",
+        "instructionsArGirl": "اضغط «أنا» ثم «أبغى» ثم «تمر» وأنت تقولها، ثم أعطِ طفلتك فرصة تردّ بطريقتها.",
+        "instructionsEn": "Tap “I”, “Want”, then “Dates” as you say them, then give your child a chance to respond in their own way.",
+        "targetWordIDs": ["word_i", "word_want", "word_dates"]
+      },
+      "threeOrMore": {
+        "instructionsAr": "اضغط «أنا» «أبغى» «موية» «زيادة» وأنت تقولها، ثم أعطِ طفلك فرصة يردّ بطريقته.",
+        "instructionsArGirl": "اضغط «أنا» «أبغى» «موية» «زيادة» وأنت تقولها، ثم أعطِ طفلتك فرصة تردّ بطريقتها.",
+        "instructionsEn": "Tap “I”, “Want”, “Water”, “Extra” as you say them, then give your child a chance to respond in their own way.",
+        "targetWordIDs": ["word_i", "word_want", "word_water", "word_extra"]
+      }
+    }
   },
   {
     "id": "play_time",
     "titleAr": "وقت اللعب",
     "titleEn": "Play Time",
-    "descriptionAr": "نمذجة المشاعر أثناء اللعب.",
-    "descriptionEn": "Model feelings during play.",
-    "goalAr": "التعبير عن الاستمتاع أو الراحة.",
-    "goalEn": "Express enjoyment or a need for a break.",
-    "instructionsAr": "اضغط «مبسوط» أو «تعبان»، ثم انتظر استجابة طفلك.",
-    "instructionsEn": "Tap “Happy” or “Tired”, then wait for your child’s response.",
-    "targetWordIDs": ["word_play", "word_toy", "word_happy", "word_tired"]
+    "goalAr": "الطلب أثناء اللعب.",
+    "goalEn": "Requesting during play.",
+    "levels": {
+      "oneWord": {
+        "instructionsAr": "اضغط «ألعب» ثم «كورة» وأنت تقولها، ثم أعطِ طفلك فرصة يردّ بطريقته.",
+        "instructionsArGirl": "اضغط «ألعب» ثم «كورة» وأنت تقولها، ثم أعطِ طفلتك فرصة تردّ بطريقتها.",
+        "instructionsEn": "Tap “Play” then “Ball” as you say them, then give your child a chance to respond in their own way.",
+        "targetWordIDs": ["word_play", "word_ball"]
+      },
+      "twoWords": {
+        "instructionsAr": "اضغط «أنا» ثم «أبغى» ثم «كورة» وأنت تقولها، ثم أعطِ طفلك فرصة يردّ بطريقته.",
+        "instructionsArGirl": "اضغط «أنا» ثم «أبغى» ثم «كورة» وأنت تقولها، ثم أعطِ طفلتك فرصة تردّ بطريقتها.",
+        "instructionsEn": "Tap “I”, “Want”, then “Ball” as you say them, then give your child a chance to respond in their own way.",
+        "targetWordIDs": ["word_i", "word_want", "word_ball"]
+      },
+      "threeOrMore": {
+        "instructionsAr": "اضغط «أنا» «أبغى» «ألعب» «كورة» وأنت تقولها، ثم أعطِ طفلك فرصة يردّ بطريقته.",
+        "instructionsArGirl": "اضغط «أنا» «أبغى» «ألعب» «كورة» وأنت تقولها، ثم أعطِ طفلتك فرصة تردّ بطريقتها.",
+        "instructionsEn": "Tap “I”, “Want”, “Play”, “Ball” as you say them, then give your child a chance to respond in their own way.",
+        "targetWordIDs": ["word_i", "word_want", "word_play", "word_ball"]
+      }
+    }
   },
   {
     "id": "reading_time",
     "titleAr": "وقت القراءة",
     "titleEn": "Reading Time",
-    "descriptionAr": "نمذجة التعليق أثناء القصة.",
-    "descriptionEn": "Model comments during a story.",
-    "goalAr": "وصف الشخصيات والأحداث.",
-    "goalEn": "Describe characters and events.",
-    "instructionsAr": "اضغط «أقرا» ثم «مبسوط» أو «زعلان» أثناء القصة.",
-    "instructionsEn": "Tap “Read”, then “Happy” or “Sad” during the story.",
-    "targetWordIDs": ["word_read", "word_book", "word_happy", "word_sad"]
+    "goalAr": "التعليق والطلب أثناء القصة.",
+    "goalEn": "Comment and request during the story.",
+    "levels": {
+      "oneWord": {
+        "instructionsAr": "اضغط «أقرا» ثم «كتاب» وأنت تقولها، ثم أعطِ طفلك فرصة يردّ بطريقته.",
+        "instructionsArGirl": "اضغط «أقرا» ثم «كتاب» وأنت تقولها، ثم أعطِ طفلتك فرصة تردّ بطريقتها.",
+        "instructionsEn": "Tap “Read” then “Book” as you say them, then give your child a chance to respond in their own way.",
+        "targetWordIDs": ["word_read", "word_book"]
+      },
+      "twoWords": {
+        "instructionsAr": "اضغط «أنا» ثم «أحب» ثم «أقرا» وأنت تقولها، ثم أعطِ طفلك فرصة يردّ بطريقته.",
+        "instructionsArGirl": "اضغط «أنا» ثم «أحب» ثم «أقرا» وأنت تقولها، ثم أعطِ طفلتك فرصة تردّ بطريقتها.",
+        "instructionsEn": "Tap “I”, “Love”, then “Read” as you say them, then give your child a chance to respond in their own way.",
+        "targetWordIDs": ["word_i", "word_love", "word_read"]
+      },
+      "threeOrMore": {
+        "instructionsAr": "اضغط «أنا» «أبغى» «أقرا» «أكثر» وأنت تقولها، ثم أعطِ طفلك فرصة يردّ بطريقته.",
+        "instructionsArGirl": "اضغط «أنا» «أبغى» «أقرا» «أكثر» وأنت تقولها، ثم أعطِ طفلتك فرصة تردّ بطريقتها.",
+        "instructionsEn": "Tap “I”, “Want”, “Read”, “More” as you say them, then give your child a chance to respond in their own way.",
+        "targetWordIDs": ["word_i", "word_want", "word_read", "word_more"]
+      }
+    }
   }
 ]

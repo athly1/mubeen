@@ -50,3 +50,33 @@ enum AppTypography {
         weight: .semibold
     )
 }
+
+extension Text {
+    /// Shows the words in «» or “” in bold, without the marks: "اضغط «أبغى»" → "اضغط **أبغى**".
+    /// The texts keep their marks, so translations and the JSON stay plain strings.
+    init(boldingQuotes string: String) {
+        var result = AttributedString()
+        var run = ""
+        var isQuoted = false
+        func addRun() {
+            var part = AttributedString(run)
+            if isQuoted { part.inlinePresentationIntent = .stronglyEmphasized }
+            result += part
+            run = ""
+        }
+        for character in string {
+            switch character {
+            case "«", "“":
+                addRun()
+                isQuoted = true
+            case "»", "”":
+                addRun()
+                isQuoted = false
+            default:
+                run.append(character)
+            }
+        }
+        addRun()
+        self.init(result)
+    }
+}

@@ -104,11 +104,12 @@ final class BoardRepository {
 
     // MARK: - Added words
 
-    /// Adds a word at the end of its category. The picture and the English text are optional.
+    /// Adds a word at the end of its category. It needs the Arabic or the English text; the picture is optional.
+    /// A word typed only in English shows that text in both languages.
     func addWord(
         text: String, englishText: String = "", category: WordCategory, picture: Data?, recording: Data?
     ) throws {
-        let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        let text = Self.shownText(text, english: englishText)
         let word = AddedWord(
             text: text,
             category: category,
@@ -125,7 +126,7 @@ final class BoardRepository {
     func editAddedWord(
         _ id: String, text: String, englishText: String = "", category: WordCategory, picture: Data?, recording: Data?
     ) throws {
-        let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        let text = Self.shownText(text, english: englishText)
         guard let word = try fetchAddedWord(id) else { return }
         if word.category != category {
             word.position = nextPosition(in: category)
@@ -190,6 +191,12 @@ final class BoardRepository {
         (words(in: category).map(\.categoryPosition).max() ?? -1) + 1
     }
 
+    /// The main text of an added word: the Arabic, or the English if no Arabic was typed.
+    private static func shownText(_ text: String, english: String) -> String {
+        let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        return text.isEmpty ? english.trimmingCharacters(in: .whitespacesAndNewlines) : text
+    }
+
     /// The English text to store, or nil if it's empty or only repeats the Arabic text.
     private static func english(_ englishText: String, for text: String) -> String? {
         let english = englishText.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -221,6 +228,7 @@ final class BoardRepository {
             recording: change?.recording,
             isAdded: false,
             hasChangedText: changedText != nil,
+            hasChangedEnglishText: change?.englishText != nil,
             hasChanges: change != nil
         )
     }
