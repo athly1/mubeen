@@ -6,7 +6,8 @@ enum ParentModeScreen: Hashable {
     case editWord
 }
 
-enum ParentSpeechLevel: CaseIterable, Identifiable {
+/// Raw values are saved on the iPad; don't rename them.
+enum ParentSpeechLevel: String, CaseIterable, Identifiable {
     case oneWord
     case twoWords
     case threeOrMore
@@ -21,6 +22,18 @@ enum ParentSpeechLevel: CaseIterable, Identifiable {
             return String(localized: "Two words")
         case .threeOrMore:
             return String(localized: "3 words or more")
+        }
+    }
+
+    /// Modeling rule: use one word more than the child does.
+    var modelingTip: String {
+        switch self {
+        case .oneWord:
+            return String(localized: "Your child uses one word. Model two: tap “want” then “water” as you say them.")
+        case .twoWords:
+            return String(localized: "Your child uses two words. Model three: tap “I”, “want” and “water” as you say them.")
+        case .threeOrMore:
+            return String(localized: "Your child builds sentences. Keep adding one word to what they say.")
         }
     }
 

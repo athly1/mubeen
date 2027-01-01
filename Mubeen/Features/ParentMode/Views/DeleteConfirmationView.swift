@@ -5,6 +5,12 @@ struct DeleteConfirmationView: View {
     let onDelete: () -> Void
     let onReset: () -> Void
     let onCancel: () -> Void
+    @Environment(\.locale) private var locale
+
+    // The word as the card shows it in this language.
+    private var name: String {
+        locale.identifier.lowercased().hasPrefix("ar") ? word.arabicText : word.englishText
+    }
 
     var body: some View {
         VStack(spacing: AppSpacing.md) {
@@ -16,7 +22,7 @@ struct DeleteConfirmationView: View {
                 .font(AppTypography.title)
                 .foregroundStyle(AppColors.navyInk)
 
-            Text(word.isAdded ? String(localized: "\(word.arabicText) will be deleted from the board.") : String(localized: "\(word.arabicText) will return to its original state."))
+            Text(word.isAdded ? String(localized: "\(name) will be deleted from the board.") : String(localized: "\(name) will return to its original state."))
                 .font(AppTypography.body)
                 .foregroundStyle(AppColors.secondaryText)
                 .multilineTextAlignment(.center)
@@ -30,9 +36,8 @@ struct DeleteConfirmationView: View {
                     .tint(word.isAdded ? .red : AppColors.warmOrange)
             }
         }
+        // No card of its own: the sheet is the card, sized to fit (see ParentModeView).
         .padding(AppSpacing.xl)
-        .frame(maxWidth: 460)
-        .background(AppColors.white)
-        .clipShape(RoundedRectangle(cornerRadius: AppRadius.extraLarge))
+        .frame(width: 440)
     }
 }

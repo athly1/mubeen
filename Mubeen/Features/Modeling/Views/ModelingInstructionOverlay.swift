@@ -2,6 +2,8 @@ import SwiftUI
 
 struct ModelingInstructionOverlay: View {
     @Environment(\.locale) private var locale
+    // The pictures and quoted words follow the child's voice, like the board.
+    @AppStorage("childVoice") private var voice: ChildVoice = .boy
 
     let scenario: ModelingScenario
     let categoryGuidance: String?
@@ -13,12 +15,10 @@ struct ModelingInstructionOverlay: View {
 
     private var scenarioImage: ImageResource {
         switch scenario.id {
-        case "meal_time":
-            return .boardApple
         case "play_time":
-            return .boyExcited
+            return voice.illustration(for: "word_excited") ?? .boardApple
         case "reading_time":
-            return .boyRead
+            return voice.illustration(for: "word_read") ?? .boardApple
         default:
             return .boardApple
         }
@@ -32,6 +32,8 @@ struct ModelingInstructionOverlay: View {
                     .foregroundStyle(AppColors.secondaryText)
                     .frame(width: 32, height: 32)
                     .background(AppColors.white, in: Circle())
+                    .frame(width: 44, height: 44)  // a 44 pt tap area around the small circle
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel(isArabic ? "إنهاء النمذجة" : "End modeling")
@@ -49,7 +51,7 @@ struct ModelingInstructionOverlay: View {
                     .foregroundStyle(AppColors.navyInk)
                     .frame(maxWidth: .infinity, alignment: .leading)
 
-                Text(scenario.instructions(for: locale))
+                Text(scenario.instructions(for: locale, voice: voice))
                     .font(AppTypography.callout)
                     .foregroundStyle(AppColors.navyInk)
                     .multilineTextAlignment(.leading)

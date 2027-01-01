@@ -373,6 +373,16 @@
         }
       }
     },
+    "Close" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "إغلاق"
+          }
+        }
+      }
+    },
     "Close communication guide" : {
       "localizations" : {
         "ar" : {
@@ -491,6 +501,7 @@
       }
     },
     "English translation (optional)" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -500,7 +511,18 @@
         }
       }
     },
+    "English word" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "الكلمة الإنجليزية"
+          }
+        }
+      }
+    },
     "Enter the Arabic word first" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -531,6 +553,17 @@
       }
     },
     "Food" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "الأكل"
+          }
+        }
+      }
+    },
+    "Food & drinks" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -600,7 +633,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "كم كلمة يستخدم الطفل في كل مرة؟"
+            "value" : "ما أطول جملة يكوّنها طفلك؟"
           }
         }
       }
@@ -628,6 +661,16 @@
     },
     "Learn modeling with simple steps and everyday situations to practice with your child." : {
 
+    },
+    "Learn the board step by step." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "تعرّف على اللوحة خطوة بخطوة."
+          }
+        }
+      }
     },
     "Let's start" : {
       "localizations" : {
@@ -762,6 +805,7 @@
       }
     },
     "Not using words yet" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -829,7 +873,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "أماكن"
+            "value" : "الأماكن"
           }
         }
       }
@@ -850,6 +894,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تفضيلات"
+          }
+        }
+      }
+    },
+    "Quick tour?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "جولة سريعة؟"
           }
         }
       }
@@ -957,6 +1011,27 @@
         }
       }
     },
+    "Short tips show you how to use the board." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "نصائح قصيرة تعرّفك على طريقة استخدام اللوحة."
+          }
+        }
+      }
+    },
+    "Skip" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "تخطي"
+          }
+        }
+      }
+    },
     "Speak" : {
 
     },
@@ -966,6 +1041,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "بدء التسجيل"
+          }
+        }
+      }
+    },
+    "Start the tour" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ابدأ الجولة"
           }
         }
       }
@@ -1098,6 +1183,7 @@
       }
     },
     "Today's tip is about a two-word sentence. Expand your child's message by adding one word." : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -1108,7 +1194,6 @@
       }
     },
     "Try the board" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -1211,6 +1296,56 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "تفاصيل الكلمة"
+          }
+        }
+      }
+    },
+    "Write the word first" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "اكتب الكلمة أولًا"
+          }
+        }
+      }
+    },
+    "Write the word in Arabic, English or both." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "اكتب الكلمة بالعربية أو الإنجليزية أو بكلتيهما."
+          }
+        }
+      }
+    },
+    "Your child builds sentences. Keep adding one word to what they say." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "طفلك يكوّن جملًا. استمر بإضافة كلمة واحدة إلى ما يقوله."
+          }
+        }
+      }
+    },
+    "Your child uses one word. Model two: tap “want” then “water” as you say them." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "طفلك يستخدم كلمة واحدة. نمذج كلمتين: اضغط «أبغى» ثم «موية» وأنت تقولهما."
+          }
+        }
+      }
+    },
+    "Your child uses two words. Model three: tap “I”, “want” and “water” as you say them." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "طفلك يستخدم كلمتين. نمذج ثلاث كلمات: اضغط «أنا» و«أبغى» و«موية» وأنت تقولها."
           }
         }
       }

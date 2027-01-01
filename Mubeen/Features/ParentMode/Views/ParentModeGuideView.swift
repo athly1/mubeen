@@ -44,6 +44,7 @@ private struct GuideHeader: View {
                     .font(.system(size: 20, weight: .semibold))
                     .foregroundStyle(AppColors.blueText)
                     .frame(width: 48, height: 48)
+                    .contentShape(Rectangle())  // the whole 48 pt square taps, not just the arrow
             }
             .buttonStyle(.plain)
             .accessibilityLabel(isArabic ? "إغلاق دليل التواصل" : "Close communication guide")
@@ -172,15 +173,15 @@ private struct ModelingScenarioCard: View {
     let isSelected: Bool
     let onSelect: () -> Void
     let onStart: () -> Void
+    // The pictures and quoted words follow the child's voice, like the board.
+    @AppStorage("childVoice") private var voice: ChildVoice = .boy
 
     private var scenarioImage: ImageResource {
         switch scenario.id {
-        case "meal_time":
-            return .boardApple
         case "play_time":
-            return .boyExcited
+            return voice.illustration(for: "word_excited") ?? .boardApple
         case "reading_time":
-            return .boyRead
+            return voice.illustration(for: "word_read") ?? .boardApple
         default:
             return .boardApple
         }
@@ -213,7 +214,7 @@ private struct ModelingScenarioCard: View {
             ScenarioMetaRow(
                 icon: "hand.tap",
                 label: isArabic ? "ماذا تفعل؟" : "What to do",
-                value: scenario.instructions(for: locale)
+                value: scenario.instructions(for: locale, voice: voice)
             )
 
             Button(action: onStart) {

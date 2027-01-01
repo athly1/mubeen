@@ -67,7 +67,8 @@ struct ParentModeView: View {
                         viewModel.selectedWord = nil
                     }
                 )
-                .presentationDetents([.medium])
+                .presentationSizing(.fitted)
+                .presentationBackground(AppColors.white)
             }
         }
     }

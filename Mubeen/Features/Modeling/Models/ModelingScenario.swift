@@ -10,6 +10,8 @@ struct ModelingScenario: Codable, Identifiable, Equatable {
     let goalEn: String
     let instructionsAr: String
     let instructionsEn: String
+    /// The Arabic instructions with the girl's word forms (مبسوطة), when they differ. Optional in the JSON.
+    let instructionsArGirl: String?
     let targetWordIDs: [String]
 
     func title(for locale: Locale) -> String {
@@ -24,8 +26,10 @@ struct ModelingScenario: Codable, Identifiable, Equatable {
         isArabic(locale) ? goalAr : goalEn
     }
 
-    func instructions(for locale: Locale) -> String {
-        isArabic(locale) ? instructionsAr : instructionsEn
+    /// The words in quotes match the cards, which use the girl's forms when the girl voice is chosen.
+    func instructions(for locale: Locale, voice: ChildVoice = .boy) -> String {
+        guard isArabic(locale) else { return instructionsEn }
+        return voice == .girl ? (instructionsArGirl ?? instructionsAr) : instructionsAr
     }
 
     private func isArabic(_ locale: Locale) -> Bool {

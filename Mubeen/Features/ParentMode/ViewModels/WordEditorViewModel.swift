@@ -18,8 +18,10 @@ final class WordEditorViewModel {
         editingWordID = word?.id
         isAddedWord = word?.isAdded ?? false
         categories = word?.category == .core ? WordCategory.allCases : WordCategory.folders
+        // An added word typed only in English is stored with its English text in both; show it once, in the English field.
+        let isEnglishOnly = word.map { $0.isAdded && $0.arabicText == $0.englishText && !Self.hasArabic($0.arabicText) } ?? false
         form = WordFormData(
-            arabicText: word?.arabicText ?? "",
+            arabicText: isEnglishOnly ? "" : word?.arabicText ?? "",
             englishText: word?.englishText ?? "",
             category: word?.category ?? .feelings,
             picture: word?.picture,
@@ -31,9 +33,15 @@ final class WordEditorViewModel {
         editingWordID != nil
     }
 
+    private static func hasArabic(_ text: String) -> Bool {
+        text.unicodeScalars.contains { (0x0600...0x06FF).contains($0.value) }
+    }
+
+    /// Either language is enough: the caregiver writes the word in the language they use.
     func save() -> Bool {
-        guard !form.arabicText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-            validationMessage = String(localized: "Enter the Arabic word first")
+        let isBlank = { (text: String) in text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+        guard !isBlank(form.arabicText) || !isBlank(form.englishText) else {
+            validationMessage = String(localized: "Write the word first")
             return false
         }
 

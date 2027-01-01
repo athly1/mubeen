@@ -31,7 +31,8 @@ enum WordCategory: String, Codable, CaseIterable, Identifiable {
         case .actions: return String(localized: "Actions")
         case .places: return String(localized: "Places")
         case .things: return String(localized: "Things")
-        case .food: return String(localized: "Food")
+        // Not just "Food": that's also a word on the main board.
+        case .food: return String(localized: "Food & drinks")
         }
     }
 

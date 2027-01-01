@@ -56,8 +56,9 @@ final class AudioPlayer: NSObject {
     /// A changed text no longer matches the clip, so it gets none.
     /// Clip names: `word_apple_boy.m4a` (Arabic), `word_apple_boy_en.m4a` (English).
     /// A word without an English clip yet keeps its Arabic clip, so English iPads never lose the child voice.
+    /// A changed English text matches neither clip in English, so the system voice reads it.
     static func clipURL(for word: BoardWord, voice: ChildVoice, english: Bool = isEnglish) -> URL? {
-        guard !word.hasChangedText else { return nil }
+        guard !word.hasChangedText, !(english && word.hasChangedEnglishText) else { return nil }
         let name = "\(word.id)_\(voice.rawValue)"
         if english, let url = Bundle.main.url(forResource: name + "_en", withExtension: "m4a") { return url }
         return Bundle.main.url(forResource: name, withExtension: "m4a")

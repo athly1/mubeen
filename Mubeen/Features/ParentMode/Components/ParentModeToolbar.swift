@@ -42,7 +42,7 @@ struct ParentModeToolbar: View {
                 title: String(localized: "Level"),
                 subtitle: speechLevel.title,
                 systemImage: "chart.bar.fill",
-                tint: AppColors.calmBlue,
+                tint: AppColors.navyInk,  // calmBlue was so pale the button looked disabled
                 isSelected: isSpeechLevelSelected,
                 action: onSpeechLevel
             )
